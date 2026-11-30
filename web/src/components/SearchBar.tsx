@@ -5,7 +5,7 @@
 import { useState } from "react";
 import { Search } from "lucide-react";
 
-export function SearchBar({ placeholder = "관광지 이름이나 키워드를 검색해 보세요" }: { placeholder?: string }) {
+export function SearchBar({ placeholder = "관광지 이름이나 키워드를 검색해 보세요 · Search places or keywords" }: { placeholder?: string }) {
   const [text, setText] = useState("");
 
   return (
@@ -22,14 +22,14 @@ export function SearchBar({ placeholder = "관광지 이름이나 키워드를 �
         value={text}
         onChange={(event) => setText(event.target.value)}
         placeholder={placeholder}
-        aria-label="관광지 검색"
+        aria-label="관광지 검색 Search places"
         className="min-w-0 flex-1 bg-transparent py-1.5 text-sm outline-none placeholder:text-muted"
       />
       <button
         type="submit"
         className="rounded-pill bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-dark"
       >
-        검색
+        검색 <span className="font-normal opacity-80">Search</span>
       </button>
     </form>
   );

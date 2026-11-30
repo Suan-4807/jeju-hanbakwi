@@ -14,6 +14,13 @@
   --color-sand: #faf7f2; /* 페이지 바탕 */
   --color-surface: #ffffff; /* 카드 바탕 */
 
+  /* 어두운 화면(드라마 속 제주 /visitors) — 영상 서비스처럼 사진이 돋보이게 */
+  --color-night: #111111; /* 바탕 */
+  --color-night-raised: #1e1e1e; /* 카드·패널 */
+  --color-night-line: #333333; /* 테두리 */
+  --color-night-muted: #a3a3a3; /* 보조 글자 */
+  --color-night-text: #f5f5f5; /* 본문 글자 */
+
   --radius-card: 16px;
   --radius-pill: 999px;
 
@@ -31,6 +38,40 @@ body {
 :focus-visible {
   outline: 3px solid var(--color-secondary);
   outline-offset: 2px;
+}
+
+/*
+  어두운 화면: 페이지 안에 data-page-theme="night" 가 있으면 바탕과 공통 머리글도 어둡게 바꿉니다.
+  머리글(layout.tsx)은 모든 화면이 함께 쓰므로, 화면마다 따로 고치지 않고 여기 한 곳에서 처리합니다.
+*/
+body:has([data-page-theme="night"]) {
+  background: var(--color-night);
+  color: var(--color-night-text);
+}
+body:has([data-page-theme="night"]) > header {
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0.85), var(--color-night));
+  border-color: transparent;
+}
+body:has([data-page-theme="night"]) > header a:hover {
+  background: var(--color-night-raised);
+}
+
+/* 대표 사진이 천천히 다가오는 효과 (영상 대신). 움직임을 줄이도록 설정한 사람에게는 끕니다. */
+@keyframes slow-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+.slow-zoom {
+  animation: slow-zoom 20s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .slow-zoom {
+    animation: none;
+  }
 }
 
 /* 칩 가로 스크롤 줄에서 스크롤바를 숨깁니다. */

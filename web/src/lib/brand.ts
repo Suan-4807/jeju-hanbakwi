@@ -17,6 +17,7 @@ export const BRAND = {
 export const VISITOR_COPY = {
   navLabel: { ko: "외국인 여행 준비", en: "Plan Your Jeju Trip" },
   badge: { ko: "기업 과제 · 학습용 샘플", en: "Company project · Learning sample" },
+  scenesTitle: { ko: "드라마·영화 속 제주, 골라 보세요", en: "Pick a Jeju spot from K-dramas and films" },
   menuTitle: { ko: "제주 메뉴, 사진으로 읽기", en: "Read Jeju Menus with Photos" },
   routeTitle: { ko: "넷플릭스에 나온 촬영지 가보기", en: "Visit Filming Locations Seen on Netflix" },
   photoNote: {

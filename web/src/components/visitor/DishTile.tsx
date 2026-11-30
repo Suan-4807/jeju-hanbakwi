@@ -1,4 +1,4 @@
-// 음식 사진 타일. 누르면 상세 창(풀이 · 먹을 수 있는 곳)이 열립니다.
+// 음식 사진 타일. 누르면 메뉴 목록 아래에 풀이 · 먹을 수 있는 곳이 펼쳐집니다.
 import { Flame } from "lucide-react";
 import type { JejuDish } from "@/lib/jeju-menu";
 
@@ -13,12 +13,15 @@ export function Spicy({ level }: { level: number }) {
   );
 }
 
-export function DishTile({ dish, onOpen }: { dish: JejuDish; onOpen: () => void }) {
+export function DishTile({ dish, selected, onOpen }: { dish: JejuDish; selected: boolean; onOpen: () => void }) {
   return (
     <button
       type="button"
       onClick={onOpen}
-      className="group relative block aspect-[4/3] w-full overflow-hidden rounded-md text-left transition-transform duration-200 hover:z-10 hover:scale-105 focus-visible:scale-105"
+      aria-pressed={selected}
+      className={`group relative block aspect-[4/3] w-full overflow-hidden rounded-md text-left transition-transform duration-200 hover:z-10 hover:scale-105 focus-visible:scale-105 ${
+        selected ? "ring-4 ring-primary" : ""
+      }`}
     >
       <img src={dish.photo.src} alt={`${dish.ko} ${dish.en}`} loading="lazy" className="h-full w-full object-cover" />
       <span className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />

@@ -56,20 +56,83 @@ body:has([data-page-theme="night"]) > header a:hover {
   background: var(--color-night-raised);
 }
 
-/* 대표 사진이 천천히 다가오는 효과 (영상 대신). 움직임을 줄이도록 설정한 사람에게는 끕니다. */
-@keyframes slow-zoom {
-  from {
+/* 시작 화면 "두둥" 효과 (components/visitor/Intro.tsx). 2.6초 동안 이름이 두 번 쿵쿵 커졌다가 빨려 들어가고 화면이 걷힙니다. */
+@keyframes intro-zoom {
+  0% {
     transform: scale(1);
   }
-  to {
+  15% {
+    transform: scale(1.08);
+  }
+  30% {
+    transform: scale(1);
+  }
+  45% {
     transform: scale(1.12);
   }
+  70% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(14);
+    opacity: 0;
+  }
 }
-.slow-zoom {
-  animation: slow-zoom 20s ease-in-out infinite alternate;
+.intro-zoom {
+  animation: intro-zoom 2.6s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+}
+@keyframes intro-fade {
+  0%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.intro-fade {
+  animation: intro-fade 2.6s ease-in forwards;
+}
+/* 뒤에서 감귤빛 줄무늬가 번쩍이며 퍼지는 배경 */
+.intro-rays {
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 6vw,
+    rgb(242 107 29 / 0.35) 6vw 7vw,
+    transparent 7vw 12vw,
+    rgb(212 86 15 / 0.25) 12vw 12.6vw
+  );
+  opacity: 0;
+  transform: scaleX(0.2);
+}
+@keyframes intro-rays {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.2);
+  }
+  15% {
+    opacity: 0.9;
+  }
+  30% {
+    opacity: 0.3;
+  }
+  45% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(3);
+  }
+}
+.intro-rays-on {
+  animation: intro-rays 2.6s ease-out forwards;
 }
 @media (prefers-reduced-motion: reduce) {
-  .slow-zoom {
+  .intro-zoom,
+  .intro-fade,
+  .intro-rays-on {
     animation: none;
   }
 }

@@ -8,18 +8,17 @@ type Props = {
   alt: string;
   fallbackTitle: string;
   className?: string;
-  zoom?: boolean;
   quiet?: boolean; // 작은 타일: 위에 이름이 따로 얹히므로 대체 그림에는 아이콘만
 };
 
-export function MediaImage({ photo, alt, fallbackTitle, className = "", zoom = false, quiet = false }: Props) {
+export function MediaImage({ photo, alt, fallbackTitle, className = "", quiet = false }: Props) {
   if (photo) {
     return (
       <img
         src={photo.src}
         alt={alt}
         loading="lazy"
-        className={`h-full w-full object-cover ${zoom ? "slow-zoom" : ""} ${className}`}
+        className={`h-full w-full object-cover ${className}`}
       />
     );
   }

@@ -1,8 +1,8 @@
-// 음식 상세 (상세 창 안): 사진 → 이름 · 풀이 · 식단 표시 → 이 음식을 먹을 수 있는 곳.
+// 음식 상세 (메뉴 목록 아래에 펼쳐짐): 사진 → 이름 · 풀이 · 식단 표시 → 이 음식을 먹을 수 있는 곳.
 import { Globe, MapPin, Store } from "lucide-react";
 import { Bi } from "@/components/Bi";
 import { ALLERGENS, type JejuDish } from "@/lib/jeju-menu";
-import { EATERY_KIND, eateriesFor } from "@/lib/jeju-restaurants";
+import { EATERY_KIND, needsMenuCheck, type Eatery } from "@/lib/jeju-restaurants";
 import { googleSearchUrl, naverFoodSearchUrl, naverWebSearchUrl } from "@/lib/map-links";
 import { isHalalFriendly } from "@/lib/menu-filter";
 import { ActionButton } from "./LinkButton";
@@ -15,8 +15,7 @@ function Tag({ children, tone = "plain" }: { children: React.ReactNode; tone?: "
   return <span className={`rounded-sm px-2 py-0.5 text-xs font-semibold ${color}`}>{children}</span>;
 }
 
-export function DishDetail({ dish }: { dish: JejuDish }) {
-  const eateries = eateriesFor(dish.id);
+export function DishDetail({ dish, eateries }: { dish: JejuDish; eateries: Eatery[] }) {
   const allergenNames = ALLERGENS.filter((a) => dish.allergens.includes(a.id)).map((a) => `${a.label} ${a.en}`);
 
   return (
@@ -94,6 +93,11 @@ export function DishDetail({ dish }: { dish: JejuDish }) {
                   <p className="flex flex-wrap items-baseline gap-x-2">
                     <span className="font-bold">{e.ko}</span>
                     <span className="font-semibold">{e.en}</span>
+                    {needsMenuCheck(e, dish.id) && (
+                      <span className="rounded-sm bg-primary-dark px-1.5 py-0.5 text-[10px] font-bold">
+                        메뉴 확인 필요 · Check the menu
+                      </span>
+                    )}
                   </p>
                   <p className="text-xs text-night-muted">
                     {EATERY_KIND[e.kind].ko} {EATERY_KIND[e.kind].en} · {e.area} · {e.areaEn}

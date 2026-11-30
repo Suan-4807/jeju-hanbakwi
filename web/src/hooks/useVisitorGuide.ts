@@ -7,9 +7,6 @@ import { SCENE_PLACES } from "@/lib/screen-places";
 import type { Feature } from "@/lib/visitor-sample";
 import { useRoute } from "./useRoute";
 
-// 맨 위 대표 화면에 걸 촬영지: 사진이 있는 넷플릭스 작품 장소 중 하나
-const FEATURED = SCENE_PLACES.find((p) => p.id === "seongsan") ?? SCENE_PLACES[0];
-
 export function useVisitorGuide() {
   const [feature, setFeature] = useState<Feature>("scenes");
   const [openedPlaceId, setOpenedPlaceId] = useState<string | null>(null);
@@ -18,7 +15,6 @@ export function useVisitorGuide() {
   return {
     feature,
     setFeature,
-    featured: FEATURED,
     openedPlace: SCENE_PLACES.find((p) => p.id === openedPlaceId) ?? null,
     openPlace: setOpenedPlaceId,
     closePlace: () => setOpenedPlaceId(null),

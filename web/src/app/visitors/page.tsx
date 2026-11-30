@@ -2,10 +2,10 @@
 
 // 드라마 속 제주 (기업 과제). 영상 서비스처럼 어두운 바탕에 사진이 돋보이게 짰습니다.
 // 위: 기능 메뉴(드라마·영화 속 제주 / 메뉴 읽기 / 길찾기)
-// 드라마·영화: 큰 대표 사진 → 가로로 넘기는 사진 줄(넷플릭스 · K-드라마 · 영화) → 누르면 상세 창
+// 처음 들어오면 "두둥" 시작 화면(Intro) → 드라마·영화: 가로로 넘기는 사진 줄(넷플릭스 · K-드라마 · 영화) → 누르면 상세 창
 import { Bi } from "@/components/Bi";
 import { FeatureTabs } from "@/components/visitor/FeatureTabs";
-import { Hero } from "@/components/visitor/Hero";
+import { Intro } from "@/components/visitor/Intro";
 import { MenuSection } from "@/components/visitor/MenuSection";
 import { Modal } from "@/components/visitor/Modal";
 import { PlaceDetail } from "@/components/visitor/PlaceDetail";
@@ -24,6 +24,7 @@ export default function VisitorsPage() {
   return (
     // data-page-theme="night" 가 있으면 globals.css 가 바탕과 머리글을 어둡게 바꿉니다.
     <div data-page-theme="night" className="space-y-8">
+      <Intro />
       <div className="sticky top-0 z-20 bg-night/95 pt-3 backdrop-blur">
         <div className={WIDE}>
           <FeatureTabs value={g.feature} onChange={g.setFeature} />
@@ -32,8 +33,15 @@ export default function VisitorsPage() {
 
       {g.feature === "scenes" && (
         <>
-          <Hero place={g.featured} onDetail={() => g.openPlace(g.featured.id)} onRoute={() => g.routeTo(g.featured.id)} />
-          <div className={`${WIDE} relative -mt-16 space-y-6`}>
+          <div className={`${WIDE} space-y-6`}>
+            <header className="space-y-2 pt-2">
+              <p className="text-xs font-semibold text-primary">
+                <Bi {...VISITOR_COPY.badge} />
+              </p>
+              <h1 className="text-3xl font-extrabold md:text-4xl">
+                <Bi {...VISITOR_COPY.scenesTitle} stacked />
+              </h1>
+            </header>
             {SHOW_ROWS.map((row) => (
               <PlaceRow key={row.kind} title={row.title} titleEn={row.titleEn} places={placesOfKind(row.kind)} onOpen={g.openPlace} />
             ))}

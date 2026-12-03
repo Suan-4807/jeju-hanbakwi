@@ -1,4 +1,4 @@
-"""귤이 챗봇의 "누가 AI 답을 받을 수 있나" 정하기.
+"""귤이 챗봇 · 촬영지 플래너의 "누가 AI 답을 받을 수 있나" 정하기.
 
 - 로그인 전: AI 를 부르지 않고 규칙 답만 줍니다(서비스 키를 아무나 쓰지 못하게).
 - 로그인한 사람: 하루(한국 시간) FREE_PER_DAY 번까지 서버 키로 AI 답.
@@ -53,18 +53,18 @@ def _record(repo, user_id: str, key_source: str) -> None:
         pass  # 기록을 못 해도 이미 받은 답은 돌려줍니다
 
 
-def chat_with_quota(message: str, history: list[dict], repo, user: User | None, user_key: str | None,
-                    server_ai, make_user_ai) -> dict:
-    """질문 하나에 답하고, 남은 무료 횟수(quota)를 붙여 돌려줍니다.
+def run_with_quota(run, repo, user: User | None, user_key: str | None, server_ai, make_user_ai) -> dict:
+    """AI 를 쓰는 일 하나(run)를 "누가 AI 를 쓸 수 있나" 규칙대로 실행하고 quota 를 붙여 돌려줍니다.
 
+    run(ai) 는 ai 가 None 이면 규칙 답을, 아니면 AI 답을 만들고 결과의 "source" 에 "ai"|"rule" 을 적습니다.
+    귤이(채팅)와 플래너가 함께 써서, 하루 무료 횟수도 함께 셉니다.
     server_ai: 서버 키로 만든 AI (키가 없으면 None) / make_user_ai: 내 키 → AI 를 만드는 함수
     """
     if user is None:
-        result = answer(message, history, repo, None)
-        return {**result, "quota": quota_of(None, repo, server_ai is not None)}
+        return {**run(None), "quota": quota_of(None, repo, server_ai is not None)}
 
     if user_key:
-        result = answer(message, history, repo, make_user_ai(user_key))
+        result = run(make_user_ai(user_key))
         if result["source"] == "ai":
             _record(repo, user.id, "user")
         quota = quota_of(user, repo, server_ai is not None, own_key=True)
@@ -73,15 +73,21 @@ def chat_with_quota(message: str, history: list[dict], repo, user: User | None, 
 
     used = free_used(repo, user.id)
     if server_ai is not None and used < FREE_PER_DAY:
-        result = answer(message, history, repo, server_ai)
+        result = run(server_ai)
         if result["source"] == "ai":
             _record(repo, user.id, "server")
             used += 1
     else:
-        result = answer(message, history, repo, None)
+        result = run(None)
     left = max(0, FREE_PER_DAY - used) if server_ai is not None else 0
     quota = {"logged_in": True, "free_limit": FREE_PER_DAY, "free_left": left, "need_key": left == 0}
     return {**result, "quota": quota}
+
+
+def chat_with_quota(message: str, history: list[dict], repo, user: User | None, user_key: str | None,
+                    server_ai, make_user_ai) -> dict:
+    """귤이 질문 하나에 답하고, 남은 무료 횟수(quota)를 붙여 돌려줍니다."""
+    return run_with_quota(lambda ai: answer(message, history, repo, ai), repo, user, user_key, server_ai, make_user_ai)
 
 
 def check_key(user_key: str, make_user_ai) -> bool:

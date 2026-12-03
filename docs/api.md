@@ -76,6 +76,7 @@
 | GET | `/visitor/dishes/{dish_id}/eateries` | - | 그 음식을 먹을 수 있는 곳 (음식이 없으면 404) |
 | GET | `/visitor/eateries` | - | 식당 전체 (화면이 음식마다 겹치지 않게 나눌 때 씀) |
 | POST | `/visitor/chat` | 선택 | 귤이 챗봇 — 로그인 전 규칙 답, 로그인하면 하루 3번 무료 AI 답, 그다음은 내 키 |
+| POST | `/visitor/plan` | 선택 | 촬영지 여행 플래너 — 촬영지 · 제주 음식으로 1~3일 일정 (무료 횟수는 귤이와 함께 셈) |
 | GET | `/visitor/chat/quota` | 선택 | 오늘 남은 무료 횟수 |
 | POST | `/visitor/chat/key-check` | 필요 | 내 Gemini 키가 쓸 수 있는 키인지 확인 |
 
@@ -213,5 +214,13 @@ DB 표는 `supabase/migrations/003_visitor_topic.sql`, 데이터는 `supabase/se
     - 같은 IP 가 1분에 10번을 넘게 부르면 `429`.
   - 응답의 `quota`: `{ "logged_in": true, "free_limit": 3, "free_left": 2|null, "own_key": false, "need_key": false, "key_error": false }`
     - `free_left` 는 로그인 전 `null`. `key_error` 는 보낸 내 키로 AI 를 부르지 못했을 때 `true`(키가 틀렸거나 한도 초과).
+- `POST /visitor/plan` — 촬영지 여행 플래너 (웹 `/planner`, 앱 'AI 여행 플래너' 탭)
+  - 요청: `{ "days": 2(1~3), "message": "부모님과, 많이 안 걷게"(선택, 0~300자) }`
+  - 응답: `{ "source": "ai"|"rule", "summary_ko": "...", "summary_en": "...", "days": [PlanDay], "quota": quota }`
+  - PlanDay: `{ "day": 1, "items": [{ "time": "morning"|"lunch"|"afternoon"|"dinner", "kind": "place"|"dish", "id": "gapado", "note_ko": "...", "note_en": "..." }] }`
+  - `id` 는 DB 의 촬영지(`/visitor/places`) · 음식(`/visitor/dishes`) id 만 옵니다. 화면은 이미 받은 데이터로 카드를 그립니다.
+  - 한 촬영지는 일정 전체에서 한 번만 나옵니다. 하루는 가까운 곳끼리 묶습니다(규칙 방식은 섬을 한 바퀴 도는 순서).
+  - 사용량 제한 · `X-Gemini-Key` · `Authorization` · 1분 10번 제한은 `/visitor/chat` 과 같고, 하루 무료 3번을 귤이와 **함께** 셉니다.
+  - 로그인 전 · 무료를 다 씀 · AI 실패 때는 규칙 일정(`source: "rule"`)을 줍니다.
 - `GET /visitor/chat/quota` → `quota` 와 같은 모양. 채팅 창을 열 때 남은 횟수를 보여 주는 데 씁니다.
 - `POST /visitor/chat/key-check` (로그인 필요, 머리글 `X-Gemini-Key`) → `{ "ok": true|false }`. 내 키를 저장하기 전에 확인합니다. 로그인 안 했으면 `401`, 키가 없으면 `400`. 1분 10번 제한을 함께 셉니다.

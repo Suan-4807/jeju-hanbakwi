@@ -1,4 +1,4 @@
-"""내 주제(외국인 여행 준비) 주소: 촬영지 · 제주 음식 · 음식별 식당. 누구나 볼 수 있습니다.
+"""내 주제(외국인 여행 준비) 주소: 촬영지 · 제주 음식 · 음식별 식당 · 귤이 챗봇 · 촬영지 플래너.
 
 주소 파일은 받아서 넘기고 돌려주기만 합니다. 계산은 services/visitor.py, DB 는 repo.py 가 맡습니다.
 """
@@ -9,11 +9,15 @@ from fastapi import APIRouter, Depends, Header, HTTPException, Query
 
 from auth import get_optional_user
 from repo import get_repo
-from schemas import ChatQuota, ChatRequest, ChatResponse, DishList, EateryList, EateryRowList, KeyCheck, ScenePlaceList
-from services.chat_quota import chat_with_quota, check_key, quota_of
+from schemas import (
+    ChatQuota, ChatRequest, ChatResponse, DishList, EateryList, EateryRowList, KeyCheck, PlanRequest, PlanResponse,
+    ScenePlaceList,
+)
+from services.chat_quota import chat_with_quota, check_key, quota_of, run_with_quota
 from services.gemini import get_ai, get_user_ai_factory
 from services.rate_limit import chat_rate_limit
 from services.visitor import eateries_for
+from services.visitor_plan import make_plan
 
 router = APIRouter(prefix="/visitor", tags=["외국인 여행 준비"])
 
@@ -75,3 +79,16 @@ def chat_key_check(make_user_ai=Depends(get_user_ai_factory), user=Depends(get_o
     if not user_key:
         raise HTTPException(status_code=400, detail="X-Gemini-Key 머리글에 키를 넣어 주세요.")
     return {"ok": check_key(user_key, make_user_ai)}
+
+
+@router.post("/plan", response_model=PlanResponse, dependencies=[Depends(chat_rate_limit)])
+def plan(
+    body: PlanRequest,
+    repo=Depends(get_repo),
+    ai=Depends(get_ai),
+    make_user_ai=Depends(get_user_ai_factory),
+    user=Depends(get_optional_user),
+    user_key: str | None = UserKey,
+):
+    """촬영지 여행 플래너. AI 를 쓸 수 있는지는 귤이와 같은 규칙이고, 하루 무료 횟수도 함께 셉니다."""
+    return run_with_quota(lambda a: make_plan(body.days, body.message, repo, a), repo, user, user_key, ai, make_user_ai)

@@ -182,3 +182,31 @@ class ChatResponse(BaseModel):
 
 class KeyCheck(BaseModel):
     ok: bool
+
+
+# ---------- 촬영지 여행 플래너 (POST /visitor/plan) ----------
+
+class PlanRequest(BaseModel):
+    days: int = Field(default=2, ge=1, le=3)
+    message: str = Field(default="", max_length=300)  # 바라는 것 (선택): 같이 가는 사람 · 음식 · 보고 싶은 작품
+
+
+class PlanItem(BaseModel):
+    time: Literal["morning", "lunch", "afternoon", "dinner"]
+    kind: Literal["place", "dish"]
+    id: str           # 촬영지 · 음식의 source_id (DB 에 있는 것만)
+    note_ko: str = ""
+    note_en: str = ""
+
+
+class PlanDay(BaseModel):
+    day: int
+    items: list[PlanItem]
+
+
+class PlanResponse(BaseModel):
+    source: Literal["ai", "rule"]  # ai: Gemini 일정 · rule: 로그인 전 · 무료 끝 · AI 실패 때 규칙 일정
+    summary_ko: str = ""
+    summary_en: str = ""
+    days: list[PlanDay]
+    quota: ChatQuota | None = None

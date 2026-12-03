@@ -8,6 +8,8 @@
   --color-primary: #f26b1d; /* 감귤 오렌지: 주요 버튼, 선택된 칩 */
   --color-primary-dark: #d4560f; /* 버튼 눌림·호버 */
   --color-secondary: #0f766e; /* 바다 틸: 태그, 링크 */
+  --color-tangerine: #ffa54f; /* 귤이(챗봇 캐릭터) 몸통: 버튼 주황보다 연하게 */
+  --color-tangerine-dark: #f08a2c; /* 귤이 껍질 점 */
   --color-ink: #1f2430; /* 본문 글자 */
   --color-muted: #6b7280; /* 보조 글자 */
   --color-line: #e7e2da; /* 테두리 */

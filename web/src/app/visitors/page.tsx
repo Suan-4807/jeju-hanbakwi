@@ -25,7 +25,8 @@ export default function VisitorsPage() {
     // data-page-theme="night" 가 있으면 globals.css 가 바탕과 머리글을 어둡게 바꿉니다.
     <div data-page-theme="night" className="space-y-8">
       <Intro />
-      <div className="sticky top-0 z-20 bg-night/95 pt-3 backdrop-blur">
+      {/* 공통 머리글(높이 h-14) 바로 아래에 붙어 따라오는 기능 메뉴 */}
+      <div className="sticky top-14 z-30 bg-night/95 pt-3 backdrop-blur">
         <div className={WIDE}>
           <FeatureTabs value={g.feature} onChange={g.setFeature} />
         </div>

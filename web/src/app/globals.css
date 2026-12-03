@@ -55,6 +55,17 @@ body:has([data-page-theme="night"]) > header {
 body:has([data-page-theme="night"]) > header a:hover {
   background: var(--color-night-raised);
 }
+/* 공통 메뉴(Header.tsx)의 글자와 하단 탭도 어두운 화면에 맞춥니다. */
+body:has([data-page-theme="night"]) > header nav a:not([aria-current="page"]) {
+  color: var(--color-night-text);
+}
+body:has([data-page-theme="night"]) > nav {
+  background: var(--color-night);
+  border-color: var(--color-night-line);
+}
+body:has([data-page-theme="night"]) > nav a:not([aria-current="page"]) {
+  color: var(--color-night-muted);
+}
 
 /* 시작 화면 "두둥" 효과 (components/visitor/Intro.tsx). 2.6초 동안 이름이 두 번 쿵쿵 커졌다가 빨려 들어가고 화면이 걷힙니다. */
 @keyframes intro-zoom {

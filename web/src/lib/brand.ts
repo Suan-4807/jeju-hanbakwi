@@ -13,6 +13,29 @@ export const BRAND = {
   greetingEn: "Where shall we go around Jeju?",
 };
 
+// 상단 메뉴·하단 탭에서 함께 쓰는 메뉴 목록
+export const NAV_ITEMS = [
+  { href: "/", label: "홈", en: "Home", icon: "home" },
+  { href: "/explore", label: "탐색", en: "Explore", icon: "compass" },
+  { href: "/visitors", label: "외국인 여행 준비", en: "Plan Your Jeju Trip", icon: "plane" },
+] as const;
+
+// 테마 칩의 영어 이름 (테마 목록 자체는 lib/spots.ts · 서버 constants.py 와 같습니다)
+export const THEME_EN: Record<string, string> = {
+  바다: "Sea",
+  오름: "Oreum",
+  숲: "Forest",
+  폭포: "Waterfall",
+  박물관: "Museum",
+  체험: "Activity",
+  카페: "Café",
+  시장: "Market",
+  역사: "History",
+  아이와: "With kids",
+  사진: "Photo spot",
+  드라이브: "Drive",
+};
+
 // 기업 과제 "외국인이 제주를 더 쉽게 알게 하려면?" 화면(/visitors)의 문구
 export const VISITOR_COPY = {
   navLabel: { ko: "외국인 여행 준비", en: "Plan Your Jeju Trip" },

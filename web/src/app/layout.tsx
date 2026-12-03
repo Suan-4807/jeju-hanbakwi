@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import Link from "next/link";
-import { Bi } from "@/components/Bi";
-import { BRAND, VISITOR_COPY } from "@/lib/brand";
+import { Header } from "@/components/Header";
+import { BRAND } from "@/lib/brand";
 
 export const metadata: Metadata = {
   title: {
@@ -25,18 +24,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="min-h-screen antialiased">
-        <header className="border-b border-line bg-surface">
-          <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
-            <Link href="/" className="text-lg font-extrabold text-primary">
-              <Bi ko={BRAND.name} en={BRAND.nameEn} />
-            </Link>
-            <Link href="/visitors" className="rounded-pill px-3 py-1.5 text-sm font-semibold hover:bg-sand">
-              <Bi {...VISITOR_COPY.navLabel} />
-            </Link>
-          </div>
-        </header>
-        {/* 폭 제한(max-w-6xl)은 각 화면이 정합니다. 대표 사진처럼 화면 끝까지 넓히는 화면이 있어서입니다. */}
-        <main className="w-full pb-12">{children}</main>
+        <Header />
+        {/* 폭 제한(max-w-6xl)은 각 화면이 정합니다(화면 끝까지 넓히는 화면이 있어서).
+            pb-24 는 좁은 화면에서 하단 탭에 내용이 가리지 않게 하는 여백 */}
+        <main className="w-full pb-24 md:pb-12">{children}</main>
       </body>
     </html>
   );

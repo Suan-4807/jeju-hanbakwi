@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:jeju_hanbakwi/screens/visitor/scene_map_view.dart';
 import 'package:jeju_hanbakwi/app.dart';
 import 'package:jeju_hanbakwi/auth/auth_service.dart';
 import 'package:jeju_hanbakwi/models/spot.dart';
@@ -20,19 +21,29 @@ List<Spot> sampleSpots(int n) => [
 ];
 
 void main() {
-  // 홈 · 탐색 · 기업 주제 탭은 내 주제에 맞춰 뺐습니다(2026-12-03). 탭은 여행 준비 · AI 플래너 · 내 여행 세 개.
-  testWidgets('탭은 여행 준비 · AI 플래너 · 내 여행 세 개이고, 첫 화면은 여행 준비', (tester) async {
+  // 홈 · 탐색 · 기업 주제 탭은 내 주제에 맞춰 뺐습니다(2026-12-03). 탭은 여행 준비 · 촬영지 지도 · AI 플래너 · 내 여행 네 개.
+  testWidgets('탭은 여행 준비 · 촬영지 지도 · AI 플래너 · 내 여행 네 개이고, 첫 화면은 여행 준비', (tester) async {
     await pumpApp(tester, FakeApi());
 
     final bar = find.byType(NavigationBar);
-    expect(find.descendant(of: bar, matching: find.byType(NavigationDestination)), findsNWidgets(3));
-    for (final label in ['여행 준비', 'AI 플래너', '내 여행']) {
+    expect(find.descendant(of: bar, matching: find.byType(NavigationDestination)), findsNWidgets(4));
+    for (final label in ['여행 준비', '촬영지 지도', 'AI 플래너', '내 여행']) {
       expect(find.descendant(of: bar, matching: find.text(label)), findsOneWidget);
     }
     for (final gone in ['홈', '탐색', '기업 주제']) {
       expect(find.descendant(of: bar, matching: find.text(gone)), findsNothing);
     }
     expect(find.text('넷플릭스 시리즈 속 제주'), findsOneWidget);
+  });
+
+  testWidgets('촬영지 지도 탭: 지도 카테고리로 시작하고, 촬영지마다 이름 단추가 있다', (tester) async {
+    await pumpApp(tester, FakeApi());
+
+    await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('촬영지 지도')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.text('K-드라마 촬영지 지도'), findsWidgets); // 제목 + 카테고리 칩
+    expect(find.byType(FlagMark), findsWidgets);
   });
 
   testWidgets('내 여행: Supabase 설정이 없으면 안내 문구(앱이 죽지 않음)', (tester) async {

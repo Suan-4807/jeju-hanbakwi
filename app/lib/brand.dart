@@ -37,6 +37,9 @@ class VisitorCopy {
   static const navLabel = '여행 준비';
   static const navLabelEn = 'Plan Your Jeju Trip';
   static const badge = '기업 과제 · 학습용 샘플 · Company project · Learning sample';
+  static const mapNav = '촬영지 지도'; // 아래 탭 (글자가 길어 줄임)
+  static const mapTitle = ('K-드라마 촬영지 지도', 'K-Drama Filming Map');
+  static const mapHint = ('깃발을 누르면 장소와 예고편이 열려요.', 'Tap a flag to see the place and its trailer.');
   static const scenesTitle = ('드라마·영화 속 제주, 골라 보세요', 'Pick a Jeju spot from K-dramas and films');
   static const menuTitle = ('제주 메뉴, 사진으로 읽기', 'Read Jeju Menus with Photos');
   static const routeTitle = ('넷플릭스에 나온 촬영지 가보기', 'Visit Filming Locations Seen on Netflix');
@@ -48,6 +51,7 @@ class VisitorCopy {
   static const showToDriver = ('기사님께 이 화면을 보여 주세요', 'Show this screen to the driver');
   static const features = [
     ('드라마·영화 속 제주', 'Jeju on Screen'),
+    ('K-드라마 촬영지 지도', 'K-Drama Map'),
     ('메뉴 읽기', 'Read the Menu'),
     ('길찾기', 'Directions'),
   ];

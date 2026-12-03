@@ -7,10 +7,11 @@ import 'auth/favorites_store.dart';
 
 /// 탭 이동과 탭 사이 전달을 맡는 작은 컨트롤러.
 class ShellController extends ChangeNotifier {
-  // 탭 순서: 여행 준비 · AI 플래너 · 내 여행 (home_shell.dart 의 _tabs 와 같은 순서)
+  // 탭 순서: 여행 준비 · 촬영지 지도 · AI 플래너 · 내 여행 (home_shell.dart 의 _tabs 와 같은 순서)
   static const visitorTab = 0;
-  static const plannerTab = 1;
-  static const tripsTab = 2;
+  static const mapTab = 1;
+  static const plannerTab = 2;
+  static const tripsTab = 3;
 
   int tab = visitorTab;
   String? plannerPrefill;

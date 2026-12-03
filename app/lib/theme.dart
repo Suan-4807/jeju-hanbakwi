@@ -21,6 +21,7 @@ class AppColors {
   // 귤이(챗봇 캐릭터). 웹 globals.css 의 tangerine 토큰과 같은 값 — 버튼 주황보다 연하게.
   static const tangerine = Color(0xFFFFA54F); // 몸통
   static const tangerineDark = Color(0xFFF08A2C); // 껍질 점
+  static const film = Color(0xFF8B5CF6); // 촬영지 지도: 영화 깃발 (넷플릭스=primary, 드라마=secondary 와 구분)
 }
 
 class AppRadius {

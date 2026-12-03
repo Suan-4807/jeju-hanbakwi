@@ -1,5 +1,5 @@
 // 여행 준비 탭 (기업 과제 · 내 주제). 웹 /visitors 화면을 앱으로 옮긴 것입니다.
-// 위: 기능 칩(드라마·영화 속 제주 / 메뉴 읽기 / 길찾기) → 아래: 고른 기능의 화면.
+// 위: 기능 칩(드라마·영화 속 제주 / 촬영지 지도 / 메뉴 읽기 / 길찾기) → 아래: 고른 기능의 화면.
 // 데이터는 서버(api)의 /visitor/... 에서 받고, 꺼져 있으면 오류 안내와 다시 시도 버튼을 보여 줍니다.
 import 'package:flutter/material.dart';
 
@@ -12,11 +12,15 @@ import '../../widgets/state_views.dart';
 import 'chat_sheet.dart';
 import 'menu_view.dart';
 import 'route_view.dart';
+import 'scene_map_view.dart';
 import 'scenes_view.dart';
 import 'visitor_widgets.dart';
 
 class VisitorScreen extends StatefulWidget {
-  const VisitorScreen({super.key});
+  const VisitorScreen({super.key, this.initialFeature = VisitorFeature.scenes});
+
+  /// 아래 '촬영지 지도' 탭은 같은 화면을 지도 카테고리로 시작합니다(웹 /map 과 같게).
+  final VisitorFeature initialFeature;
 
   @override
   State<VisitorScreen> createState() => _VisitorScreenState();
@@ -34,7 +38,7 @@ class _VisitorScreenState extends State<VisitorScreen> {
     // AppScope 는 initState 에서 못 꺼내므로, 처음 한 번만 여기서 불러옵니다.
     if (_started) return;
     _started = true;
-    _controller = VisitorController(api: AppScope.of(context).api)..load();
+    _controller = VisitorController(api: AppScope.of(context).api, feature: widget.initialFeature)..load();
   }
 
   @override
@@ -93,6 +97,7 @@ class _VisitorScreenState extends State<VisitorScreen> {
                         const SizedBox(height: 20),
                         switch (c.feature) {
                           VisitorFeature.scenes => ScenesView(controller: c),
+                          VisitorFeature.map => SceneMapView(controller: c),
                           VisitorFeature.menu => MenuView(controller: c),
                           VisitorFeature.route => RouteView(controller: c),
                         },
@@ -114,7 +119,7 @@ class _FeatureChips extends StatelessWidget {
   final VisitorFeature value;
   final ValueChanged<VisitorFeature> onChanged;
 
-  static const _icons = [Icons.movie_outlined, Icons.restaurant_menu, Icons.directions];
+  static const _icons = [Icons.movie_outlined, Icons.flag_outlined, Icons.restaurant_menu, Icons.directions];
 
   @override
   Widget build(BuildContext context) {

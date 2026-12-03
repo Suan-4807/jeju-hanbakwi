@@ -6,12 +6,12 @@ import '../visitor.dart';
 import 'safe_notifier.dart';
 
 /// 화면의 세 기능. 기업 과제의 "막히는 곳" 세 가지(이름을 못 찾음 · 메뉴를 못 읽음 · 차 없이 못 감)와 짝지었습니다.
-enum VisitorFeature { scenes, menu, route }
+enum VisitorFeature { scenes, map, menu, route }
 
 /// 여행 준비 탭 전체의 상태: 불러오기 · 고른 기능 · 메뉴 체크리스트 · 길찾기.
 /// 촬영지 상세의 "여기로 길찾기"가 길찾기 기능을 바꾸므로 한곳에 모았습니다.
 class VisitorController extends ChangeNotifier with SafeNotifier {
-  VisitorController({required this.api});
+  VisitorController({required this.api, this.feature = VisitorFeature.scenes});
   final ApiClient api;
 
   bool loading = true;
@@ -19,7 +19,7 @@ class VisitorController extends ChangeNotifier with SafeNotifier {
   VisitorData? data;
   Map<String, List<Eatery>> _plan = const {};
 
-  VisitorFeature feature = VisitorFeature.scenes;
+  VisitorFeature feature; // 촬영지 지도 탭은 map 으로 시작합니다
   MenuPrefs prefs = const MenuPrefs();
   String? goalId; // 도착지 촬영지 id. null 이면 첫 곳
   int startIndex = 0; // startPoints 중 출발지

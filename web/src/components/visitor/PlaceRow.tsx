@@ -1,12 +1,14 @@
 "use client";
 
 // 가로로 넘기는 사진 줄 하나 (예: "K-드라마 속 제주"). 사진에 마우스를 올리면 살짝 커집니다.
+// 썸네일은 그 장소 작품의 공식 예고편 장면입니다(lib/youtube.ts 의 trailerFrames). 예고편이 없으면 원래 사진.
 // 스크롤 막대를 숨겨 마우스로는 옆으로 넘길 수 없어서, 양옆에 ◀ ▶ 버튼을 둡니다(넘길 것이 남았을 때만).
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Play } from "lucide-react";
 import { Bi } from "@/components/Bi";
 import type { ScenePlace } from "@/lib/screen-places";
 import { showOf } from "@/lib/screen-places";
+import { trailerFrames } from "@/lib/youtube";
 import { MediaImage } from "./Media";
 
 type Props = {
@@ -19,6 +21,10 @@ type Props = {
 export function PlaceRow({ title, titleEn, places, onOpen }: Props) {
   const list = useRef<HTMLUListElement>(null);
   const [edge, setEdge] = useState({ left: false, right: false });
+  const frames = useMemo(
+    () => trailerFrames(places.map((p) => ({ id: p.id, youtubeId: showOf(p).video?.youtubeId }))),
+    [places],
+  );
 
   // 지금 위치에서 왼쪽 · 오른쪽으로 더 넘길 것이 있는지
   const measure = useCallback(() => {
@@ -59,6 +65,7 @@ export function PlaceRow({ title, titleEn, places, onOpen }: Props) {
         >
           {places.map((place) => {
             const show = showOf(place);
+            const frame = frames.get(place.id);
             return (
               <li key={place.id} className="w-60 shrink-0 md:w-72">
                 <button
@@ -67,7 +74,7 @@ export function PlaceRow({ title, titleEn, places, onOpen }: Props) {
                   className="group relative block aspect-video w-full overflow-hidden rounded-md text-left transition-transform duration-200 hover:z-10 hover:scale-105 focus-visible:scale-105"
                 >
                   <MediaImage
-                    photo={place.photo}
+                    photo={frame ? { src: frame, author: "", license: "", page: "" } : place.photo}
                     alt={`${place.ko} ${place.en}`}
                     fallbackTitle={show.ko}
                     quiet
@@ -76,7 +83,7 @@ export function PlaceRow({ title, titleEn, places, onOpen }: Props) {
                   {show.video && (
                     <span className="absolute right-2 top-2 flex items-center gap-1 rounded-sm bg-black/70 px-1.5 py-0.5 text-[10px] font-bold">
                       <Play size={10} fill="currentColor" aria-hidden="true" />
-                      영상 Video
+                      공식 예고편 Official trailer
                     </span>
                   )}
                   <span className="absolute inset-x-0 bottom-0 p-3">

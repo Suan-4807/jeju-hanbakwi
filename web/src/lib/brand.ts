@@ -46,8 +46,8 @@ export const VISITOR_COPY = {
   mapHint: { ko: "깃발을 누르면 장소와 예고편이 열려요.", en: "Tap a flag to see the place and its trailer." },
   routeTitle: { ko: "넷플릭스에 나온 촬영지 가보기", en: "Visit Filming Locations Seen on Netflix" },
   photoNote: {
-    ko: "영상은 넷플릭스·방송사·배급사가 공식 유튜브 채널에 올린 것을 유튜브 플레이어로 재생합니다. 사진은 위키미디어 공용의 자유 이용 사진이고, 저작자를 함께 적었습니다.",
-    en: "Videos are played from the official YouTube channels of Netflix, broadcasters and distributors. Photos are freely licensed images from Wikimedia Commons, credited to their authors.",
+    ko: "영상과 장소 카드의 장면은 넷플릭스·방송사·배급사가 공식 유튜브 채널에 올린 예고편(유튜브가 주는 썸네일)입니다. 상세 창의 장소 사진은 위키미디어 공용의 자유 이용 사진이고, 저작자를 함께 적었습니다.",
+    en: "Videos and card stills come from official trailers on the YouTube channels of Netflix, broadcasters and distributors (thumbnails served by YouTube). Place photos in the detail view are freely licensed images from Wikimedia Commons, credited to their authors.",
   },
   noDish: {
     ko: "고른 조건에 맞는 음식이 없어요. 체크를 몇 개 풀어 보세요.",

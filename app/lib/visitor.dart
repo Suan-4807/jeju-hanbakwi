@@ -63,6 +63,28 @@ Point landTarget(ScenePlace p) => p.hasFerry
 String youtubeThumb(String id) => 'https://i.ytimg.com/vi/$id/hqdefault.jpg';
 String youtubeWatchUrl(String id) => 'https://www.youtube.com/watch?v=$id';
 
+/// 촬영지 카드 썸네일 = 공식 예고편의 장면 (웹 lib/youtube.ts 와 같음).
+/// 장면을 캡처해 다시 올리지 않고, 유튜브가 그 영상에 붙여 주는 이미지 주소를 그대로 씁니다.
+/// (hqdefault: 대표 썸네일, hq1 · hq2 · hq3: 유튜브가 영상에서 자동으로 뽑은 장면)
+const trailerFrameNames = ['hqdefault', 'hq1', 'hq2', 'hq3'];
+
+String youtubeFrameUrl(String id, int frame) =>
+    'https://i.ytimg.com/vi/$id/${trailerFrameNames[frame % trailerFrameNames.length]}.jpg';
+
+/// 같은 예고편을 쓰는 장소끼리는 서로 다른 장면이 되게, 장소 id → 썸네일 주소. 예고편이 없는 장소는 빠집니다.
+Map<String, String> trailerFrames(List<ScenePlace> places) {
+  final used = <String, int>{};
+  final frames = <String, String>{};
+  for (final p in places) {
+    final id = p.youtubeId;
+    if (id == null || id.isEmpty) continue;
+    final n = used[id] ?? 0;
+    used[id] = n + 1;
+    frames[p.id] = youtubeFrameUrl(id, n);
+  }
+  return frames;
+}
+
 // ---------- 메뉴 체크리스트 ----------
 
 class MenuPrefs {

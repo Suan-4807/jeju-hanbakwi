@@ -66,6 +66,7 @@ class _PlaceRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (places.isEmpty) return const SizedBox.shrink(); // 그 종류의 촬영지가 없으면 줄을 숨김
+    final frames = trailerFrames(places); // 썸네일 = 공식 예고편 장면
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -77,7 +78,7 @@ class _PlaceRow extends StatelessWidget {
             scrollDirection: Axis.horizontal,
             itemCount: places.length,
             separatorBuilder: (_, __) => const SizedBox(width: 10),
-            itemBuilder: (_, i) => _PlaceTile(place: places[i], onTap: () => onOpen(places[i])),
+            itemBuilder: (_, i) => _PlaceTile(place: places[i], thumb: frames[places[i].id], onTap: () => onOpen(places[i])),
           ),
         ),
       ],
@@ -86,8 +87,9 @@ class _PlaceRow extends StatelessWidget {
 }
 
 class _PlaceTile extends StatelessWidget {
-  const _PlaceTile({required this.place, required this.onTap});
+  const _PlaceTile({required this.place, required this.thumb, required this.onTap});
   final ScenePlace place;
+  final String? thumb; // 예고편 장면 (없으면 장소 사진)
   final VoidCallback onTap;
 
   @override
@@ -100,7 +102,7 @@ class _PlaceTile extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              NetPhoto(place.imageUrl, height: 112, icon: Icons.movie_outlined),
+              NetPhoto(thumb ?? place.imageUrl, height: 112, icon: Icons.movie_outlined),
               Padding(
                 padding: const EdgeInsets.all(8),
                 child: BiText(place.ko, place.en, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),

@@ -9,6 +9,19 @@ import 'package:jeju_hanbakwi/visitor.dart';
 import 'visitor_support.dart';
 
 void main() {
+  test('예고편 장면 썸네일: 같은 예고편이면 대표 → hq1 → hq2 → hq3 → 다시 대표, 예고편 없으면 빠짐', () {
+    ScenePlace p(String id, String? yt) =>
+        ScenePlace(id: id, showKo: 's', showEn: 's', showKind: 'drama', ko: id, en: id, youtubeId: yt);
+    final f = trailerFrames([p('a', 'v'), p('b', 'v'), p('c', 'w'), p('d', 'v'), p('e', 'v'), p('f', 'v'), p('g', null)]);
+    expect(f['a'], 'https://i.ytimg.com/vi/v/hqdefault.jpg');
+    expect(f['b'], 'https://i.ytimg.com/vi/v/hq1.jpg');
+    expect(f['c'], 'https://i.ytimg.com/vi/w/hqdefault.jpg');
+    expect(f['d'], 'https://i.ytimg.com/vi/v/hq2.jpg');
+    expect(f['e'], 'https://i.ytimg.com/vi/v/hq3.jpg');
+    expect(f['f'], 'https://i.ytimg.com/vi/v/hqdefault.jpg');
+    expect(f.containsKey('g'), isFalse);
+  });
+
   group('모델', () {
     test('서버 응답을 촬영지로 바꾸고, 배 타는 곳이 있으면 섬으로 본다', () {
       final p = ScenePlace.fromJson(placeJson(id: 'gapado', ferry: true));

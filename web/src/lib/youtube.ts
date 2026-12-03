@@ -20,3 +20,27 @@ export function youtubeThumbUrl(id: string) {
 export function youtubeWatchUrl(id: string) {
   return `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
 }
+
+// 촬영지 카드 썸네일 = 공식 예고편의 장면.
+// 장면을 캡처해 다시 올리지 않고, 유튜브가 그 영상에 붙여 주는 이미지 주소를 그대로 씁니다.
+// (hqdefault: 대표 썸네일, hq1 · hq2 · hq3: 유튜브가 영상의 앞 · 가운데 · 뒤에서 자동으로 뽑은 장면)
+// 카드를 누르면 바로 그 예고편이 재생되므로, 썸네일은 그 영상의 미리보기로만 쓰입니다.
+export const TRAILER_FRAMES = ["hqdefault", "hq1", "hq2", "hq3"] as const;
+
+export function youtubeFrameUrl(id: string, frame: number) {
+  const name = TRAILER_FRAMES[frame % TRAILER_FRAMES.length];
+  return `https://i.ytimg.com/vi/${encodeURIComponent(id)}/${name}.jpg`;
+}
+
+/** 같은 예고편을 쓰는 장소끼리는 서로 다른 장면이 되게, 장소 id → 썸네일 주소. 예고편이 없는 장소는 빠집니다. */
+export function trailerFrames(items: { id: string; youtubeId?: string }[]) {
+  const used = new Map<string, number>(); // 예고편마다 지금까지 쓴 장면 수
+  const frames = new Map<string, string>();
+  for (const { id, youtubeId } of items) {
+    if (!youtubeId) continue;
+    const n = used.get(youtubeId) ?? 0;
+    used.set(youtubeId, n + 1);
+    frames.set(id, youtubeFrameUrl(youtubeId, n));
+  }
+  return frames;
+}

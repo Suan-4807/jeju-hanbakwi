@@ -1,6 +1,6 @@
 // 음식 상세 (화면 위에 뜨는 창 안): 사진 → 이름 · 풀이 · 식단 표시 → 이 음식을 먹을 수 있는 곳.
 import { Globe, MapPin, Store } from "lucide-react";
-import { Bi } from "@/components/Bi";
+import { Bi, Tr } from "@/components/Bi";
 import { ALLERGENS, type JejuDish } from "@/lib/jeju-menu";
 import { EATERY_KIND, needsMenuCheck, type Eatery } from "@/lib/jeju-restaurants";
 import { googleSearchUrl, naverFoodSearchUrl, naverWebSearchUrl } from "@/lib/map-links";
@@ -8,7 +8,11 @@ import { isHalalFriendly } from "@/lib/menu-filter";
 import { ActionButton } from "./LinkButton";
 import { PhotoCredit } from "./Media";
 
-const SPICY = ["안 매움 · Not spicy", "조금 매움 · Mild", "매움 · Spicy"];
+const SPICY = [
+  { ko: "안 매움", en: "Not spicy" },
+  { ko: "조금 매움", en: "Mild" },
+  { ko: "매움", en: "Spicy" },
+];
 
 function Tag({ children, tone = "plain" }: { children: React.ReactNode; tone?: "plain" | "good" | "warn" }) {
   const color = { plain: "bg-white/10", good: "bg-secondary", warn: "bg-primary-dark" }[tone];
@@ -26,10 +30,10 @@ export function DishDetail({ dish, eateries }: { dish: JejuDish; eateries: Eater
       </div>
 
       <div className="space-y-3 p-6">
-        {dish.official7 && <p className="text-xs font-bold text-primary">제주 7대 향토음식 · Jeju&apos;s 7 signature dishes</p>}
+        {dish.official7 && <p className="text-xs font-bold text-primary"><Bi ko="제주 7대 향토음식 ·" en="Jeju's 7 signature dishes" /></p>}
         <h2 className="flex flex-wrap items-baseline gap-x-3">
           <span className="text-3xl font-extrabold">{dish.ko}</span>
-          <span className="text-xl font-bold">{dish.en}</span>
+          <Tr en={dish.en} className="text-xl font-bold" />
           <span className="text-night-muted">
             {dish.roman} · {dish.zh}
           </span>
@@ -43,12 +47,12 @@ export function DishDetail({ dish, eateries }: { dish: JejuDish; eateries: Eater
           <Bi ko={dish.about} en={dish.aboutEn} stacked />
         </p>
         <div className="flex flex-wrap gap-1">
-          <Tag tone={dish.spicy ? "warn" : "good"}>{SPICY[dish.spicy]}</Tag>
-          {dish.pork && <Tag tone="warn">돼지고기 Pork</Tag>}
-          {dish.otherMeat && <Tag tone="warn">육류 Meat</Tag>}
-          {dish.cookingWine && <Tag tone="warn">맛술 Cooking wine</Tag>}
-          {isHalalFriendly(dish) && <Tag tone="good">할랄 Halal-friendly</Tag>}
-          {dish.vegan && <Tag tone="good">비건 Vegan</Tag>}
+          <Tag tone={dish.spicy ? "warn" : "good"}><Bi {...SPICY[dish.spicy]} /></Tag>
+          {dish.pork && <Tag tone="warn"><Bi ko="돼지고기" en="Pork" /></Tag>}
+          {dish.otherMeat && <Tag tone="warn"><Bi ko="육류" en="Meat" /></Tag>}
+          {dish.cookingWine && <Tag tone="warn"><Bi ko="맛술" en="Cooking wine" /></Tag>}
+          {isHalalFriendly(dish) && <Tag tone="good"><Bi ko="할랄" en="Halal-friendly" /></Tag>}
+          {dish.vegan && <Tag tone="good"><Bi ko="비건" en="Vegan" /></Tag>}
           {allergenNames.length > 0 && <Tag>⚠ {allergenNames.join(", ")}</Tag>}
         </div>
         <PhotoCredit photo={dish.photo} />
@@ -71,11 +75,11 @@ export function DishDetail({ dish, eateries }: { dish: JejuDish; eateries: Eater
           <div className="flex flex-wrap gap-2">
             <ActionButton primary href={googleSearchUrl(`${dish.roman} Jeju`)}>
               <Globe size={16} aria-hidden="true" />
-              구글 지도 Google Maps (English)
+              <Bi ko="구글 지도" en="Google Maps (English)" />
             </ActionButton>
             <ActionButton href={naverFoodSearchUrl(dish.ko)}>
               <MapPin size={16} aria-hidden="true" />
-              네이버 지도 Naver Map (한국어 Korean)
+              <Bi ko="네이버 지도" en="Naver Map (Korean)" />
             </ActionButton>
           </div>
         </div>
@@ -95,7 +99,7 @@ export function DishDetail({ dish, eateries }: { dish: JejuDish; eateries: Eater
                     <span className="font-semibold">{e.en}</span>
                     {needsMenuCheck(e, dish.id) && (
                       <span className="rounded-sm bg-primary-dark px-1.5 py-0.5 text-[10px] font-bold">
-                        메뉴 확인 필요 · Check the menu
+                        <Bi ko="메뉴 확인 필요 ·" en="Check the menu" />
                       </span>
                     )}
                   </p>
@@ -107,10 +111,10 @@ export function DishDetail({ dish, eateries }: { dish: JejuDish; eateries: Eater
                   </p>
                   <p className="flex flex-wrap gap-3 text-xs">
                     <a href={googleSearchUrl(`${e.en} Jeju`)} target="_blank" rel="noopener noreferrer" className="text-primary underline">
-                      구글 지도 Google Maps
+                      <Bi ko="구글 지도" en="Google Maps" />
                     </a>
                     <a href={naverWebSearchUrl(e.ko)} target="_blank" rel="noopener noreferrer" className="text-primary underline">
-                      네이버 지도 Naver Map
+                      <Bi ko="네이버 지도" en="Naver Map" />
                     </a>
                     <a href={e.source.url} target="_blank" rel="noopener noreferrer" className="text-night-muted underline">
                       출처 Source: {e.source.label}

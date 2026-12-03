@@ -1,7 +1,7 @@
 "use client";
 
 // 메뉴 읽기: 체크리스트 → 맞는 음식 사진 타일 → 누르면 화면 위에 창이 떠서 풀이 · 먹을 수 있는 곳을 바로 보여 줍니다.
-import { Bi } from "@/components/Bi";
+import { Bi, Tr } from "@/components/Bi";
 import { useMenuPicker } from "@/hooks/useMenuPicker";
 import { VISITOR_COPY } from "@/lib/brand";
 import type { JejuDish } from "@/lib/jeju-menu";
@@ -57,7 +57,7 @@ export function MenuSection({ dishes, eateries }: { dishes: JejuDish[]; eateries
             <div key={w.ko} className="flex flex-wrap gap-x-2">
               <dt className="font-semibold">{w.ko}</dt>
               <dd className="text-night-muted">
-                {w.meaning} · {w.en}
+                {w.meaning} · <Tr en={w.en} />
               </dd>
             </div>
           ))}

@@ -1,5 +1,6 @@
 // 사진 한 장(없으면 대체 그림)과 사진 출처 한 줄.
 // 자유 이용 사진도 저작자·라이선스를 밝혀야 하므로 사진이 있는 곳에는 항상 출처를 함께 둡니다.
+import { Bi } from "@/components/Bi";
 import { Clapperboard } from "lucide-react";
 import type { Photo } from "@/lib/screen-places";
 
@@ -33,7 +34,7 @@ export function MediaImage({ photo, alt, fallbackTitle, className = "", quiet = 
       {!quiet && (
         <>
           <span className="text-lg font-extrabold">{fallbackTitle}</span>
-          <span className="text-xs opacity-80">자유 이용 사진을 아직 찾지 못했어요 · No free photo found yet</span>
+          <span className="text-xs opacity-80"><Bi ko="자유 이용 사진을 아직 찾지 못했어요 ·" en="No free photo found yet" /></span>
         </>
       )}
     </div>
@@ -44,7 +45,7 @@ export function PhotoCredit({ photo }: { photo?: Photo }) {
   if (!photo) return null;
   return (
     <p className="text-[11px] text-night-muted">
-      사진 Photo:{" "}
+      <Bi ko="사진" en="Photo" />:{" "}
       <a href={photo.page} target="_blank" rel="noopener noreferrer" className="underline hover:text-night-text">
         {photo.author} · {photo.license}
       </a>

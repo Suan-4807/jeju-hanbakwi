@@ -5,6 +5,7 @@
 // - 브라우저는 누르기 전에는 소리를 막으므로 "시작" 버튼을 누르면 소리와 함께 열립니다.
 // - 같은 탭에서 한 번 본 뒤에는 다시 보이지 않습니다(sessionStorage). 저장소를 못 써도 화면은 열립니다.
 // - 움직임을 줄이도록 설정한 사람에게는 애니메이션 없이 바로 엽니다.
+import { Bi } from "@/components/Bi";
 import { useState, useSyncExternalStore } from "react";
 import { Play } from "lucide-react";
 import { BRAND } from "@/lib/brand";
@@ -88,9 +89,9 @@ export function Intro() {
             <Play size={22} fill="currentColor" aria-hidden="true" />
             시작하기 <span className="font-normal">Start</span>
           </button>
-          <p className="text-xs text-night-muted">소리가 나요 · Sound on</p>
+          <p className="text-xs text-night-muted"><Bi ko="소리가 나요 ·" en="Sound on" /></p>
           <button type="button" onClick={skip} className="text-sm text-night-muted underline hover:text-night-text">
-            건너뛰기 Skip
+            <Bi ko="건너뛰기" en="Skip" />
           </button>
         </div>
       )}

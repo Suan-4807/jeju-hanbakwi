@@ -1,5 +1,6 @@
 // 플래너 일정의 하루: 시간대 · 촬영지(누르면 상세 창) · 음식 카드.
-import { Bi } from "@/components/Bi";
+import { Bi, Tr } from "@/components/Bi";
+import { useT } from "@/hooks/useLang";
 import type { JejuDish } from "@/lib/jeju-menu";
 import { planRows, TIME_LABEL, type PlanDay, type PlanRow } from "@/lib/plan";
 import { showOf, type ScenePlace } from "@/lib/screen-places";
@@ -12,7 +13,7 @@ export function PlanDayCard({ day, places, dishes, onOpenPlace }: Props) {
   return (
     <article className="space-y-3 rounded-xl border border-night-line bg-night-raised p-4">
       <h2 className="text-xl font-extrabold">
-        {day.day}일째 <span className="text-base font-normal text-night-muted">Day {day.day}</span>
+        {day.day}일째 <DayLabel n={day.day} />
       </h2>
       <ol className="space-y-2">
         {rows.map((row, i) => (
@@ -46,18 +47,18 @@ function RowBody({ row }: { row: PlanRow }) {
     <>
       <span className="w-14 shrink-0 text-xs font-bold text-primary">
         {time.ko}
-        <span className="block font-normal text-night-muted">{time.en}</span>
+        <Tr en={time.en} className="block font-normal text-night-muted" />
       </span>
       <span className="relative h-14 w-20 shrink-0 overflow-hidden rounded-md">
         <MediaImage photo={isPlace ? row.place.photo : row.dish.photo} alt="" fallbackTitle={show ? show.ko : name.ko} quiet />
       </span>
       <span className="min-w-0 flex-1">
         <span className="block font-bold">
-          {name.ko} <span className="font-normal text-night-muted">{name.en}</span>
+          {name.ko} <Tr en={name.en} className="font-normal text-night-muted" />
         </span>
         {show && (
           <span className="block text-xs text-primary">
-            {show.ko} · {show.en}
+            {show.ko} · <Tr en={show.en} />
           </span>
         )}
         {(row.note.ko || row.note.en) && (
@@ -67,5 +68,16 @@ function RowBody({ row }: { row: PlanRow }) {
         )}
       </span>
     </>
+  );
+}
+
+/** "Day 1" 을 고른 언어로 (第 1 天 · 1日目) */
+function DayLabel({ n }: { n: number }) {
+  const { lang, htmlLang } = useT();
+  const text = lang === "zh" ? `第 ${n} 天` : lang === "ja" ? `${n}日目` : `Day ${n}`;
+  return (
+    <span lang={htmlLang} className="text-base font-normal text-night-muted">
+      {text}
+    </span>
   );
 }

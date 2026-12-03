@@ -4,8 +4,9 @@
 // 서버(POST /visitor/chat)만 부르고, Gemini 키는 서버에만 있습니다.
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
-import { Bi } from "@/components/Bi";
+import { Bi, Tr } from "@/components/Bi";
 import { useAuth } from "@/hooks/useAuth";
+import { useT } from "@/hooks/useLang";
 import { useChat } from "@/hooks/useChat";
 import { CHAT_COPY } from "@/lib/brand";
 import { canSend, QUICK_QUESTIONS, quotaNotice, type ChatMessage } from "@/lib/chat";
@@ -20,6 +21,7 @@ export function ChatBot({ dishes, places, onOpenPlace }: Props) {
   const auth = useAuth();
   const chat = useChat(dishes, places, auth.token);
   const [text, setText] = useState("");
+  const { t } = useT();
   const bottom = useRef<HTMLDivElement>(null);
 
   // 새 말풍선이 생기면 맨 아래로
@@ -101,7 +103,7 @@ export function ChatBot({ dishes, places, onOpenPlace }: Props) {
             onClick={() => submit(q.ask)}
             className="shrink-0 rounded-full border border-primary px-3 py-1 text-xs text-night-text hover:bg-primary/20 disabled:opacity-50"
           >
-            {q.ko} <span className="opacity-75">{q.en}</span>
+            <Bi ko={q.ko} en={q.en} />
           </button>
         ))}
       </div>
@@ -117,7 +119,7 @@ export function ChatBot({ dishes, places, onOpenPlace }: Props) {
           value={text}
           onChange={(e) => setText(e.target.value)}
           maxLength={500}
-          placeholder={`${CHAT_COPY.placeholder.ko} · ${CHAT_COPY.placeholder.en}`}
+          placeholder={`${CHAT_COPY.placeholder.ko} · ${t(CHAT_COPY.placeholder.en)}`}
           aria-label={`${CHAT_COPY.placeholder.ko} ${CHAT_COPY.placeholder.en}`}
           className="min-w-0 flex-1 rounded-full bg-night px-3 py-2 text-sm text-night-text outline-none ring-1 ring-night-line focus:ring-primary"
         />
@@ -152,7 +154,7 @@ function Bubble({ message: m, onOpenPlace }: { message: ChatMessage; onOpenPlace
                 <img src={d.photo.src} alt={`${d.ko} ${d.en}`} loading="lazy" className="aspect-[4/3] w-full object-cover" />
                 <p className="px-2 py-1 text-xs">
                   <span className="block font-bold">{d.ko}</span>
-                  <span className="block text-night-muted">{d.en}</span>
+                  <Tr en={d.en} className="block text-night-muted" />
                 </p>
               </li>
             ))}
@@ -171,7 +173,7 @@ function Bubble({ message: m, onOpenPlace }: { message: ChatMessage; onOpenPlace
                   {p.photo && <img src={p.photo.src} alt="" loading="lazy" className="h-10 w-14 shrink-0 rounded object-cover" />}
                   <span className="min-w-0">
                     <span className="block truncate font-bold">{p.ko}</span>
-                    <span className="block truncate text-night-muted">{p.en}</span>
+                    <Tr en={p.en} className="block truncate text-night-muted" />
                   </span>
                 </button>
               </li>

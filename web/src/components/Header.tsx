@@ -1,10 +1,11 @@
 "use client";
 
-// 넓은 화면: 위쪽 메뉴 / 768px 미만: 아래쪽 탭 2개(외국인 여행 준비 · AI 여행 플래너). 메뉴 글자는 한국어와 영어를 함께 보여 줍니다.
+// 오른쪽 위: 언어 단추(영어 · 중국어 · 일본어). 넓은 화면: 위쪽 메뉴 / 768px 미만: 아래쪽 탭 2개(외국인 여행 준비 · AI 여행 플래너). 메뉴 글자는 한국어와 영어를 함께 보여 줍니다.
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Plane, Sparkles, type LucideIcon } from "lucide-react";
 import { Bi } from "@/components/Bi";
+import { LangSwitcher } from "@/components/LangSwitcher";
 import { BRAND, NAV_ITEMS } from "@/lib/brand";
 
 const ICONS: Record<(typeof NAV_ITEMS)[number]["icon"], LucideIcon> = {
@@ -29,6 +30,7 @@ export function Header() {
             <Bi ko={BRAND.name} en={BRAND.nameEn} />
           </Link>
           {/* 넓은 화면에서만 보이는 상단 메뉴 */}
+          <div className="flex items-center gap-1">
           <nav aria-label="주요 메뉴 Main menu" className="hidden gap-1 md:flex">
             {NAV_ITEMS.map((item) => {
               const active = isActive(pathname, item.href);
@@ -46,6 +48,8 @@ export function Header() {
               );
             })}
           </nav>
+          <LangSwitcher />
+          </div>
         </div>
       </header>
 

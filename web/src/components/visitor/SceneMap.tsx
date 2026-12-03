@@ -1,7 +1,7 @@
 // 촬영지 지도: 제주 섬 지도(OpenStreetMap) 위에 촬영지를 깃발로 꽂아 한눈에 보여 줍니다.
 // 깃발 색은 줄(넷플릭스 · K-드라마 · 영화)마다 다르고, 누르면 상세 창(예고편 바로 재생)이 열립니다.
 // 위치 계산은 lib/scene-map.ts 의 순수 함수가 합니다.
-import { Bi } from "@/components/Bi";
+import { Bi, Tr } from "@/components/Bi";
 import { mapFrame, percent, pinPosition, TILE_SIZE } from "@/lib/scene-map";
 import { SHOW_ROWS, showOf, type ScenePlace, type ShowKind } from "@/lib/screen-places";
 
@@ -61,7 +61,7 @@ export function SceneMap({ places, onOpen }: { places: ScenePlace[]; onOpen: (id
               <span className="pointer-events-none absolute bottom-full left-0 mb-1 hidden whitespace-nowrap rounded bg-night/90 px-2 py-1 text-left text-xs text-night-text group-hover:block group-focus-visible:block">
                 <span className="block font-bold">{place.ko}</span>
                 <span className="block text-night-muted">
-                  {place.en} · {show.ko}
+                  <Tr en={place.en} /> · {show.ko}
                 </span>
               </span>
             </button>

@@ -1,7 +1,8 @@
 // 촬영지 상세 (상세 창 안).
 // 공식 영상이 있으면 맨 위에서 바로 재생하고, 그 아래에 장소 이름 · 지도 버튼 · 장면 설명 · 지금 이곳 사진.
 import { Globe, MapPin, Navigation } from "lucide-react";
-import { Bi } from "@/components/Bi";
+import { Bi, Tr } from "@/components/Bi";
+import { useT } from "@/hooks/useLang";
 import { googleSearchUrl, naverWebSearchUrl } from "@/lib/map-links";
 import { showOf, type ScenePlace } from "@/lib/screen-places";
 import { ActionButton } from "./LinkButton";
@@ -12,7 +13,7 @@ function Row({ ko, en, children }: { ko: string; en: string; children: React.Rea
   return (
     <div>
       <dt className="inline text-night-muted">
-        {ko} {en}:{" "}
+        <Bi ko={ko} en={en} />:{" "}
       </dt>
       <dd className="inline">{children}</dd>
     </div>
@@ -22,6 +23,7 @@ function Row({ ko, en, children }: { ko: string; en: string; children: React.Rea
 /** onRoute 가 없으면(플래너 화면 등) '여기로 길찾기' 버튼을 빼고 그립니다. */
 export function PlaceDetail({ place, onRoute }: { place: ScenePlace; onRoute?: () => void }) {
   const show = showOf(place);
+  const { lang } = useT();
 
   return (
     <article>
@@ -43,11 +45,11 @@ export function PlaceDetail({ place, onRoute }: { place: ScenePlace; onRoute?: (
         <div className="flex flex-wrap gap-2">
           <ActionButton primary href={googleSearchUrl(`${place.en}, Jeju`)}>
             <Globe size={16} aria-hidden="true" />
-            구글 지도 Google Maps (English)
+            <Bi ko="구글 지도" en="Google Maps (English)" />
           </ActionButton>
           <ActionButton href={naverWebSearchUrl(place.ko)}>
             <MapPin size={16} aria-hidden="true" />
-            네이버 지도 Naver Map (한국어 Korean)
+            <Bi ko="네이버 지도" en="Naver Map (Korean)" />
           </ActionButton>
           {onRoute && (
             <ActionButton onClick={onRoute}>
@@ -61,7 +63,7 @@ export function PlaceDetail({ place, onRoute }: { place: ScenePlace; onRoute?: (
       <div className="grid gap-6 p-6 md:grid-cols-[2fr_1fr]">
         <div className="space-y-3">
           <p className="text-sm font-bold text-primary">
-            {show.ko} · {show.en}
+            {show.ko} · <Tr en={show.en} />
           </p>
           <p className="text-lg">
             <Bi ko={place.scene} en={place.sceneEn} stacked />
@@ -77,11 +79,12 @@ export function PlaceDetail({ place, onRoute }: { place: ScenePlace; onRoute?: (
         </div>
         <dl className="space-y-2 text-sm">
           <Row ko="작품" en="Title">
-            {show.ko} ({show.en})
+            {show.ko} (<Tr en={show.en} />)
           </Row>
           <Row ko="장소" en="Place">
-            {place.ko} · {place.en}
-            {place.zh && ` · ${place.zh}`}
+            {place.ko} · <Tr en={place.en} />
+            {/* 영어를 고른 사람에게는 DB 의 중국어 이름도 함께 (중국어를 고르면 위 이름이 이미 중국어) */}
+            {lang === "en" && place.zh && ` · ${place.zh}`}
           </Row>
           <Row ko="지역" en="Area">
             {place.area} · {place.areaEn}

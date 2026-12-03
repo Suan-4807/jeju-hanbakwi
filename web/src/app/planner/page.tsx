@@ -10,6 +10,8 @@ import { Modal } from "@/components/visitor/Modal";
 import { PlaceDetail } from "@/components/visitor/PlaceDetail";
 import { PlanDayCard } from "@/components/visitor/PlanDayCard";
 import { useAuth } from "@/hooks/useAuth";
+import { useT } from "@/hooks/useLang";
+import { dayText } from "@/lib/i18n";
 import { usePlanner } from "@/hooks/usePlanner";
 import { useVisitorData } from "@/hooks/useVisitorData";
 import { PLANNER_COPY, VISITOR_COPY } from "@/lib/brand";
@@ -19,6 +21,7 @@ export default function PlannerPage() {
   const data = useVisitorData();
   const auth = useAuth();
   const planner = usePlanner(auth.token);
+  const { t, lang } = useT();
   const [openedId, setOpenedId] = useState<string | null>(null);
   const opened = data.places.find((p) => p.id === openedId) ?? null;
   const answer = planner.answer;
@@ -59,7 +62,7 @@ export default function PlannerPage() {
                   planner.days === d ? "bg-primary text-white" : "border border-night-line text-night-text hover:border-primary"
                 }`}
               >
-                {d}일 · {d === 1 ? "1 day" : `${d} days`}
+                {d}일 · {dayText(d, lang)}
               </button>
             ))}
           </div>
@@ -74,7 +77,7 @@ export default function PlannerPage() {
             onChange={(e) => planner.setMessage(e.target.value)}
             maxLength={PLAN_MESSAGE_LIMIT}
             rows={2}
-            placeholder={`${PLANNER_COPY.wishPlaceholder.ko} · ${PLANNER_COPY.wishPlaceholder.en}`}
+            placeholder={`${PLANNER_COPY.wishPlaceholder.ko} · ${t(PLANNER_COPY.wishPlaceholder.en)}`}
             className="w-full rounded-lg bg-night px-3 py-2 text-sm outline-none ring-1 ring-night-line focus:ring-primary"
           />
         </label>
@@ -86,7 +89,7 @@ export default function PlannerPage() {
               onClick={() => planner.setMessage(addExample(planner.message, ex.ko))}
               className="rounded-full border border-primary px-3 py-1 text-xs hover:bg-primary/20"
             >
-              {ex.ko} <span className="opacity-75">{ex.en}</span>
+              <Bi ko={ex.ko} en={ex.en} />
             </button>
           ))}
         </div>
@@ -97,7 +100,7 @@ export default function PlannerPage() {
           className="flex items-center gap-2 rounded-full bg-primary px-6 py-2.5 font-bold text-white hover:bg-primary-dark disabled:opacity-50"
         >
           {planner.loading ? <Loader2 size={18} className="animate-spin" aria-hidden="true" /> : <Sparkles size={18} aria-hidden="true" />}
-          {planner.loading ? `${PLANNER_COPY.planning.ko} ${PLANNER_COPY.planning.en}` : `${PLANNER_COPY.submit.ko} ${PLANNER_COPY.submit.en}`}
+          {planner.loading ? <Bi {...PLANNER_COPY.planning} /> : <Bi {...PLANNER_COPY.submit} />}
         </button>
       </form>
 

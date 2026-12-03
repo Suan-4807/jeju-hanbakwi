@@ -3,7 +3,9 @@
 // 길찾기: 도착지(촬영지)와 출발지를 고르면 거리 · 걷는 시간을 어림하고,
 // 구글 지도(영어) · 네이버 지도(웹은 한국어, 앱은 설정에 따라 영어)와 기사님께 보여 줄 한글 카드로 이어 줍니다.
 import { Footprints, BusFront, Globe, LocateFixed, MapPin, Ship, Smartphone } from "lucide-react";
-import { Bi } from "@/components/Bi";
+import { Bi, Tr } from "@/components/Bi";
+import { useT } from "@/hooks/useLang";
+import { driverText, ferryRideText, ferryText, walkText } from "@/lib/i18n";
 import { chipDark } from "@/components/ui";
 import type { useRoute } from "@/hooks/useRoute";
 import { VISITOR_COPY } from "@/lib/brand";
@@ -15,12 +17,13 @@ import { ShowCard } from "./ShowCard";
 
 export function RouteSection({ route }: { route: ReturnType<typeof useRoute> }) {
   const { goal, target, start, advice, here } = route;
+  const { t, lang } = useT(); // 길찾기 안내의 둘째 언어(이름 · 숫자가 들어가는 문장)
 
   return (
     <div className="grid gap-6 md:grid-cols-2">
       <section aria-label="출발지와 도착지 From and to" className="space-y-5 rounded-card bg-night-raised p-5">
         <label className="block space-y-2">
-          <span className="text-xs font-bold text-night-muted">도착지 · To</span>
+          <span className="text-xs font-bold text-night-muted"><Bi ko="도착지 ·" en="To" /></span>
           <select
             value={goal.id}
             onChange={(e) => route.setGoalId(e.target.value)}
@@ -28,14 +31,14 @@ export function RouteSection({ route }: { route: ReturnType<typeof useRoute> }) 
           >
             {route.places.map((p) => (
               <option key={p.id} value={p.id}>
-                {p.ko} ({p.en}) · {showOf(p).ko} ({showOf(p).en})
+                {p.ko} ({t(p.en)}) · {showOf(p).ko} ({t(showOf(p).en)})
               </option>
             ))}
           </select>
         </label>
 
         <div className="space-y-2">
-          <p className="text-xs font-bold text-night-muted">출발지 · From</p>
+          <p className="text-xs font-bold text-night-muted"><Bi ko="출발지 ·" en="From" /></p>
           <div className="flex flex-wrap gap-2">
             {START_POINTS.map((p) => (
               <button
@@ -44,16 +47,16 @@ export function RouteSection({ route }: { route: ReturnType<typeof useRoute> }) 
                 className={chipDark(route.startKey === p.ko)}
                 onClick={() => route.setStartKey(p.ko)}
               >
-                {p.ko} ({p.en})
+                {p.ko} (<Tr en={p.en} />)
               </button>
             ))}
             <button type="button" className={chipDark(route.startKey === "here")} onClick={route.locateMe}>
               <LocateFixed size={14} className="mr-1" aria-hidden="true" />
-              현재 위치 (My location)
+              <Bi ko="현재 위치" en="My location" />
             </button>
           </div>
           {route.startKey === "here" && here.status === "loading" && (
-            <p className="text-sm text-night-muted">현재 위치를 받는 중이에요… · Getting your location…</p>
+            <p className="text-sm text-night-muted"><Bi ko="현재 위치를 받는 중이에요… ·" en="Getting your location…" /></p>
           )}
           {route.startKey === "here" && here.status === "error" && here.message && (
             <p className="text-sm text-primary">
@@ -65,9 +68,9 @@ export function RouteSection({ route }: { route: ReturnType<typeof useRoute> }) 
         {advice && start && (
           <div className="space-y-2 rounded-md bg-night p-4 text-sm">
             <p>
-              {start.ko} ({start.en}) → {target.ko} ({target.en})
+              {start.ko} (<Tr en={start.en} />) → {target.ko} (<Tr en={target.en} />)
               <br />
-              직선 Straight-line distance <b>{advice.km}km</b>
+              <Bi ko="직선" en="Straight-line distance" /> <b>{advice.km}km</b>
             </p>
             {advice.way === "walk" ? (
               <p className="flex items-start gap-1 font-semibold text-secondary">
@@ -75,7 +78,7 @@ export function RouteSection({ route }: { route: ReturnType<typeof useRoute> }) 
                 <Bi
                   stacked
                   ko={`걸어서 약 ${advice.walkMin}분 — 걸어갈 만해요`}
-                  en={`About ${advice.walkMin} min on foot — walkable`}
+                  en={walkText(advice.walkMin, lang)}
                 />
               </p>
             ) : (
@@ -90,7 +93,7 @@ export function RouteSection({ route }: { route: ReturnType<typeof useRoute> }) 
                 <Bi
                   stacked
                   ko={`${goal.ko}는 섬이라 ${goal.ferry.ko}에서 배를 타요. 배 시간은 미리 확인하세요.`}
-                  en={`${goal.en} is an island — take the ferry from ${goal.ferry.en}. Check ferry times in advance.`}
+                  en={ferryText(t(goal.en), t(goal.ferry.en), lang)}
                 />
               </p>
             )}
@@ -107,15 +110,15 @@ export function RouteSection({ route }: { route: ReturnType<typeof useRoute> }) 
         <div className="flex flex-wrap gap-2">
           <ActionButton primary href={googleTransitUrl(target, start)}>
             <Globe size={16} aria-hidden="true" />
-            구글 지도 대중교통 길찾기 Google Maps transit (English)
+            <Bi ko="구글 지도 대중교통 길찾기" en="Google Maps transit" />
           </ActionButton>
           <ActionButton href={naverWebSearchUrl(goal.ko)}>
             <MapPin size={16} aria-hidden="true" />
-            네이버 지도 Naver Map (한국어 Korean)
+            <Bi ko="네이버 지도" en="Naver Map (Korean)" />
           </ActionButton>
           <ActionButton href={naverAppRouteUrl(target, start)} newTab={false}>
             <Smartphone size={16} aria-hidden="true" />
-            네이버 지도 앱 길찾기 Naver Map app
+            <Bi ko="네이버 지도 앱 길찾기" en="Naver Map app" />
           </ActionButton>
         </div>
         <p className="text-xs text-night-muted">
@@ -132,8 +135,8 @@ export function RouteSection({ route }: { route: ReturnType<typeof useRoute> }) 
         koBig={target.ko}
         koLines={[`${target.ko}까지 가 주세요.`, goal.ferry ? `(${goal.ko} 가는 배를 타려고 해요)` : `(${goal.area})`]}
         lines={[
-          `Please take me to ${target.en}.`,
-          goal.ferry ? `(I'm taking the ferry to ${goal.en}.)` : `(${goal.areaEn})`,
+          driverText(t(target.en), lang),
+          goal.ferry ? ferryRideText(t(goal.en), lang) : `(${goal.areaEn})`,
           ...(!goal.ferry && goal.zh ? [goal.zh] : []),
         ]}
       />

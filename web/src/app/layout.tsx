@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Header } from "@/components/Header";
+import { LangProvider } from "@/hooks/useLang";
 import { BRAND } from "@/lib/brand";
 
 export const metadata: Metadata = {
@@ -24,10 +25,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="min-h-screen antialiased">
+        <LangProvider>
         <Header />
         {/* 폭 제한(max-w-6xl)은 각 화면이 정합니다(화면 끝까지 넓히는 화면이 있어서).
             pb-24 는 좁은 화면에서 하단 탭에 내용이 가리지 않게 하는 여백 */}
         <main className="w-full pb-24 md:pb-12">{children}</main>
+        </LangProvider>
       </body>
     </html>
   );

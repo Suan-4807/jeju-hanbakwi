@@ -29,7 +29,7 @@ export function DataStatusNote({ status, onRetry }: { status: DataStatus; onRetr
             className="flex items-center gap-2 rounded-full bg-primary px-5 py-2 font-bold text-white hover:bg-primary-dark"
           >
             <RotateCw size={16} aria-hidden="true" />
-            다시 시도 Retry
+            <Bi ko="다시 시도" en="Retry" />
           </button>
         </>
       )}

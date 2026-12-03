@@ -16,7 +16,7 @@ function Row({ ko, en, children }: { ko: string; en: string; children: React.Rea
   return (
     <div className="flex flex-wrap items-center gap-2">
       <span className="w-full text-xs font-bold text-night-muted md:w-36">
-        {ko} · {en}
+        <Bi ko={`${ko} ·`} en={en} />
       </span>
       {children}
     </div>
@@ -26,7 +26,7 @@ function Row({ ko, en, children }: { ko: string; en: string; children: React.Rea
 export function MenuChecklist({ prefs, onFlag, onAllergen, onTaste, onReset }: Props) {
   const flag = (key: "halal" | "vegan" | "noSpicy", ko: string, en: string) => (
     <button type="button" aria-pressed={prefs[key]} className={chipDark(prefs[key])} onClick={() => onFlag(key)}>
-      {ko} {en}
+      <Bi ko={ko} en={en} />
     </button>
   );
 
@@ -37,7 +37,7 @@ export function MenuChecklist({ prefs, onFlag, onAllergen, onTaste, onReset }: P
           <Bi ko="나에게 맞는 음식만 보기" en="Show only dishes that suit me" />
         </h2>
         <button type="button" onClick={onReset} className="shrink-0 text-xs text-night-muted underline hover:text-night-text">
-          모두 지우기 Clear all
+          <Bi ko="모두 지우기" en="Clear all" />
         </button>
       </div>
       <Row ko="식단" en="Diet">
@@ -51,7 +51,7 @@ export function MenuChecklist({ prefs, onFlag, onAllergen, onTaste, onReset }: P
           return (
             <button key={a.id} type="button" aria-pressed={on} className={chipDark(on)} onClick={() => onAllergen(a.id)}>
               {on ? "✕ " : ""}
-              {a.label} {a.en}
+              <Bi ko={a.label} en={a.en} />
             </button>
           );
         })}
@@ -61,7 +61,7 @@ export function MenuChecklist({ prefs, onFlag, onAllergen, onTaste, onReset }: P
           const on = prefs.tastes.includes(t.id);
           return (
             <button key={t.id} type="button" aria-pressed={on} className={chipDark(on)} onClick={() => onTaste(t.id)}>
-              {t.label} {t.en}
+              <Bi ko={t.label} en={t.en} />
             </button>
           );
         })}

@@ -4,6 +4,7 @@
 // 어떤 안내를 보일지는 lib/chat.ts 의 quotaNotice(순수 함수)가 정합니다.
 import { useState } from "react";
 import { Bi } from "@/components/Bi";
+import { useT } from "@/hooks/useLang";
 import { maskKey } from "@/lib/aiKey";
 import { CHAT_COPY } from "@/lib/brand";
 import type { QuotaNotice } from "@/lib/chat";
@@ -24,6 +25,7 @@ const INPUT = "min-w-0 flex-1 rounded-full bg-night px-3 py-1.5 text-xs text-nig
 export function ChatAccountBar({ notice, email, aiKey, onSendLink, onSignOut, onSaveKey, onForgetKey }: Props) {
   const [panel, setPanel] = useState<"none" | "login" | "key">("none");
   const [text, setText] = useState("");
+  const { t } = useT();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ ko: string; en: string } | null>(null);
 
@@ -73,7 +75,7 @@ export function ChatAccountBar({ notice, email, aiKey, onSendLink, onSignOut, on
         </p>
         {notice.kind === "login" && (
           <button type="button" className={BTN} onClick={() => openPanel("login")}>
-            {CHAT_COPY.login.ko} {CHAT_COPY.login.en}
+            <Bi {...CHAT_COPY.login} />
           </button>
         )}
         {email && !aiKey && (
@@ -107,7 +109,7 @@ export function ChatAccountBar({ notice, email, aiKey, onSendLink, onSignOut, on
               autoComplete={panel === "login" ? "email" : "off"}
               value={text}
               onChange={(e) => setText(e.target.value)}
-              placeholder={panel === "login" ? CHAT_COPY.emailPlaceholder.ko + " · " + CHAT_COPY.emailPlaceholder.en : CHAT_COPY.keyPlaceholder.ko}
+              placeholder={panel === "login" ? CHAT_COPY.emailPlaceholder.ko + " · " + t(CHAT_COPY.emailPlaceholder.en) : CHAT_COPY.keyPlaceholder.ko}
               aria-label={panel === "login" ? CHAT_COPY.emailPlaceholder.en : CHAT_COPY.keyPlaceholder.en}
               className={INPUT}
             />
@@ -119,7 +121,7 @@ export function ChatAccountBar({ notice, email, aiKey, onSendLink, onSignOut, on
             <p className="text-[11px] text-night-muted">
               <Bi {...CHAT_COPY.keyNote} />{" "}
               <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer" className="text-secondary underline">
-                {CHAT_COPY.getKey.ko} {CHAT_COPY.getKey.en}
+                <Bi {...CHAT_COPY.getKey} />
               </a>
             </p>
           )}

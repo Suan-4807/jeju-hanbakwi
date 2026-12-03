@@ -1,4 +1,5 @@
 // 음식 사진 타일. 누르면 창이 떠서 풀이 · 먹을 수 있는 곳을 보여 줍니다.
+import { Bi, Tr } from "@/components/Bi";
 import { Flame } from "lucide-react";
 import type { JejuDish } from "@/lib/jeju-menu";
 
@@ -27,18 +28,16 @@ export function DishTile({ dish, selected, onOpen }: { dish: JejuDish; selected:
       <span className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
       {dish.official7 && (
         <span className="absolute left-2 top-2 rounded-sm bg-primary px-1.5 py-0.5 text-[10px] font-bold leading-tight text-white">
-          제주 7대 향토음식
-          <br />
-          Jeju&apos;s 7 signature dishes
+          <Bi ko="제주 7대 향토음식" en="Jeju's 7 signature dishes" stacked />
         </span>
       )}
       <span className="absolute inset-x-0 bottom-0 p-3">
         <span className="block text-lg font-bold leading-tight">{dish.ko}</span>
-        <span className="block text-xs text-night-muted">{dish.en}</span>
+        <Tr en={dish.en} className="block text-xs text-night-muted" />
         <span className="mt-1 flex flex-wrap gap-1 text-[11px]">
           {dish.spicy > 0 && <Spicy level={dish.spicy} />}
-          {dish.pork && <span className="rounded-sm bg-white/20 px-1">돼지고기 Pork</span>}
-          {dish.vegan && <span className="rounded-sm bg-secondary px-1">비건 Vegan</span>}
+          {dish.pork && <span className="rounded-sm bg-white/20 px-1"><Bi ko="돼지고기" en="Pork" /></span>}
+          {dish.vegan && <span className="rounded-sm bg-secondary px-1"><Bi ko="비건" en="Vegan" /></span>}
         </span>
       </span>
     </button>

@@ -5,7 +5,7 @@
 // 스크롤 막대를 숨겨 마우스로는 옆으로 넘길 수 없어서, 양옆에 ◀ ▶ 버튼을 둡니다(넘길 것이 남았을 때만).
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Play } from "lucide-react";
-import { Bi } from "@/components/Bi";
+import { Bi, Tr } from "@/components/Bi";
 import type { ScenePlace } from "@/lib/screen-places";
 import { showOf } from "@/lib/screen-places";
 import { trailerFrames } from "@/lib/youtube";
@@ -83,7 +83,7 @@ export function PlaceRow({ title, titleEn, places, onOpen }: Props) {
                   {show.video && (
                     <span className="absolute right-2 top-2 flex items-center gap-1 rounded-sm bg-black/70 px-1.5 py-0.5 text-[10px] font-bold">
                       <Play size={10} fill="currentColor" aria-hidden="true" />
-                      공식 예고편 Official trailer
+                      <Bi ko="공식 예고편" en="Official trailer" />
                     </span>
                   )}
                   <span className="absolute inset-x-0 bottom-0 p-3">
@@ -91,10 +91,10 @@ export function PlaceRow({ title, titleEn, places, onOpen }: Props) {
                       {place.ko}
                     </span>
                     <span className="block text-xs text-night-text/80">
-                      {place.en}
+                      <Tr en={place.en} />
                     </span>
                     <span className="block text-[11px] text-night-muted">
-                      {show.ko} · {show.en}
+                      {show.ko} · <Tr en={show.en} />
                     </span>
                   </span>
                 </button>

@@ -38,9 +38,64 @@ SPOTS = [
 ]
 
 
+# 내 주제(촬영지 · 음식 · 식당) 가짜 데이터 — 필드는 003_visitor_topic.sql 과 같습니다.
+def make_place(source_id: str, title_ko: str, kind: str) -> dict:
+    return {
+        "source_id": source_id, "show_ko": "작품", "show_en": "Show", "show_kind": kind,
+        "title_ko": title_ko, "title_en": title_ko, "area": "", "area_en": "", "lat": 33.4, "lng": 126.5,
+        "scene": "장면", "scene_en": "Scene", "video_youtube_id": None, "image_url": None, "image_credit": None,
+        "image_source_url": None, "source_label": "출처", "source_url": "https://example.com",
+    }
+
+
+def make_dish(source_id: str, name_ko: str) -> dict:
+    return {
+        "source_id": source_id, "name_ko": name_ko, "name_en": name_ko, "roman": "", "about": "", "about_en": "",
+        "pork": False, "vegan": False, "spicy": 0, "allergens": [], "official7": False,
+        "image_url": None, "image_credit": None, "image_source_url": None,
+    }
+
+
+def make_eatery(source_id: str, dish_ids: list[str], check_menu: list[str] | None = None) -> dict:
+    return {
+        "source_id": source_id, "name_ko": source_id, "name_en": source_id, "kind": "restaurant",
+        "area": "", "area_en": "", "dish_ids": dish_ids, "check_menu": check_menu or [],
+        "note": "", "note_en": "", "source_label": "출처", "source_url": "https://example.com",
+    }
+
+
+PLACES = [make_place("gimnyeong-beach", "김녕해수욕장", "netflix"), make_place("gapado", "가파도", "drama")]
+DISHES = [make_dish("momguk", "몸국"), make_dish("hoedeopbap", "회덮밥")]
+EATERIES = [
+    make_eatery("sinseol-oreum", ["momguk"]),
+    make_eatery("ujin-haejangguk", ["momguk"], ["hoedeopbap"]),
+    make_eatery("donghae-susan", [], ["hoedeopbap"]),
+]
+
+
 class FakeRepo:
     def __init__(self):
         self.spots = [dict(spot) for spot in SPOTS]
+        self.places = [dict(p) for p in PLACES]
+        self.dishes = [dict(d) for d in DISHES]
+        self.eateries = [dict(e) for e in EATERIES]
+
+    def list_scene_places(self, kind=None):
+        return [p for p in self.places if kind is None or p["show_kind"] == kind]
+
+    def list_dishes(self):
+        return self.dishes
+
+    def get_dish(self, dish_id):
+        return next((d for d in self.dishes if d["source_id"] == dish_id), None)
+
+    def list_eateries(self):
+        return self.eateries
+
+    def list_eateries_for(self, dish_id):
+        sure = [e for e in self.eateries if dish_id in e["dish_ids"]]
+        maybe = [e for e in self.eateries if dish_id in e["check_menu"]]
+        return sure, maybe
 
     def list_spots(self, page=1, size=20):
         start = (page - 1) * size

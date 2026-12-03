@@ -4,14 +4,16 @@
 import { Bi } from "@/components/Bi";
 import { useMenuPicker } from "@/hooks/useMenuPicker";
 import { VISITOR_COPY } from "@/lib/brand";
+import type { JejuDish } from "@/lib/jeju-menu";
+import type { Eatery } from "@/lib/jeju-restaurants";
 import { JEJU_WORDS } from "@/lib/visitor-sample";
 import { DishDetail } from "./DishDetail";
 import { DishTile } from "./DishTile";
 import { MenuChecklist } from "./MenuChecklist";
 import { Modal } from "./Modal";
 
-export function MenuSection() {
-  const m = useMenuPicker();
+export function MenuSection({ dishes, eateries }: { dishes: JejuDish[]; eateries: Eatery[] }) {
+  const m = useMenuPicker(dishes, eateries);
   const openedId = m.opened?.id;
 
   return (

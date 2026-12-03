@@ -8,7 +8,7 @@ import { chipDark } from "@/components/ui";
 import type { useRoute } from "@/hooks/useRoute";
 import { VISITOR_COPY } from "@/lib/brand";
 import { googleTransitUrl, naverAppRouteUrl, naverWebSearchUrl } from "@/lib/map-links";
-import { SCENE_PLACES, showOf } from "@/lib/screen-places";
+import { showOf } from "@/lib/screen-places";
 import { START_POINTS } from "@/lib/visitor-sample";
 import { ActionButton } from "./LinkButton";
 import { ShowCard } from "./ShowCard";
@@ -26,7 +26,7 @@ export function RouteSection({ route }: { route: ReturnType<typeof useRoute> }) 
             onChange={(e) => route.setGoalId(e.target.value)}
             className="w-full rounded-md border border-night-line bg-night px-4 py-2 text-sm text-night-text"
           >
-            {SCENE_PLACES.map((p) => (
+            {route.places.map((p) => (
               <option key={p.id} value={p.id}>
                 {p.ko} ({p.en}) · {showOf(p).ko} ({showOf(p).en})
               </option>

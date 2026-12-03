@@ -71,6 +71,10 @@
 | GET | `/me/trips` | 필요 | 저장한 일정 목록 |
 | POST | `/me/trips` | 필요 | 일정 저장 |
 | DELETE | `/me/trips/{id}` | 필요 | 일정 삭제 |
+| GET | `/visitor/places` | - | 드라마·영화 촬영지 목록 (`?kind=netflix\|drama\|film`) |
+| GET | `/visitor/dishes` | - | 제주 음식 목록 |
+| GET | `/visitor/dishes/{dish_id}/eateries` | - | 그 음식을 먹을 수 있는 곳 (음식이 없으면 404) |
+| GET | `/visitor/eateries` | - | 식당 전체 (화면이 음식마다 겹치지 않게 나눌 때 씀) |
 
 ### GET /status
 
@@ -180,3 +184,17 @@
 - `GET /me/trips` → `[ { "id": 3, "title": "부모님과 제주", "itinerary": [ ... ], "created_at": "2026-12-01T03:00:00+00:00" } ]`
 - `POST /me/trips` 요청 `{ "title": "부모님과 제주", "itinerary": [ ... ] }` → `201` 저장된 일정
 - `DELETE /me/trips/3` → `204` (내 일정이 아니면 404)
+
+### 내 주제: 외국인 여행 준비 (`/visitor/...`)
+
+DB 표는 `supabase/migrations/003_visitor_topic.sql`, 데이터는 `supabase/seed_visitor.sql` 입니다.
+모든 글은 한국어와 영어를 함께 줍니다(`..._en`). id 는 화면 데이터와 같은 글자 id(`source_id`)를 씁니다.
+
+- `GET /visitor/places` → `{ "items": [ScenePlace], "total": 17 }`
+  - ScenePlace: `source_id, show_ko, show_en, show_kind, title_ko, title_en, title_zh, area, area_en, lat, lng, scene, scene_en, video_youtube_id, image_url, image_credit, image_source_url, image_caption, ferry_ko, ferry_en, ferry_lat, ferry_lng(섬이면 배 타는 곳), source_label, source_url`
+- `GET /visitor/dishes` → `{ "items": [Dish], "total": 22 }`
+  - Dish: `source_id, name_ko, name_en, name_zh, wrong_translation, roman, about, about_en, pork, other_meat, cooking_wine, vegan, spicy(0~2), allergens[], tastes[], official7, image_url, image_credit, image_source_url, image_note`
+- `GET /visitor/dishes/{dish_id}/eateries` → `{ "dish_id": "momguk", "items": [Eatery] }`
+  - Eatery: `source_id, name_ko, name_en, kind, area, area_en, note, note_en, source_label, source_url, check_menu(bool — 메뉴 확인 필요)`
+  - 판다고 확인된 곳(`dish_ids`)이 먼저, 메뉴 확인이 필요한 곳(`check_menu`)이 뒤에 옵니다.
+- `GET /visitor/eateries` → `{ "items": [EateryRow], "total": 41 }` — EateryRow 는 Eatery 에서 `check_menu` 가 음식 id 목록(`[]`)이고 `dish_ids[]` 가 더 있습니다.

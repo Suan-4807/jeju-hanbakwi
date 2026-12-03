@@ -45,6 +45,8 @@ export type ScenePlace = {
   photo?: Photo;
   /** 섬처럼 차로 바로 못 가는 곳: 먼저 가야 하는 배 타는 곳 */
   ferry?: { ko: string; en: string; lat: number; lng: number };
+  /** 서버에서 온 장소의 작품이 SHOWS 에 없을 때 쓰는 작품 정보 */
+  show?: Show;
 };
 
 export const SHOW_ROWS: { kind: ShowKind; title: string; titleEn: string }[] = [
@@ -510,13 +512,13 @@ export const SCENE_PLACES: ScenePlace[] = [
   },
 ];
 
-export function showOf(place: ScenePlace) {
-  return SHOWS.find((s) => s.id === place.showId)!;
+export function showOf(place: ScenePlace): Show {
+  return SHOWS.find((s) => s.id === place.showId) ?? place.show!;
 }
 
 /** 작품 종류(넷플릭스 · 드라마 · 영화)별 장소 목록. 화면의 가로 줄 하나가 됩니다. */
-export function placesOfKind(kind: ShowKind) {
-  return SCENE_PLACES.filter((p) => showOf(p).kind === kind);
+export function placesOfKind(kind: ShowKind, places: ScenePlace[] = SCENE_PLACES) {
+  return places.filter((p) => showOf(p).kind === kind);
 }
 
 /** 실제로 버스·택시로 가야 하는 곳: 섬이면 배 타는 곳, 아니면 그 장소 */

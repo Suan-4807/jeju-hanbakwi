@@ -6,6 +6,11 @@
 다른 파일이 기대하는 함수는 아래가 전부입니다. 가짜 DB 도 이 이름과 모양만 맞추면 됩니다.
   list_spots(page, size) → (목록, 전체 개수)
   get_spot(spot_id) → 한 곳 또는 None
+  list_scene_places(kind) → 촬영지 목록      (내 주제)
+  list_dishes() → 음식 목록
+  get_dish(dish_id) → 음식 하나 또는 None
+  list_eateries_for(dish_id) → (확인된 곳, 메뉴 확인이 필요한 곳)
+  list_eateries() → 식당 전체
 """
 
 from functools import lru_cache
@@ -38,6 +43,30 @@ class SupabaseRepo:
     def get_spot(self, spot_id: int):
         result = self.db.table("spots").select("*").eq("id", spot_id).limit(1).execute()
         return result.data[0] if result.data else None
+
+
+    # ---------- 내 주제: 촬영지 · 음식 · 식당 ----------
+    def list_scene_places(self, kind: str | None = None):
+        query = self.db.table("scene_places").select("*")
+        if kind:
+            query = query.eq("show_kind", kind)
+        return query.order("id").execute().data
+
+    def list_dishes(self):
+        return self.db.table("dishes").select("*").order("id").execute().data
+
+    def get_dish(self, dish_id: str):
+        result = self.db.table("dishes").select("*").eq("source_id", dish_id).limit(1).execute()
+        return result.data[0] if result.data else None
+
+    def list_eateries(self):
+        return self.db.table("eateries").select("*").order("id").execute().data
+
+    def list_eateries_for(self, dish_id: str):
+        """→ (그 음식을 판다고 확인된 곳, 메뉴 확인이 필요한 곳)"""
+        sure = self.db.table("eateries").select("*").contains("dish_ids", [dish_id]).order("id").execute().data
+        maybe = self.db.table("eateries").select("*").contains("check_menu", [dish_id]).order("id").execute().data
+        return sure, maybe
 
 
 def get_repo() -> SupabaseRepo:

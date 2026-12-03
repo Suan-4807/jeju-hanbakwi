@@ -3,19 +3,21 @@
 // 드라마 속 제주 화면 전체의 상태: 고른 기능(탭) · 상세 창에 연 촬영지 · 길찾기.
 // 촬영지 상세 창의 "여기로 길찾기"가 길찾기 탭을 바꾸므로 한곳에 모았습니다.
 import { useState } from "react";
-import { SCENE_PLACES } from "@/lib/screen-places";
 import type { Feature } from "@/lib/visitor-sample";
 import { useRoute } from "./useRoute";
+import { useVisitorData } from "./useVisitorData";
 
 export function useVisitorGuide() {
   const [feature, setFeature] = useState<Feature>("scenes");
   const [openedPlaceId, setOpenedPlaceId] = useState<string | null>(null);
-  const route = useRoute();
+  const data = useVisitorData(); // 촬영지 · 음식 · 식당 (서버에서, 안 되면 웹 데이터)
+  const route = useRoute(data.places);
 
   return {
     feature,
     setFeature,
-    openedPlace: SCENE_PLACES.find((p) => p.id === openedPlaceId) ?? null,
+    data,
+    openedPlace: data.places.find((p) => p.id === openedPlaceId) ?? null,
     openPlace: setOpenedPlaceId,
     closePlace: () => setOpenedPlaceId(null),
     route,

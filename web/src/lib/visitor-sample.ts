@@ -2,13 +2,18 @@
 // 아직 서버(api)가 없는 단계라 화면 모양을 보려고 임시로 둡니다. 서버가 생기면 lib/api.ts 로 바꿉니다.
 
 /** 화면의 세 기능. 기업 과제의 "막히는 곳" 세 가지(이름을 못 찾음 · 메뉴를 못 읽음 · 차 없이 못 감)와 하나씩 짝지었습니다. */
-export type Feature = "scenes" | "menu" | "route";
+export type Feature = "scenes" | "map" | "menu" | "route";
 
 export const FEATURES: { id: Feature; label: string; en: string }[] = [
   {
     id: "scenes",
     label: "드라마·영화 속 제주",
     en: "Jeju on Screen",
+  },
+  {
+    id: "map",
+    label: "K-드라마 촬영지 지도",
+    en: "Filming Map",
   },
   {
     id: "menu",

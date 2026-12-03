@@ -10,6 +10,7 @@
   --color-secondary: #0f766e; /* 바다 틸: 태그, 링크 */
   --color-tangerine: #ffa54f; /* 귤이(챗봇 캐릭터) 몸통: 버튼 주황보다 연하게 */
   --color-tangerine-dark: #f08a2c; /* 귤이 껍질 점 */
+  --color-film: #8b5cf6; /* 촬영지 지도: 영화 깃발 (넷플릭스=primary, 드라마=secondary 와 구분) */
   --color-ink: #1f2430; /* 본문 글자 */
   --color-muted: #6b7280; /* 보조 글자 */
   --color-line: #e7e2da; /* 테두리 */

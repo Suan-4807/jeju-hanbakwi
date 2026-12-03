@@ -8,8 +8,8 @@ import { useRoute } from "./useRoute";
 import type { VisitorData } from "./useVisitorData";
 
 /** data 는 서버에서 다 받은 뒤에만 넘깁니다(촬영지가 하나 이상). 받는 중 · 실패 화면은 page.tsx 가 그립니다. */
-export function useVisitorGuide(data: VisitorData) {
-  const [feature, setFeature] = useState<Feature>("scenes");
+export function useVisitorGuide(data: VisitorData, initialFeature: Feature = "scenes") {
+  const [feature, setFeature] = useState<Feature>(initialFeature);
   const [openedPlaceId, setOpenedPlaceId] = useState<string | null>(null);
   const route = useRoute(data.places);
 

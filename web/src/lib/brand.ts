@@ -15,9 +15,8 @@ export const BRAND = {
 
 // 상단 메뉴·하단 탭에서 함께 쓰는 메뉴 목록
 export const NAV_ITEMS = [
-  // 홈 · 탐색은 메뉴에서 뺐습니다(주소는 남아 있음). 외국인 여행자에게 필요한 세 가지만 둡니다.
+  // 홈 · 탐색은 메뉴에서 뺐습니다(주소는 남아 있음). 촬영지 지도는 외국인 여행 준비 안의 카테고리로만 둡니다.
   { href: "/visitors", label: "외국인 여행 준비", en: "Plan Your Jeju Trip", icon: "plane" },
-  { href: "/map", label: "K-드라마 촬영지 지도", en: "K-Drama Map", icon: "map" },
   { href: "/planner", label: "AI 여행 플래너", en: "AI Trip Planner", icon: "sparkles" },
 ] as const;
 

@@ -30,7 +30,7 @@ const FEATURE_TITLE = {
   route: VISITOR_COPY.routeTitle,
 } satisfies Record<Feature, unknown>;
 
-/** 외국인 여행 준비 화면 전체. /map 주소는 같은 화면을 "촬영지 지도" 카테고리로 시작합니다(시작 화면 없이). */
+/** 외국인 여행 준비 화면 전체. initialFeature 를 주면 그 카테고리로 시작합니다(scenes 가 아니면 시작 화면 없이). */
 export function VisitorsScreen({ initialFeature = "scenes" }: { initialFeature?: Feature }) {
   const data = useVisitorData();
 

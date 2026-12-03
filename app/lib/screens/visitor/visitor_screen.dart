@@ -19,7 +19,7 @@ import 'visitor_widgets.dart';
 class VisitorScreen extends StatefulWidget {
   const VisitorScreen({super.key, this.initialFeature = VisitorFeature.scenes});
 
-  /// 아래 '촬영지 지도' 탭은 같은 화면을 지도 카테고리로 시작합니다(웹 /map 과 같게).
+  /// 처음 보여 줄 카테고리 (기본: 드라마·영화 속 제주)
   final VisitorFeature initialFeature;
 
   @override

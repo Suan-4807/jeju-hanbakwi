@@ -1,0 +1,116 @@
+// 여행 준비 탭 (기업 과제 · 내 주제). 웹 /visitors 화면을 앱으로 옮긴 것입니다.
+// 위: 기능 칩(드라마·영화 속 제주 / 메뉴 읽기 / 길찾기) → 아래: 고른 기능의 화면.
+// 데이터는 서버(api)의 /visitor/... 에서 받고, 꺼져 있으면 오류 안내와 다시 시도 버튼을 보여 줍니다.
+import 'package:flutter/material.dart';
+
+import '../../app_scope.dart';
+import '../../brand.dart';
+import '../../controllers/visitor_controller.dart';
+import '../../theme.dart';
+import '../../widgets/state_views.dart';
+import 'menu_view.dart';
+import 'route_view.dart';
+import 'scenes_view.dart';
+import 'visitor_widgets.dart';
+
+class VisitorScreen extends StatefulWidget {
+  const VisitorScreen({super.key});
+
+  @override
+  State<VisitorScreen> createState() => _VisitorScreenState();
+}
+
+class _VisitorScreenState extends State<VisitorScreen> {
+  late final VisitorController _controller;
+  final _scroll = ScrollController();
+  bool _started = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // AppScope 는 initState 에서 못 꺼내므로, 처음 한 번만 여기서 불러옵니다.
+    if (_started) return;
+    _started = true;
+    _controller = VisitorController(api: AppScope.of(context).api)..load();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Theme(
+      data: buildNightTheme(Theme.of(context)),
+      child: Builder(
+        builder: (context) => Scaffold(
+          body: SafeArea(
+            child: ListenableBuilder(
+              listenable: _controller,
+              builder: (context, _) {
+                final c = _controller;
+                if (c.loading) return const LoadingView(message: '불러오는 중 · Loading…');
+                if (c.error != null) return ErrorView(message: c.error!, onRetry: c.load);
+                if (c.places.isEmpty && c.totalDishes == 0) {
+                  return const EmptyView(message: '아직 준비된 여행 정보가 없어요. · No travel info yet.', icon: Icons.luggage_outlined);
+                }
+                return RefreshIndicator(
+                  onRefresh: c.load,
+                  child: CenteredBody(
+                    maxWidth: 960,
+                    child: ListView(
+                      controller: _scroll,
+                      padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+                      children: [
+                        const Text(VisitorCopy.badge, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                        const SizedBox(height: 10),
+                        _FeatureChips(value: c.feature, onChanged: (f) {
+                          c.setFeature(f);
+                          if (_scroll.hasClients) _scroll.jumpTo(0);
+                        }),
+                        const SizedBox(height: 20),
+                        switch (c.feature) {
+                          VisitorFeature.scenes => ScenesView(controller: c),
+                          VisitorFeature.menu => MenuView(controller: c),
+                          VisitorFeature.route => RouteView(controller: c),
+                        },
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _FeatureChips extends StatelessWidget {
+  const _FeatureChips({required this.value, required this.onChanged});
+  final VisitorFeature value;
+  final ValueChanged<VisitorFeature> onChanged;
+
+  static const _icons = [Icons.movie_outlined, Icons.restaurant_menu, Icons.directions];
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        for (final f in VisitorFeature.values)
+          NightChip(
+            icon: _icons[f.index],
+            label: '${VisitorCopy.features[f.index].$1} ${VisitorCopy.features[f.index].$2}',
+            selected: value == f,
+            onTap: () => onChanged(f),
+          ),
+      ],
+    );
+  }
+}

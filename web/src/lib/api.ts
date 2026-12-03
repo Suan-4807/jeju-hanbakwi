@@ -1,6 +1,7 @@
 // 서버(api, FastAPI)를 부르는 곳. 화면 · 훅은 fetch 를 직접 쓰지 않고 여기 함수만 부릅니다.
 // 주소는 web/.env.local 의 NEXT_PUBLIC_API_URL (없으면 로컬 서버 http://localhost:8000).
 import type { ChatAnswer, ChatQuota, ChatTurn } from "./chat";
+import type { PlanAnswer } from "./plan";
 import { toDish, toEatery, toScenePlace, type ApiDish, type ApiEateryRow, type ApiScenePlace } from "./visitor-api";
 
 const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
@@ -39,6 +40,18 @@ export async function sendChat(message: string, history: ChatTurn[], auth: ChatA
   });
   if (!res.ok) throw new ApiError(res.status, `/visitor/chat → ${res.status}`);
   return (await res.json()) as ChatAnswer;
+}
+
+/** 촬영지 여행 플래너. 로그인 · 내 키 규칙과 하루 무료 횟수는 귤이와 같습니다. docs/api.md 참고 */
+export async function requestPlan(days: number, message: string, auth: ChatAuth = {}, signal?: AbortSignal): Promise<PlanAnswer> {
+  const res = await fetch(`${API_URL}/visitor/plan`, {
+    method: "POST",
+    headers: chatHeaders(auth, true),
+    body: JSON.stringify({ days, message }),
+    signal,
+  });
+  if (!res.ok) throw new ApiError(res.status, `/visitor/plan → ${res.status}`);
+  return (await res.json()) as PlanAnswer;
 }
 
 /** 오늘 남은 무료 횟수 */

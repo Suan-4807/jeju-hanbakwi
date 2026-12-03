@@ -19,7 +19,8 @@ function Row({ ko, en, children }: { ko: string; en: string; children: React.Rea
   );
 }
 
-export function PlaceDetail({ place, onRoute }: { place: ScenePlace; onRoute: () => void }) {
+/** onRoute 가 없으면(플래너 화면 등) '여기로 길찾기' 버튼을 빼고 그립니다. */
+export function PlaceDetail({ place, onRoute }: { place: ScenePlace; onRoute?: () => void }) {
   const show = showOf(place);
 
   return (
@@ -48,10 +49,12 @@ export function PlaceDetail({ place, onRoute }: { place: ScenePlace; onRoute: ()
             <MapPin size={16} aria-hidden="true" />
             네이버 지도 Naver Map (한국어 Korean)
           </ActionButton>
-          <ActionButton onClick={onRoute}>
-            <Navigation size={16} aria-hidden="true" />
-            <Bi ko="여기로 길찾기" en="Directions" />
-          </ActionButton>
+          {onRoute && (
+            <ActionButton onClick={onRoute}>
+              <Navigation size={16} aria-hidden="true" />
+              <Bi ko="여기로 길찾기" en="Directions" />
+            </ActionButton>
+          )}
         </div>
       </div>
 

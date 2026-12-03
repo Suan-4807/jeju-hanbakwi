@@ -15,6 +15,7 @@ import '../models/trip.dart';
 import '../models/usage.dart';
 import '../models/visitor.dart';
 import '../models/weather.dart';
+import '../visitor_plan.dart';
 
 /// 서버가 돌려준 오류(또는 서버에 닿지 못한 상황)를 한국어 메시지로 담습니다.
 class ApiException implements Exception {
@@ -143,6 +144,15 @@ class ApiClient {
   /// 귤이 챗봇에게 묻습니다. 서버가 Gemini 를 부르고(키는 서버에만), DB 에 있는 id 만 돌려줍니다.
   Future<ChatAnswer> sendChat(String message, List<Map<String, String>> history) async => ChatAnswer.fromJson(
       await _send('POST', '/visitor/chat', body: {'message': message, 'history': history}) as Map<String, dynamic>);
+
+  /// 촬영지 여행 플래너. 로그인 · 내 키 규칙과 하루 무료 횟수는 귤이와 같습니다(서버 docs/api.md).
+  Future<VisitorPlan> visitorPlan({required int days, String message = ''}) async {
+    // 내 AI 키가 있으면 이 요청에만 함께 보냅니다. 서버는 저장하지 않습니다.
+    final aiKey = aiKeyProvider?.call();
+    final headers = (aiKey != null && aiKey.isNotEmpty) ? {'X-Gemini-Key': aiKey} : null;
+    return VisitorPlan.fromJson(await _send('POST', '/visitor/plan', body: {'days': days, 'message': message}, headers: headers)
+        as Map<String, dynamic>);
+  }
 
   // ---- 로그인이 필요한 주소 ----
 

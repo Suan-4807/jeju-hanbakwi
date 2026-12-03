@@ -56,3 +56,24 @@ class VisitorCopy {
     ('길찾기', 'Directions'),
   ];
 }
+
+/// 촬영지 여행 플래너 탭 (웹 PLANNER_COPY 와 같은 글)
+class PlannerCopy {
+  static const navLabel = 'AI 여행 플래너';
+  static const title = ('드라마 촬영지로 짜는 제주 여행', 'Plan a Jeju trip around K-drama spots');
+  static const lead = (
+    '며칠 머무는지와 바라는 것을 적으면, 촬영지와 제주 음식으로 일정을 짜 드려요.',
+    "Tell us how many days and what you like — we'll plan filming spots and Jeju food for you.",
+  );
+  static const days = ('여행 기간', 'Trip length');
+  static const wish = ('바라는 것 (선택)', 'Your wishes (optional)');
+  static const wishHint = '예: 부모님과, 많이 안 걷게 · e.g. with parents, easy walking';
+  static const submit = '일정 짜기 · Plan my trip';
+  static const planning = '일정을 짜는 중… · Planning…';
+  static const rule = '간단 추천 · Simple plan';
+  static const ruleNote = (
+    'AI 일정은 로그인하면 하루 3번 무료(귤이와 함께 셈)예요. 지금은 섬을 한 바퀴 도는 간단 일정이에요.',
+    'Log in for 3 free AI plans a day (shared with Gyul-i). This is a simple loop-the-island plan.',
+  );
+  static const empty = ("기간을 고르고 '일정 짜기'를 눌러 보세요.", "Pick the trip length and press 'Plan my trip'.");
+}

@@ -5,7 +5,7 @@ import '../brand.dart';
 import '../controllers/visitor_controller.dart';
 import '../theme.dart';
 import 'my_trips_screen.dart';
-import 'planner_screen.dart';
+import 'visitor/visitor_planner_screen.dart';
 import 'visitor/visitor_screen.dart';
 
 /// 탭 4개를 담는 틀. 좁은 화면은 하단 탭, 넓은 화면(웹)은 왼쪽 메뉴.
@@ -16,7 +16,7 @@ class HomeShell extends StatelessWidget {
   static const _tabs = [
     (icon: Icons.movie_outlined, selected: Icons.movie, label: VisitorCopy.navLabel),
     (icon: Icons.flag_outlined, selected: Icons.flag, label: VisitorCopy.mapNav),
-    (icon: Icons.auto_awesome_outlined, selected: Icons.auto_awesome, label: 'AI 플래너'),
+    (icon: Icons.auto_awesome_outlined, selected: Icons.auto_awesome, label: PlannerCopy.navLabel),
     (icon: Icons.luggage_outlined, selected: Icons.luggage, label: '내 여행'),
   ];
 
@@ -32,7 +32,7 @@ class HomeShell extends StatelessWidget {
           children: const [
             VisitorScreen(),
             VisitorScreen(initialFeature: VisitorFeature.map),
-            PlannerScreen(),
+            VisitorPlannerScreen(), // 촬영지 여행 플래너 (서버 /visitor/plan)
             MyTripsScreen(),
           ],
         );

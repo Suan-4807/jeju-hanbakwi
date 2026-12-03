@@ -21,13 +21,13 @@ List<Spot> sampleSpots(int n) => [
 ];
 
 void main() {
-  // 홈 · 탐색 · 기업 주제 탭은 내 주제에 맞춰 뺐습니다(2026-12-03). 탭은 여행 준비 · 촬영지 지도 · AI 플래너 · 내 여행 네 개.
-  testWidgets('탭은 여행 준비 · 촬영지 지도 · AI 플래너 · 내 여행 네 개이고, 첫 화면은 여행 준비', (tester) async {
+  // 홈 · 탐색 · 기업 주제 탭은 내 주제에 맞춰 뺐습니다(2026-12-03). 탭은 여행 준비 · 촬영지 지도 · AI 여행 플래너 · 내 여행 네 개.
+  testWidgets('탭은 여행 준비 · 촬영지 지도 · AI 여행 플래너 · 내 여행 네 개이고, 첫 화면은 여행 준비', (tester) async {
     await pumpApp(tester, FakeApi());
 
     final bar = find.byType(NavigationBar);
     expect(find.descendant(of: bar, matching: find.byType(NavigationDestination)), findsNWidgets(4));
-    for (final label in ['여행 준비', '촬영지 지도', 'AI 플래너', '내 여행']) {
+    for (final label in ['여행 준비', '촬영지 지도', 'AI 여행 플래너', '내 여행']) {
       expect(find.descendant(of: bar, matching: find.text(label)), findsOneWidget);
     }
     for (final gone in ['홈', '탐색', '기업 주제']) {
@@ -72,8 +72,7 @@ void main() {
   testWidgets('플래너: 글을 쓰고 "일정 짜기"를 누르면 결과가 보이고, 글이 비어 있으면 안내만', (tester) async {
     final api = PlanApi();
     await pumpApp(tester, api);
-    await tester.tap(find.text('AI 플래너').last);
-    await tester.pumpAndSettle();
+    await openOldPlanner(tester);
 
     await tester.tap(find.text('일정 짜기'));
     await tester.pump();

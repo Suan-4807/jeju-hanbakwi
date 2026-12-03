@@ -1,5 +1,8 @@
 import 'dart:async';
 
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
 import 'package:jeju_hanbakwi/api/api_client.dart';
 import 'package:jeju_hanbakwi/models/itinerary.dart';
 import 'package:jeju_hanbakwi/models/spot.dart';
@@ -7,6 +10,7 @@ import 'package:jeju_hanbakwi/models/topic.dart';
 import 'package:jeju_hanbakwi/models/trip.dart';
 import 'package:jeju_hanbakwi/models/visitor.dart';
 import 'package:jeju_hanbakwi/models/weather.dart';
+import 'package:jeju_hanbakwi/screens/planner_screen.dart';
 
 import 'topics_support.dart';
 import 'visitor_support.dart';
@@ -170,4 +174,13 @@ class PlanApi extends FakeApi {
     if (failSave) throw const ApiException('로그인이 필요해요.', statusCode: 401);
     return Trip(id: 1, title: title, itinerary: itinerary, createdAt: '');
   }
+}
+
+
+/// 아래 탭에서 빠진 예전 AI 플래너 화면(/agent/plan)을 직접 엽니다. 화면 코드는 남아 있어 테스트도 그대로 둡니다.
+Future<void> openOldPlanner(WidgetTester tester) async {
+  tester.state<NavigatorState>(find.byType(Navigator).first).push(
+        MaterialPageRoute<void>(builder: (_) => const Scaffold(body: PlannerScreen())),
+      );
+  await tester.pumpAndSettle();
 }

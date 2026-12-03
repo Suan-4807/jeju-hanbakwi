@@ -39,8 +39,7 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(JejuApp(api: api, auth: AuthService.disabled()));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('AI 플래너').last);
-    await tester.pumpAndSettle();
+    await openOldPlanner(tester);
     await tester.enterText(find.byType(TextField), '바다 보고 싶어요');
     await tester.tap(find.text('일정 짜기'));
     await tester.pumpAndSettle();

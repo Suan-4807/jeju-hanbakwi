@@ -5,6 +5,16 @@ import type { ScenePlace } from "./screen-places";
 /** 서버에 보내는 지난 대화 한 줄 (docs/api.md 의 POST /visitor/chat) */
 export type ChatTurn = { role: "user" | "bot"; text: string };
 
+/** AI 답을 얼마나 더 받을 수 있는지 (docs/api.md 의 quota) */
+export type ChatQuota = {
+  logged_in: boolean;
+  free_limit: number;
+  free_left: number | null;
+  own_key: boolean;
+  need_key: boolean;
+  key_error: boolean;
+};
+
 /** 서버의 답 */
 export type ChatAnswer = {
   reply: string;
@@ -12,7 +22,28 @@ export type ChatAnswer = {
   place_ids: string[];
   phrase: { ko: string; en: string } | null;
   source: "ai" | "rule";
+  quota?: ChatQuota | null;
 };
+
+/** 채팅 창 위 안내 줄의 종류. 화면은 이 값으로 문구와 버튼을 고릅니다. */
+export type QuotaNotice =
+  | { kind: "noLogin" } // 로그인 설정이 없음(간단 답만)
+  | { kind: "login" } // 로그인하면 하루 무료
+  | { kind: "freeLeft"; left: number; limit: number }
+  | { kind: "needKey" } // 오늘 무료를 다 씀
+  | { kind: "ownKey" } // 내 키로 답하는 중
+  | { kind: "keyError" }; // 내 키로 AI 를 부르지 못함
+
+export function quotaNotice(opts: { loginReady: boolean; loggedIn: boolean; hasKey: boolean; quota: ChatQuota | null }): QuotaNotice {
+  const { loginReady, loggedIn, hasKey, quota } = opts;
+  if (!loginReady) return { kind: "noLogin" };
+  if (!loggedIn) return { kind: "login" };
+  if (quota?.key_error) return { kind: "keyError" };
+  if (hasKey) return { kind: "ownKey" };
+  if (!quota || quota.free_left === null) return { kind: "freeLeft", left: 3, limit: 3 };
+  if (quota.need_key || quota.free_left <= 0) return { kind: "needKey" };
+  return { kind: "freeLeft", left: quota.free_left, limit: quota.free_limit };
+}
 
 /** 화면의 말풍선 하나 */
 export type ChatMessage = {

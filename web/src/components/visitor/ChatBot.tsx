@@ -5,9 +5,11 @@
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { Bi } from "@/components/Bi";
+import { useAuth } from "@/hooks/useAuth";
 import { useChat } from "@/hooks/useChat";
 import { CHAT_COPY } from "@/lib/brand";
-import { canSend, QUICK_QUESTIONS, type ChatMessage } from "@/lib/chat";
+import { canSend, QUICK_QUESTIONS, quotaNotice, type ChatMessage } from "@/lib/chat";
+import { ChatAccountBar } from "./ChatAccountBar";
 import type { JejuDish } from "@/lib/jeju-menu";
 import type { ScenePlace } from "@/lib/screen-places";
 import { Tangerine } from "./Tangerine";
@@ -15,7 +17,8 @@ import { Tangerine } from "./Tangerine";
 type Props = { dishes: JejuDish[]; places: ScenePlace[]; onOpenPlace: (id: string) => void };
 
 export function ChatBot({ dishes, places, onOpenPlace }: Props) {
-  const chat = useChat(dishes, places);
+  const auth = useAuth();
+  const chat = useChat(dishes, places, auth.token);
   const [text, setText] = useState("");
   const bottom = useRef<HTMLDivElement>(null);
 
@@ -65,6 +68,16 @@ export function ChatBot({ dishes, places, onOpenPlace }: Props) {
           <X size={20} aria-hidden="true" />
         </button>
       </header>
+
+      <ChatAccountBar
+        notice={quotaNotice({ loginReady: auth.ready, loggedIn: auth.token !== null, hasKey: chat.aiKey !== null, quota: chat.quota })}
+        email={auth.email}
+        aiKey={chat.aiKey}
+        onSendLink={auth.sendLoginLink}
+        onSignOut={auth.signOut}
+        onSaveKey={chat.saveOwnKey}
+        onForgetKey={chat.forgetKey}
+      />
 
       <div className="flex-1 space-y-3 overflow-y-auto p-3" aria-live="polite">
         {chat.messages.map((m) => (

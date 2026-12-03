@@ -1,4 +1,4 @@
-// 음식 사진 타일. 누르면 메뉴 목록 아래에 풀이 · 먹을 수 있는 곳이 펼쳐집니다.
+// 음식 사진 타일. 누르면 창이 떠서 풀이 · 먹을 수 있는 곳을 보여 줍니다.
 import { Flame } from "lucide-react";
 import type { JejuDish } from "@/lib/jeju-menu";
 

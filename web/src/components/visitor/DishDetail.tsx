@@ -1,4 +1,4 @@
-// 음식 상세 (메뉴 목록 아래에 펼쳐짐): 사진 → 이름 · 풀이 · 식단 표시 → 이 음식을 먹을 수 있는 곳.
+// 음식 상세 (화면 위에 뜨는 창 안): 사진 → 이름 · 풀이 · 식단 표시 → 이 음식을 먹을 수 있는 곳.
 import { Globe, MapPin, Store } from "lucide-react";
 import { Bi } from "@/components/Bi";
 import { ALLERGENS, type JejuDish } from "@/lib/jeju-menu";

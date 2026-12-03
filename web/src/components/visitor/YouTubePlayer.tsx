@@ -1,13 +1,14 @@
 "use client";
 
-// 공식 유튜브 영상을 화면 안에서 재생합니다. 처음에는 썸네일만, 누르면 플레이어를 불러옵니다.
+// 공식 유튜브 영상을 화면 안에서 재생합니다. 보통은 썸네일만 두었다가 누르면 플레이어를 불러오고,
+// autoPlay 면 창이 열리자마자 바로 재생합니다(장소를 누른 것이 곧 '보고 싶다'는 뜻일 때).
 // 왜 이렇게 하는지는 lib/youtube.ts 맨 위 설명을 보세요.
 import { useState } from "react";
 import { Play } from "lucide-react";
 import { youtubeEmbedUrl, youtubeThumbUrl, youtubeWatchUrl, type Video } from "@/lib/youtube";
 
-export function YouTubePlayer({ video }: { video: Video }) {
-  const [playing, setPlaying] = useState(false);
+export function YouTubePlayer({ video, autoPlay = false }: { video: Video; autoPlay?: boolean }) {
+  const [playing, setPlaying] = useState(autoPlay);
 
   return (
     <figure className="space-y-1">

@@ -5,12 +5,12 @@
 import { useState } from "react";
 import type { Feature } from "@/lib/visitor-sample";
 import { useRoute } from "./useRoute";
-import { useVisitorData } from "./useVisitorData";
+import type { VisitorData } from "./useVisitorData";
 
-export function useVisitorGuide() {
+/** data 는 서버에서 다 받은 뒤에만 넘깁니다(촬영지가 하나 이상). 받는 중 · 실패 화면은 page.tsx 가 그립니다. */
+export function useVisitorGuide(data: VisitorData) {
   const [feature, setFeature] = useState<Feature>("scenes");
   const [openedPlaceId, setOpenedPlaceId] = useState<string | null>(null);
-  const data = useVisitorData(); // 촬영지 · 음식 · 식당 (서버에서, 안 되면 웹 데이터)
   const route = useRoute(data.places);
 
   return {

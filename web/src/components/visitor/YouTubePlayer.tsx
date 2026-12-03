@@ -39,7 +39,7 @@ export function YouTubePlayer({ video, autoPlay = false }: { video: Video; autoP
         )}
       </div>
       <figcaption className="px-6 text-[11px] text-night-muted">
-        영상 Video: {video.channel} 공식 채널 official channel ·{" "}
+        {video.channel ? `영상 Video: ${video.channel} 공식 채널 official channel` : "공식 예고편 Official trailer"} ·{" "}
         <a href={youtubeWatchUrl(video.youtubeId)} target="_blank" rel="noopener noreferrer" className="underline">
           유튜브에서 보기 Watch on YouTube
         </a>

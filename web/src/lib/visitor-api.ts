@@ -2,7 +2,7 @@
 // 순수 함수라 화면 없이 테스트합니다(visitor-api.test.ts).
 import type { Allergen, JejuDish, Taste } from "./jeju-menu";
 import type { Eatery, EateryKind } from "./jeju-restaurants";
-import { SHOWS, type ScenePlace, type ShowKind } from "./screen-places";
+import type { ScenePlace, ShowKind } from "./screen-places";
 
 export type ApiScenePlace = {
   source_id: string;
@@ -77,23 +77,17 @@ export function splitCredit(credit: string | null) {
 }
 
 export function toScenePlace(a: ApiScenePlace): ScenePlace {
-  const known = SHOWS.find((s) => s.ko === a.show_ko);
   return {
     id: a.source_id,
-    showId: known?.id ?? a.show_ko,
-    // 처음 보는 작품이면 서버가 준 정보로 작품을 만듭니다(채널 · 연도는 서버에 없어 비워 둠).
-    show: known
-      ? undefined
-      : {
-          id: a.show_ko,
-          ko: a.show_ko,
-          en: a.show_en,
-          year: 0,
-          kind: a.show_kind,
-          channel: "",
-          channelEn: "",
-          video: a.video_youtube_id ? { youtubeId: a.video_youtube_id, title: a.show_ko, channel: "" } : undefined,
-        },
+    showId: a.show_ko,
+    // 작품 정보도 서버(Supabase) 값만 씁니다 — 앱과 같은 화면이 되게. (연도 · 방송사 · 넷플릭스 링크는 DB 에 없어 보여 주지 않음)
+    show: {
+      id: a.show_ko,
+      ko: a.show_ko,
+      en: a.show_en,
+      kind: a.show_kind,
+      video: a.video_youtube_id ? { youtubeId: a.video_youtube_id, title: a.show_ko, channel: "" } : undefined,
+    },
     ko: a.title_ko,
     en: a.title_en,
     zh: a.title_zh ?? undefined,

@@ -16,10 +16,10 @@ export type Show = {
   id: string;
   ko: string;
   en: string;
-  year: number;
+  year?: number; // 아래 셋은 웹 샘플에만 있고 서버(DB)에는 없습니다
   kind: ShowKind;
-  channel: string;
-  channelEn: string;
+  channel?: string;
+  channelEn?: string;
   netflixUrl?: string; // 넷플릭스에 있는 것을 확인한 작품만
   note?: string;
   noteEn?: string;
@@ -45,7 +45,7 @@ export type ScenePlace = {
   photo?: Photo;
   /** 섬처럼 차로 바로 못 가는 곳: 먼저 가야 하는 배 타는 곳 */
   ferry?: { ko: string; en: string; lat: number; lng: number };
-  /** 서버에서 온 장소의 작품이 SHOWS 에 없을 때 쓰는 작품 정보 */
+  /** 서버에서 받은 작품 정보(화면은 이것을 먼저 씀). 웹 샘플 데이터에는 없음 */
   show?: Show;
 };
 
@@ -513,7 +513,7 @@ export const SCENE_PLACES: ScenePlace[] = [
 ];
 
 export function showOf(place: ScenePlace): Show {
-  return SHOWS.find((s) => s.id === place.showId) ?? place.show!;
+  return place.show ?? SHOWS.find((s) => s.id === place.showId)!;
 }
 
 /** 작품 종류(넷플릭스 · 드라마 · 영화)별 장소 목록. 화면의 가로 줄 하나가 됩니다. */

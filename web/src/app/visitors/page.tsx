@@ -13,6 +13,7 @@ import { Modal } from "@/components/visitor/Modal";
 import { PlaceDetail } from "@/components/visitor/PlaceDetail";
 import { PlaceRow } from "@/components/visitor/PlaceRow";
 import { RouteSection } from "@/components/visitor/RouteSection";
+import { useVisitorData, type VisitorData } from "@/hooks/useVisitorData";
 import { useVisitorGuide } from "@/hooks/useVisitorGuide";
 import { VISITOR_COPY } from "@/lib/brand";
 import { placesOfKind, SHOW_ROWS } from "@/lib/screen-places";
@@ -21,13 +22,24 @@ import { placesOfKind, SHOW_ROWS } from "@/lib/screen-places";
 const WIDE = "mx-auto w-full max-w-6xl px-4";
 
 export default function VisitorsPage() {
-  const g = useVisitorGuide();
+  const data = useVisitorData();
 
   return (
     // data-page-theme="night" 가 있으면 globals.css 가 바탕과 머리글을 어둡게 바꿉니다.
     <div data-page-theme="night" className="space-y-8">
       <Intro />
-      <DataStatusNote status={g.data.status} />
+      {/* 앱과 같게: 서버(Supabase) 데이터를 다 받은 뒤에만 화면을 그리고, 아니면 받는 중 · 오류 · 빈 안내 */}
+      <DataStatusNote status={data.status} onRetry={data.reload} />
+      {data.status === "ready" && <VisitorGuide data={data} />}
+    </div>
+  );
+}
+
+function VisitorGuide({ data }: { data: VisitorData }) {
+  const g = useVisitorGuide(data);
+
+  return (
+    <>
       {/* 공통 머리글(높이 h-14) 바로 아래에 붙어 따라오는 기능 메뉴 */}
       <div className="sticky top-14 z-30 bg-night/95 pt-3 backdrop-blur">
         <div className={WIDE}>
@@ -76,6 +88,6 @@ export default function VisitorsPage() {
       </Modal>
 
       <ChatBot dishes={g.data.dishes} places={g.data.places} onOpenPlace={g.openPlace} />
-    </div>
+    </>
   );
 }

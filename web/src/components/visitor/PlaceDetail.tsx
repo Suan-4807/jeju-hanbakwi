@@ -56,20 +56,12 @@ export function PlaceDetail({ place, onRoute }: { place: ScenePlace; onRoute: ()
 
       <div className="grid gap-6 p-6 md:grid-cols-[2fr_1fr]">
         <div className="space-y-3">
-          <p className="text-sm">
-            <span className="font-bold text-primary">
-              {show.channel === show.channelEn ? show.channel : `${show.channel} ${show.channelEn}`}
-            </span>{" "}
-            <span className="text-night-muted">· {show.year}</span>
+          <p className="text-sm font-bold text-primary">
+            {show.ko} · {show.en}
           </p>
           <p className="text-lg">
             <Bi ko={place.scene} en={place.sceneEn} stacked />
           </p>
-          {show.note && show.noteEn && (
-            <p className="text-sm text-night-muted">
-              <Bi ko={show.note} en={show.noteEn} stacked />
-            </p>
-          )}
           {!show.video && (
             <p className="text-xs text-night-muted">
               <Bi
@@ -95,13 +87,6 @@ export function PlaceDetail({ place, onRoute }: { place: ScenePlace; onRoute: ()
               {place.source.label}
             </a>
           </Row>
-          {show.netflixUrl && (
-            <div>
-              <a href={show.netflixUrl} target="_blank" rel="noopener noreferrer" className="text-primary underline">
-                넷플릭스에서 작품 보기 Watch on Netflix
-              </a>
-            </div>
-          )}
         </dl>
       </div>
 

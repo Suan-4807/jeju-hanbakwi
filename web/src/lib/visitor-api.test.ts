@@ -30,14 +30,30 @@ describe("splitCredit", () => {
 });
 
 describe("toScenePlace", () => {
-  it("서버 모양으로 바꿨다가 돌리면 원래 촬영지와 같다", () => {
-    for (const p of SCENE_PLACES) expect(toScenePlace(placeAsApi(p))).toEqual({ ...p, show: undefined });
+  it("서버 모양으로 바꿨다가 돌리면 원래 촬영지와 같다(작품 정보 빼고)", () => {
+    for (const p of SCENE_PLACES) {
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      const { show, showId, ...rest } = toScenePlace(placeAsApi(p));
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      const { showId: _id, ...orig } = p;
+      expect(rest).toEqual(orig);
+    }
   });
 
-  it("처음 보는 작품도 화면이 죽지 않게 작품 정보를 만든다", () => {
+  it("작품 정보는 서버 값만 쓴다(앱과 같게) — 웹 샘플의 연도 · 방송사 · 넷플릭스 링크는 쓰지 않음", () => {
+    const p = SCENE_PLACES[0];
+    const s = showOf(toScenePlace(placeAsApi(p)));
+    expect(s).toEqual({
+      id: showOf(p).ko, ko: showOf(p).ko, en: showOf(p).en, kind: showOf(p).kind,
+      video: showOf(p).video ? { youtubeId: showOf(p).video!.youtubeId, title: showOf(p).ko, channel: "" } : undefined,
+    });
+    expect(s.year).toBeUndefined();
+    expect(s.netflixUrl).toBeUndefined();
+  });
+
+  it("처음 보는 작품도 서버 값으로 줄(종류)을 정한다", () => {
     const row = { ...placeAsApi(SCENE_PLACES[0]), show_ko: "새 작품", show_en: "New Show", show_kind: "film" as const };
-    const place = toScenePlace(row);
-    expect(showOf(place)).toMatchObject({ ko: "새 작품", en: "New Show", kind: "film" });
+    expect(showOf(toScenePlace(row))).toMatchObject({ ko: "새 작품", en: "New Show", kind: "film" });
   });
 });
 

@@ -5,6 +5,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
+import '../chat.dart';
 import '../config.dart';
 import '../models/cursor_page.dart';
 import '../models/itinerary.dart';
@@ -138,6 +139,10 @@ class ApiClient {
       eateries: items(results[2]).map(Eatery.fromJson).toList(),
     );
   }
+
+  /// 귤이 챗봇에게 묻습니다. 서버가 Gemini 를 부르고(키는 서버에만), DB 에 있는 id 만 돌려줍니다.
+  Future<ChatAnswer> sendChat(String message, List<Map<String, String>> history) async => ChatAnswer.fromJson(
+      await _send('POST', '/visitor/chat', body: {'message': message, 'history': history}) as Map<String, dynamic>);
 
   // ---- 로그인이 필요한 주소 ----
 

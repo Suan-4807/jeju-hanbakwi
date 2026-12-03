@@ -17,6 +17,10 @@ class AppColors {
   static const nightLine = Color(0xFF333333); // 테두리
   static const nightMuted = Color(0xFFA3A3A3); // 보조 글자
   static const nightText = Color(0xFFF5F5F5); // 본문 글자
+
+  // 귤이(챗봇 캐릭터). 웹 globals.css 의 tangerine 토큰과 같은 값 — 버튼 주황보다 연하게.
+  static const tangerine = Color(0xFFFFA54F); // 몸통
+  static const tangerineDark = Color(0xFFF08A2C); // 껍질 점
 }
 
 class AppRadius {

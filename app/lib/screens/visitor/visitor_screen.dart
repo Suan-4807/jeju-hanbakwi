@@ -5,9 +5,11 @@ import 'package:flutter/material.dart';
 
 import '../../app_scope.dart';
 import '../../brand.dart';
+import '../../controllers/chat_controller.dart';
 import '../../controllers/visitor_controller.dart';
 import '../../theme.dart';
 import '../../widgets/state_views.dart';
+import 'chat_sheet.dart';
 import 'menu_view.dart';
 import 'route_view.dart';
 import 'scenes_view.dart';
@@ -22,6 +24,7 @@ class VisitorScreen extends StatefulWidget {
 
 class _VisitorScreenState extends State<VisitorScreen> {
   late final VisitorController _controller;
+  ChatController? _chat; // 귤이 챗봇. 처음 열 때 만들고, 닫았다 열어도 대화가 이어집니다.
   final _scroll = ScrollController();
   bool _started = false;
 
@@ -37,8 +40,18 @@ class _VisitorScreenState extends State<VisitorScreen> {
   @override
   void dispose() {
     _controller.dispose();
+    _chat?.dispose();
     _scroll.dispose();
     super.dispose();
+  }
+
+  void _openChat(BuildContext context) {
+    _chat ??= ChatController(
+      api: AppScope.of(context).api,
+      dishes: () => _controller.data?.dishes ?? const [],
+      places: () => _controller.data?.places ?? const [],
+    );
+    showChatSheet(context, chat: _chat!, onOpenPlace: (p) => showPlaceDetail(context, p, _controller));
   }
 
   @override
@@ -47,6 +60,12 @@ class _VisitorScreenState extends State<VisitorScreen> {
       data: buildNightTheme(Theme.of(context)),
       child: Builder(
         builder: (context) => Scaffold(
+          // 데이터를 받은 뒤에만 귤이 버튼을 띄웁니다(카드로 바꿀 음식 · 촬영지가 있어야 하므로).
+          floatingActionButton: ListenableBuilder(
+            listenable: _controller,
+            builder: (context, _) =>
+                _controller.data == null ? const SizedBox.shrink() : AskGyuliButton(onTap: () => _openChat(context)),
+          ),
           body: SafeArea(
             child: ListenableBuilder(
               listenable: _controller,
@@ -63,7 +82,7 @@ class _VisitorScreenState extends State<VisitorScreen> {
                     maxWidth: 960,
                     child: ListView(
                       controller: _scroll,
-                      padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+                      padding: const EdgeInsets.fromLTRB(16, 16, 16, 112), // 아래 귤이 버튼에 가리지 않게
                       children: [
                         const Text(VisitorCopy.badge, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary)),
                         const SizedBox(height: 10),

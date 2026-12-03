@@ -10,6 +10,28 @@ class Brand {
   static const String loginNotReady = '로그인 설정이 아직 없어요';
 }
 
+/// 귤이 챗봇 문구. 웹 brand.ts 의 CHAT_COPY · chat.ts 와 같은 글입니다.
+class ChatCopy {
+  static const name = '귤이 Gyul-i';
+  static const open = ('귤이에게 묻기', 'Ask Gyul-i');
+  static const close = '닫기 Close';
+  static const placeholder = '무엇이든 물어보세요 · Ask me anything';
+  static const send = '보내기';
+  static const thinking = '귤이가 생각하는 중… Gyul-i is thinking…';
+  static const phrase = '이렇게 말해 보세요 · Try saying this';
+  static const greeting =
+      "안녕하세요! 저는 제주 귤 '귤이'예요 🍊 무엇이 궁금하세요?\nHi! I'm Gyul-i, a Jeju tangerine. Ask me about food, filming spots or getting around!";
+  static const error = '서버에 연결할 수 없어요. 잠시 후 다시 물어봐 주세요.\nCan\'t reach the server. Please try again soon.';
+
+  /// 눌러서 바로 묻는 질문 (한국어, 영어, 실제로 보낼 글)
+  static const quickQuestions = [
+    ('할랄 메뉴', 'Halal food', 'Which Jeju dishes are halal-friendly?'),
+    ('안 매운 음식', 'Not spicy', 'Recommend Jeju food that is not spicy.'),
+    ('넷플릭스 촬영지', 'Netflix spots', 'Where are the Netflix filming locations in Jeju?'),
+    ('공항에서 가는 법', 'From the airport', 'How do I get from Jeju airport to Gapado island?'),
+  ];
+}
+
 /// 내 주제(외국인 여행 준비) 화면 문구. 웹 brand.ts 의 VISITOR_COPY 와 같은 글이고, 한국어 · 영어를 나란히 씁니다.
 class VisitorCopy {
   static const navLabel = '여행 준비';

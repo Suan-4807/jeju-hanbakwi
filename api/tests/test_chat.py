@@ -1,0 +1,104 @@
+"""귤이 챗봇(/visitor/chat) 테스트. 진짜 Gemini 대신 가짜 AI 를 끼웁니다."""
+
+import json
+
+import main
+from services.chat import parse_ai_answer, rule_answer
+from services.gemini import AIError, get_ai
+from tests.fakes import FakeRepo
+
+
+class FakeAI:
+    """정해 둔 글을 돌려주고, 무엇을 받았는지 기록합니다."""
+
+    def __init__(self, text: str | None = None, fail: bool = False):
+        self.text = text
+        self.fail = fail
+        self.calls: list[dict] = []
+
+    def generate_json(self, system, turns):
+        self.calls.append({"system": system, "turns": turns})
+        if self.fail:
+            raise AIError("테스트용 실패")
+        return self.text
+
+
+def use_ai(ai):
+    main.app.dependency_overrides[get_ai] = lambda: ai
+
+
+def test_ai_answer_keeps_only_known_ids(client):
+    ai = FakeAI(json.dumps({
+        "reply": "Try Momguk!",
+        "dish_ids": ["momguk", "made-up-dish", "momguk"],  # 지어낸 id 와 겹친 id
+        "place_ids": ["gapado", "fake-place"],
+        "phrase": {"ko": "돼지고기 빼 주세요", "en": "No pork, please"},
+    }))
+    use_ai(ai)
+    body = client.post("/visitor/chat", json={"message": "what should I eat?"}).json()
+    assert body["source"] == "ai"
+    assert body["reply"] == "Try Momguk!"
+    assert body["dish_ids"] == ["momguk"]
+    assert body["place_ids"] == ["gapado"]
+    assert body["phrase"] == {"ko": "돼지고기 빼 주세요", "en": "No pork, please"}
+
+
+def test_ai_gets_catalog_and_history_without_leading_bot_greeting(client):
+    ai = FakeAI(json.dumps({"reply": "ok", "dish_ids": [], "place_ids": [], "phrase": None}))
+    use_ai(ai)
+    client.post("/visitor/chat", json={
+        "message": "and drama?",
+        "history": [
+            {"role": "bot", "text": "Hi! I'm Gyul-i"},
+            {"role": "user", "text": "netflix spots?"},
+            {"role": "bot", "text": "Gimnyeong Beach!"},
+        ],
+    })
+    call = ai.calls[0]
+    assert "momguk" in call["system"] and "gapado" in call["system"]  # DB 목록을 함께 줌
+    assert [t["role"] for t in call["turns"]] == ["user", "model", "user"]
+    assert call["turns"][-1]["text"] == "and drama?"
+
+
+def test_ai_failure_falls_back_to_rules(client):
+    use_ai(FakeAI(fail=True))
+    body = client.post("/visitor/chat", json={"message": "몸국 알려줘"}).json()
+    assert body["source"] == "rule"
+    assert body["dish_ids"] == ["momguk"]
+
+
+def test_broken_json_falls_back_to_rules(client):
+    use_ai(FakeAI("not json"))
+    body = client.post("/visitor/chat", json={"message": "netflix"}).json()
+    assert body["source"] == "rule"
+    assert body["place_ids"] == ["gimnyeong-beach"]
+
+
+def test_no_key_uses_rules(client):
+    # conftest 가 키를 비우므로 진짜 get_ai 는 None 을 돌려줍니다.
+    body = client.post("/visitor/chat", json={"message": "드라마 촬영지"}).json()
+    assert body["source"] == "rule"
+    assert body["place_ids"] == ["gapado"]
+
+
+def test_message_is_required_and_limited(client):
+    assert client.post("/visitor/chat", json={"message": ""}).status_code == 422
+    assert client.post("/visitor/chat", json={"message": "a" * 501}).status_code == 422
+
+
+def test_rule_answer_halal_and_unknown():
+    repo = FakeRepo()
+    repo.dishes[0]["pork"] = True  # 몸국은 돼지고기
+    halal = rule_answer("halal food please", repo)
+    assert halal["dish_ids"] == ["hoedeopbap"]
+    unknown = rule_answer("hello", repo)
+    assert unknown["dish_ids"] == [] and unknown["place_ids"] == []
+    assert "not sure" in unknown["reply"]
+
+
+def test_parse_ai_answer_rejects_empty_reply():
+    try:
+        parse_ai_answer(json.dumps({"reply": " "}), set(), set())
+    except AIError:
+        return
+    raise AssertionError("빈 답은 AIError 여야 합니다")

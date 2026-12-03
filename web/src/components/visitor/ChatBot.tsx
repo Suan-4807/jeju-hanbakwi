@@ -1,0 +1,183 @@
+"use client";
+
+// 귤이 챗봇: 오른쪽 아래 귤 버튼 → 대화 창. 답에 나온 음식 · 촬영지는 카드로 보여 줍니다.
+// 서버(POST /visitor/chat)만 부르고, Gemini 키는 서버에만 있습니다.
+import { useEffect, useRef, useState } from "react";
+import { X } from "lucide-react";
+import { Bi } from "@/components/Bi";
+import { useChat } from "@/hooks/useChat";
+import { CHAT_COPY } from "@/lib/brand";
+import { canSend, QUICK_QUESTIONS, type ChatMessage } from "@/lib/chat";
+import type { JejuDish } from "@/lib/jeju-menu";
+import type { ScenePlace } from "@/lib/screen-places";
+import { Tangerine } from "./Tangerine";
+
+type Props = { dishes: JejuDish[]; places: ScenePlace[]; onOpenPlace: (id: string) => void };
+
+export function ChatBot({ dishes, places, onOpenPlace }: Props) {
+  const chat = useChat(dishes, places);
+  const [text, setText] = useState("");
+  const bottom = useRef<HTMLDivElement>(null);
+
+  // 새 말풍선이 생기면 맨 아래로
+  useEffect(() => {
+    bottom.current?.scrollIntoView({ block: "end" });
+  }, [chat.messages, chat.sending, chat.open]);
+
+  function submit(value: string) {
+    if (!canSend(value)) return;
+    void chat.send(value);
+    setText("");
+  }
+
+  if (!chat.open) {
+    return (
+      <button
+        type="button"
+        onClick={() => chat.setOpen(true)}
+        aria-label={`${CHAT_COPY.open.ko} ${CHAT_COPY.open.en}`}
+        className="fixed bottom-20 right-4 z-40 flex items-center gap-2 rounded-full bg-night-raised py-1 pl-1 pr-4 shadow-lg ring-2 ring-primary transition-transform hover:scale-105 md:bottom-6"
+      >
+        <Tangerine size={48} />
+        <span className="text-sm font-bold text-night-text">
+          <Bi {...CHAT_COPY.open} stacked />
+        </span>
+      </button>
+    );
+  }
+
+  return (
+    <section
+      aria-label={`${CHAT_COPY.name.ko} ${CHAT_COPY.name.en}`}
+      className="fixed inset-x-2 bottom-20 z-40 flex max-h-[75vh] flex-col overflow-hidden rounded-xl border border-night-line bg-night-raised text-night-text shadow-2xl md:inset-x-auto md:bottom-6 md:right-6 md:w-96"
+    >
+      <header className="flex items-center gap-2 bg-primary px-3 py-2 text-white">
+        <Tangerine size={36} thinking={chat.sending} />
+        <p className="flex-1 font-bold">
+          <Bi {...CHAT_COPY.name} />
+        </p>
+        <button
+          type="button"
+          onClick={() => chat.setOpen(false)}
+          aria-label={`${CHAT_COPY.close.ko} ${CHAT_COPY.close.en}`}
+          className="rounded-full p-1 hover:bg-white/20"
+        >
+          <X size={20} aria-hidden="true" />
+        </button>
+      </header>
+
+      <div className="flex-1 space-y-3 overflow-y-auto p-3" aria-live="polite">
+        {chat.messages.map((m) => (
+          <Bubble key={m.id} message={m} onOpenPlace={onOpenPlace} />
+        ))}
+        {chat.sending && (
+          <p className="flex items-center gap-2 text-sm text-night-muted">
+            <Tangerine size={24} thinking />
+            <Bi {...CHAT_COPY.thinking} />
+          </p>
+        )}
+        <div ref={bottom} />
+      </div>
+
+      <div className="flex gap-1 overflow-x-auto border-t border-night-line px-2 py-2">
+        {QUICK_QUESTIONS.map((q) => (
+          <button
+            key={q.en}
+            type="button"
+            disabled={chat.sending}
+            onClick={() => submit(q.ask)}
+            className="shrink-0 rounded-full border border-primary px-3 py-1 text-xs text-night-text hover:bg-primary/20 disabled:opacity-50"
+          >
+            {q.ko} <span className="opacity-75">{q.en}</span>
+          </button>
+        ))}
+      </div>
+
+      <form
+        className="flex gap-2 border-t border-night-line p-2"
+        onSubmit={(e) => {
+          e.preventDefault();
+          submit(text);
+        }}
+      >
+        <input
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          maxLength={500}
+          placeholder={`${CHAT_COPY.placeholder.ko} · ${CHAT_COPY.placeholder.en}`}
+          aria-label={`${CHAT_COPY.placeholder.ko} ${CHAT_COPY.placeholder.en}`}
+          className="min-w-0 flex-1 rounded-full bg-night px-3 py-2 text-sm text-night-text outline-none ring-1 ring-night-line focus:ring-primary"
+        />
+        <button
+          type="submit"
+          disabled={chat.sending || !canSend(text)}
+          className="rounded-full bg-primary px-4 text-sm font-bold text-white hover:bg-primary-dark disabled:opacity-50"
+        >
+          {CHAT_COPY.send.ko}
+        </button>
+      </form>
+    </section>
+  );
+}
+
+function Bubble({ message: m, onOpenPlace }: { message: ChatMessage; onOpenPlace: (id: string) => void }) {
+  if (m.role === "user") {
+    return <p className="ml-auto w-fit max-w-[85%] whitespace-pre-line rounded-2xl rounded-br-sm bg-primary px-3 py-2 text-sm text-white">{m.text}</p>;
+  }
+  return (
+    <div className="flex gap-2">
+      <span className="shrink-0">
+        <Tangerine size={28} />
+      </span>
+      <div className="min-w-0 flex-1 space-y-2">
+        <p className={`w-fit whitespace-pre-line rounded-2xl rounded-tl-sm px-3 py-2 text-sm ${m.error ? "bg-red-900/40" : "bg-night"}`}>{m.text}</p>
+
+        {m.dishes && m.dishes.length > 0 && (
+          <ul className="grid grid-cols-2 gap-2">
+            {m.dishes.map((d) => (
+              <li key={d.id} className="overflow-hidden rounded-md bg-night">
+                <img src={d.photo.src} alt={`${d.ko} ${d.en}`} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                <p className="px-2 py-1 text-xs">
+                  <span className="block font-bold">{d.ko}</span>
+                  <span className="block text-night-muted">{d.en}</span>
+                </p>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {m.places && m.places.length > 0 && (
+          <ul className="space-y-1">
+            {m.places.map((p) => (
+              <li key={p.id}>
+                <button
+                  type="button"
+                  onClick={() => onOpenPlace(p.id)}
+                  className="flex w-full items-center gap-2 rounded-md bg-night p-1 text-left text-xs hover:ring-1 hover:ring-primary"
+                >
+                  {p.photo && <img src={p.photo.src} alt="" loading="lazy" className="h-10 w-14 shrink-0 rounded object-cover" />}
+                  <span className="min-w-0">
+                    <span className="block truncate font-bold">{p.ko}</span>
+                    <span className="block truncate text-night-muted">{p.en}</span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {m.phrase && (
+          <div className="rounded-md border border-secondary p-2 text-sm">
+            <p className="text-[11px] text-night-muted">
+              <Bi {...CHAT_COPY.phrase} />
+            </p>
+            <p className="text-lg font-bold" lang="ko">
+              {m.phrase.ko}
+            </p>
+            <p className="text-xs text-night-muted">{m.phrase.en}</p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

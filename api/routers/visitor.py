@@ -8,7 +8,9 @@ from typing import Literal
 from fastapi import APIRouter, Depends, HTTPException, Query
 
 from repo import get_repo
-from schemas import DishList, EateryList, EateryRowList, ScenePlaceList
+from schemas import ChatRequest, ChatResponse, DishList, EateryList, EateryRowList, ScenePlaceList
+from services.chat import answer
+from services.gemini import get_ai
 from services.visitor import eateries_for
 
 router = APIRouter(prefix="/visitor", tags=["외국인 여행 준비"])
@@ -37,3 +39,9 @@ def list_eateries(dish_id: str, repo=Depends(get_repo)):
     if repo.get_dish(dish_id) is None:
         raise HTTPException(status_code=404, detail="음식을 찾을 수 없습니다. Dish not found.")
     return {"dish_id": dish_id, "items": eateries_for(repo, dish_id)}
+
+
+@router.post("/chat", response_model=ChatResponse)
+def chat(body: ChatRequest, repo=Depends(get_repo), ai=Depends(get_ai)):
+    """귤이 챗봇. DB 의 음식 · 촬영지로만 답합니다(자세한 것은 services/chat.py)."""
+    return answer(body.message, [h.model_dump() for h in body.history], repo, ai)

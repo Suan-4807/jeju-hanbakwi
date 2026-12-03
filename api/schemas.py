@@ -1,5 +1,7 @@
 """주고받는 자료의 모양. docs/api.md 와 같아야 합니다."""
 
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 
@@ -134,3 +136,28 @@ class EateryRow(BaseModel):
 class EateryRowList(BaseModel):
     items: list[EateryRow]
     total: int
+
+
+# ---------- 귤이 챗봇 (/visitor/chat) ----------
+
+class ChatTurn(BaseModel):
+    role: Literal["user", "bot"]
+    text: str = Field(max_length=1000)
+
+
+class ChatRequest(BaseModel):
+    message: str = Field(min_length=1, max_length=500)
+    history: list[ChatTurn] = Field(default=[], max_length=10)  # 최근 대화 몇 개만 (토큰 절약)
+
+
+class Phrase(BaseModel):
+    ko: str
+    en: str = ""
+
+
+class ChatResponse(BaseModel):
+    reply: str
+    dish_ids: list[str] = []      # 화면이 카드로 보여 줄 음식 id (DB 에 있는 것만)
+    place_ids: list[str] = []     # 화면이 카드로 보여 줄 촬영지 id (DB 에 있는 것만)
+    phrase: Phrase | None = None  # 가게 · 기사님께 보여 줄 한국어 문장
+    source: Literal["ai", "rule"]  # ai: Gemini 답 · rule: 키가 없거나 AI 실패 때 규칙 답

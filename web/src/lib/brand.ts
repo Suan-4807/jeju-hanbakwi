@@ -53,3 +53,14 @@ export const VISITOR_COPY = {
   },
   showToDriver: { ko: "기사님께 이 화면을 보여 주세요", en: "Show this screen to the driver" },
 } satisfies Record<string, Text>;
+
+// 귤이 챗봇(오른쪽 아래 떠 있는 귤 캐릭터)의 문구
+export const CHAT_COPY = {
+  name: { ko: "귤이", en: "Gyul-i" },
+  open: { ko: "귤이에게 묻기", en: "Ask Gyul-i" },
+  close: { ko: "닫기", en: "Close" },
+  placeholder: { ko: "무엇이든 물어보세요", en: "Ask me anything" },
+  send: { ko: "보내기", en: "Send" },
+  thinking: { ko: "귤이가 생각하는 중…", en: "Gyul-i is thinking…" },
+  phrase: { ko: "이렇게 말해 보세요", en: "Try saying this" },
+} satisfies Record<string, Text>;

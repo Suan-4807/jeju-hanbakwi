@@ -75,6 +75,7 @@
 | GET | `/visitor/dishes` | - | 제주 음식 목록 |
 | GET | `/visitor/dishes/{dish_id}/eateries` | - | 그 음식을 먹을 수 있는 곳 (음식이 없으면 404) |
 | GET | `/visitor/eateries` | - | 식당 전체 (화면이 음식마다 겹치지 않게 나눌 때 씀) |
+| POST | `/visitor/chat` | - | 귤이 챗봇 — DB 의 음식 · 촬영지로만 답함 (Gemini, 실패하면 규칙 답) |
 
 ### GET /status
 
@@ -198,3 +199,8 @@ DB 표는 `supabase/migrations/003_visitor_topic.sql`, 데이터는 `supabase/se
   - Eatery: `source_id, name_ko, name_en, kind, area, area_en, note, note_en, source_label, source_url, check_menu(bool — 메뉴 확인 필요)`
   - 판다고 확인된 곳(`dish_ids`)이 먼저, 메뉴 확인이 필요한 곳(`check_menu`)이 뒤에 옵니다.
 - `GET /visitor/eateries` → `{ "items": [EateryRow], "total": 41 }` — EateryRow 는 Eatery 에서 `check_menu` 가 음식 id 목록(`[]`)이고 `dish_ids[]` 가 더 있습니다.
+- `POST /visitor/chat` — 귤이 챗봇
+  - 요청: `{ "message": "할랄 메뉴 있어?"(1~500자), "history": [{ "role": "user"|"bot", "text": "..." }](최대 10개) }`
+  - 응답: `{ "reply": "...", "dish_ids": ["..."], "place_ids": ["..."], "phrase": { "ko": "...", "en": "..." } | null, "source": "ai"|"rule" }`
+  - `dish_ids` · `place_ids` 는 DB 에 있는 id 만 최대 4개. 화면은 이미 받은 `/visitor/dishes` · `/places` 데이터로 카드를 그립니다.
+  - 서버의 `GEMINI_API_KEY` 가 없거나 Gemini 가 실패하면 낱말로 고르는 규칙 답(`source: "rule"`)을 줍니다. 화면은 Gemini 를 직접 부르지 않습니다.

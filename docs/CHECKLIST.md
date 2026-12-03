@@ -101,7 +101,10 @@ main 의 `app/`(선생님 샘플)을 가져와, 웹 `/visitors` 화면을 앱의
 | 구글 · 네이버 지도 버튼(바깥 앱 열기) | ✅ 주소 | ⏳ | 누르면 새 창이 떠서 미리 보기에서는 확인 안 함 |
 | 현재 위치 출발 · 시작 화면(두둥) | — | — | ⏳ 앱에는 아직 안 옮김(위치 패키지가 필요) |
 | 안드로이드 에뮬레이터 (Medium_Phone_API_37) | — | ✅ 홈 · 여행 준비 탭, 서버 `10.0.2.2:8000` 데이터 표시 | Flutter 3.50 에 맞춰 `app/android` Gradle 9.5 · AGP 9.3.1 · Kotlin 2.4.20 으로 올리고 JDK 21 로 빌드 |
+| 배포 서버로 연결 (`--dart-define=API_URL=https://jeju-hanbakwi-api-topaz.vercel.app`) | — | ✅ 에뮬레이터 여행 준비 탭 표시, Vercel 로그에 앱 요청 → Supabase 200 확인 (2026-12-03) | 사진 몇 장은 늦게 뜨거나 아이콘으로 남음 — 원인 미확인 ⏳ |
 | 실제 폰 | ⏳ | ⏳ | 아직 연결 안 함 |
+| 탭 정리: 여행 준비 · AI 플래너 · 내 여행 3개만 (홈 · 탐색 · 기업 주제 화면 삭제) | ✅ 167건 통과 | ✅ 에뮬레이터 세 탭 표시 | AI 플래너의 일정 짜기는 내 api 에 `/agent/plan` 이 없어 아직 동작 안 함 ⏳ |
+| 귤이 챗봇 (웹 `/visitors` 오른쪽 아래, `POST /visitor/chat`) | ✅ pytest 8건 · vitest 3건, lint · tsc · build 통과 | ✅ 로컬: 빠른 질문(넷플릭스 · 할랄) → 카드 표시, 촬영지 카드 → 상세 창, 콘솔 오류 0 (키 없이 규칙 답) · 키를 넣은 뒤 Gemini 답(`source: "ai"`) 확인: 영어 "vegan" → DB 음식 3개 + 직원에게 보여 줄 문장, 한국어 "폭싹 속았수다 촬영지 + 안 매운 음식" → 촬영지 3곳 · 음식 카드 (2026-12-03) | `gemini-2.5-flash` 는 새 키에서 404("no longer available to new users") → 기본 모델을 `gemini-3.5-flash-lite` 로 바꿈 · Vercel API 에 키 넣기는 사람이 할 일 ⏳ · 서버 꺼짐 안내는 화면에서 안 봄 ⏳ · 앱 챗봇은 다음 단계 |
 
 ## 앱 화면 (Flutter)
 

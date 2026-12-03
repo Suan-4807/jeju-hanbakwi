@@ -4,6 +4,7 @@
 // 위: 기능 메뉴(드라마·영화 속 제주 / 메뉴 읽기 / 길찾기)
 // 처음 들어오면 "두둥" 시작 화면(Intro) → 드라마·영화: 가로로 넘기는 사진 줄(넷플릭스 · K-드라마 · 영화) → 누르면 상세 창
 import { Bi } from "@/components/Bi";
+import { ChatBot } from "@/components/visitor/ChatBot";
 import { FeatureTabs } from "@/components/visitor/FeatureTabs";
 import { Intro } from "@/components/visitor/Intro";
 import { MenuSection } from "@/components/visitor/MenuSection";
@@ -73,6 +74,8 @@ export default function VisitorsPage() {
       <Modal open={g.openedPlace !== null} onClose={g.closePlace} label={g.openedPlace ? `${g.openedPlace.ko} ${g.openedPlace.en}` : "촬영지 Filming location"}>
         {g.openedPlace && <PlaceDetail place={g.openedPlace} onRoute={() => g.routeTo(g.openedPlace!.id)} />}
       </Modal>
+
+      <ChatBot dishes={g.data.dishes} places={g.data.places} onOpenPlace={g.openPlace} />
     </div>
   );
 }

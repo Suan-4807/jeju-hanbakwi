@@ -1,0 +1,143 @@
+"""귤이 챗봇의 "일": DB 에 있는 촬영지 · 음식으로만 답합니다.
+
+1. DB 의 음식 · 촬영지를 짧은 목록(카탈로그)으로 만들어 Gemini 에게 줍니다.
+2. Gemini 는 답 글과 함께 고른 id 만 돌려줍니다(JSON).
+3. 목록에 없는 id 는 버립니다. AI 가 지어낸 장소 · 음식은 화면에 나가지 않습니다.
+4. 키가 없거나 Gemini 가 실패하면 낱말을 보고 고르는 규칙 답변으로 바꿉니다(서비스는 멈추지 않음).
+"""
+
+import json
+
+from services.gemini import AIError
+
+MAX_CARDS = 4
+
+SYSTEM = """You are "Gyul-i (귤이)", a cheerful tangerine mascot who helps foreign travelers prepare a trip to Jeju Island, Korea.
+Answer in the same language the traveler writes in (English, Korean, Chinese, Japanese ...). Keep it short: at most 4 sentences.
+You may ONLY recommend dishes and filming locations from the CATALOG below, by their "id". Never invent places, dishes or restaurants.
+If nothing in the catalog fits, say so honestly and suggest a related item from the catalog if any.
+Diet rules: "halal" means pork=false, other_meat=false, cooking_wine=false. "vegan" means vegan=true. Spicy is 0 (none) to 2.
+For directions, mention that islands (ferry field) need a ferry, and that the Directions tab gives taxi cards and map links.
+If a Korean sentence would help (to show to restaurant staff or a taxi driver), put it in "phrase".
+Reply ONLY with JSON: {"reply": string, "dish_ids": [id...], "place_ids": [id...], "phrase": {"ko": string, "en": string} or null}
+
+CATALOG
+"""
+
+
+def catalog(repo) -> dict:
+    """AI 에게 줄 짧은 목록. 필요한 필드만 넣어 토큰을 아낍니다."""
+    dishes = [
+        {
+            "id": d["source_id"], "ko": d["name_ko"], "en": d["name_en"],
+            "pork": d.get("pork", False), "other_meat": d.get("other_meat", False),
+            "cooking_wine": d.get("cooking_wine", False), "vegan": d.get("vegan", False),
+            "spicy": d.get("spicy", 0), "allergens": d.get("allergens", []), "tastes": d.get("tastes", []),
+        }
+        for d in repo.list_dishes()
+    ]
+    places = [
+        {
+            "id": p["source_id"], "ko": p["title_ko"], "en": p["title_en"], "show": p["show_en"],
+            "show_ko": p["show_ko"], "kind": p["show_kind"], "area": p.get("area_en", ""),
+            "ferry": p.get("ferry_en") or None,
+        }
+        for p in repo.list_scene_places()
+    ]
+    return {"dishes": dishes, "places": places}
+
+
+def _keep_known(ids, known: set[str]) -> list[str]:
+    """AI 가 준 id 중 DB 에 있는 것만, 겹치지 않게, 최대 MAX_CARDS 개."""
+    out: list[str] = []
+    for i in ids if isinstance(ids, list) else []:
+        if isinstance(i, str) and i in known and i not in out:
+            out.append(i)
+    return out[:MAX_CARDS]
+
+
+def parse_ai_answer(text: str, dish_ids: set[str], place_ids: set[str]) -> dict:
+    """Gemini 의 JSON 글을 화면에 줄 모양으로. 모양이 틀리면 AIError."""
+    try:
+        data = json.loads(text)
+    except ValueError as e:
+        raise AIError("JSON 이 아니에요") from e
+    reply = data.get("reply") if isinstance(data, dict) else None
+    if not isinstance(reply, str) or not reply.strip():
+        raise AIError("답 글이 없어요")
+    phrase = data.get("phrase")
+    if not (isinstance(phrase, dict) and isinstance(phrase.get("ko"), str) and phrase["ko"].strip()):
+        phrase = None
+    else:
+        phrase = {"ko": phrase["ko"].strip(), "en": str(phrase.get("en") or "").strip()}
+    return {
+        "reply": reply.strip(),
+        "dish_ids": _keep_known(data.get("dish_ids"), dish_ids),
+        "place_ids": _keep_known(data.get("place_ids"), place_ids),
+        "phrase": phrase,
+        "source": "ai",
+    }
+
+
+# ---------- 규칙 답변 (키가 없거나 AI 가 실패했을 때) ----------
+
+def _has(text: str, words: list[str]) -> bool:
+    return any(w in text for w in words)
+
+
+def rule_answer(message: str, repo) -> dict:
+    """낱말을 보고 고릅니다. 화면이 멈추지 않게 하는 최소한의 답입니다."""
+    text = message.lower()
+    dishes = repo.list_dishes()
+    places = repo.list_scene_places()
+
+    picked_dishes = [d for d in dishes if d["name_ko"] in message or d["name_en"].lower() in text]
+    if _has(text, ["halal", "할랄", "清真", "ハラール"]):
+        picked_dishes += [d for d in dishes if not (d.get("pork") or d.get("other_meat") or d.get("cooking_wine"))]
+    if _has(text, ["vegan", "비건", "채식", "素食", "ヴィーガン"]):
+        picked_dishes += [d for d in dishes if d.get("vegan")]
+    if _has(text, ["not spicy", "안 매운", "안매운", "不辣", "辛くない"]):
+        picked_dishes += [d for d in dishes if d.get("spicy", 0) == 0]
+
+    picked_places = [
+        p for p in places
+        if p["title_ko"] in message or p["title_en"].lower() in text or p["show_ko"] in message or p["show_en"].lower() in text
+    ]
+    for kind, words in {
+        "netflix": ["netflix", "넷플릭스", "网飞", "ネットフリックス"],
+        "drama": ["drama", "드라마", "电视剧", "ドラマ"],
+        "film": ["film", "movie", "영화", "电影", "映画"],
+    }.items():
+        if _has(text, words):
+            picked_places += [p for p in places if p["show_kind"] == kind]
+
+    dish_ids = _keep_known([d["source_id"] for d in picked_dishes], {d["source_id"] for d in dishes})
+    place_ids = _keep_known([p["source_id"] for p in picked_places], {p["source_id"] for p in places})
+    if dish_ids or place_ids:
+        reply = "이런 걸 찾았어요! 카드를 눌러 자세히 보세요. · Here's what I found! Tap a card for details."
+    else:
+        reply = (
+            "음… 잘 모르겠어요. '할랄 메뉴', '넷플릭스 촬영지'처럼 물어봐 주세요. "
+            "· Hmm, I'm not sure. Try asking like 'halal food' or 'Netflix filming spots'."
+        )
+    return {"reply": reply, "dish_ids": dish_ids, "place_ids": place_ids, "phrase": None, "source": "rule"}
+
+
+# ---------- 바깥에서 부르는 함수 ----------
+
+def answer(message: str, history: list[dict], repo, ai) -> dict:
+    """history: [{"role": "user"|"bot", "text": "..."}] (최근 몇 개만). ai 가 None 이면 규칙 답변."""
+    if ai is None:
+        return rule_answer(message, repo)
+    cat = catalog(repo)
+    turns = [{"role": "user" if h["role"] == "user" else "model", "text": h["text"]} for h in history]
+    while turns and turns[0]["role"] == "model":  # Gemini 대화는 사용자 말로 시작해야 합니다(첫 인사 빼기)
+        turns.pop(0)
+    turns.append({"role": "user", "text": message})
+    try:
+        text = ai.generate_json(SYSTEM + json.dumps(cat, ensure_ascii=False), turns)
+        return parse_ai_answer(
+            text, {d["id"] for d in cat["dishes"]}, {p["id"] for p in cat["places"]}
+        )
+    except AIError:
+        return rule_answer(message, repo)

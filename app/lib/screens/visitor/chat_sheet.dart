@@ -26,19 +26,19 @@ class AskGyuliButton extends StatelessWidget {
         customBorder: const StadiumBorder(),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(6, 6, 20, 6),
+          padding: const EdgeInsets.fromLTRB(5, 5, 16, 5),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Tangerine(size: 56),
-              const SizedBox(width: 8),
+              const Tangerine(size: 48),
+              const SizedBox(width: 6),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(ChatCopy.open.$1,
-                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.nightText)),
-                  Text(ChatCopy.open.$2, style: const TextStyle(fontSize: 12, color: AppColors.nightMuted)),
+                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.nightText)),
+                  Text(ChatCopy.open.$2, style: const TextStyle(fontSize: 11, color: AppColors.nightMuted)),
                 ],
               ),
             ],

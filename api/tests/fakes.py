@@ -79,6 +79,7 @@ class FakeRepo:
         self.places = [dict(p) for p in PLACES]
         self.dishes = [dict(d) for d in DISHES]
         self.eateries = [dict(e) for e in EATERIES]
+        self.chat_usage: list[dict] = []  # {"user_id", "key_source", "created_at"}
 
     def list_scene_places(self, kind=None):
         return [p for p in self.places if kind is None or p["show_kind"] == kind]
@@ -103,3 +104,20 @@ class FakeRepo:
 
     def get_spot(self, spot_id):
         return next((s for s in self.spots if s["id"] == spot_id), None)
+
+    def count_chat_usage(self, user_id, since, key_source="server"):
+        from datetime import datetime
+
+        start = datetime.fromisoformat(since)  # 시간대가 달라도 시각으로 비교 (DB 와 같게)
+        return sum(
+            1 for u in self.chat_usage
+            if u["user_id"] == user_id and u["key_source"] == key_source
+            and datetime.fromisoformat(u["created_at"]) >= start
+        )
+
+    def add_chat_usage(self, user_id, key_source):
+        from datetime import datetime, timezone
+
+        self.chat_usage.append(
+            {"user_id": user_id, "key_source": key_source, "created_at": datetime.now(timezone.utc).isoformat()}
+        )

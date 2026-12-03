@@ -47,7 +47,12 @@ class GeminiClient:
 
 
 def get_ai() -> GeminiClient | None:
-    """키가 없으면 None. (챗봇은 규칙 답변만 합니다)"""
+    """서버 키로 만든 AI. 키가 없으면 None. (챗봇은 규칙 답변만 합니다)"""
     if not settings.gemini_api_key:
         return None
     return GeminiClient(settings.gemini_api_key, settings.gemini_model)
+
+
+def get_user_ai_factory():
+    """사용자가 보낸 "내 키"로 AI 를 만드는 함수. 키는 이번 요청에만 쓰고 저장하지 않습니다."""
+    return lambda key: GeminiClient(key, settings.gemini_model)

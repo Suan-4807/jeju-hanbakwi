@@ -3,6 +3,8 @@
 import json
 
 import main
+from auth import get_optional_user
+from schemas import User
 from services.chat import parse_ai_answer, rule_answer
 from services.gemini import AIError, get_ai
 from tests.fakes import FakeRepo
@@ -23,8 +25,15 @@ class FakeAI:
         return self.text
 
 
-def use_ai(ai):
+def use_ai(ai, logged_in: bool = True):
+    """서버 키 AI 를 가짜로 끼웁니다. AI 답은 로그인한 사람만 받으므로 기본으로 로그인도 시킵니다."""
     main.app.dependency_overrides[get_ai] = lambda: ai
+    if logged_in:
+        login()
+
+
+def login(user_id: str = "11111111-1111-1111-1111-111111111111"):
+    main.app.dependency_overrides[get_optional_user] = lambda: User(id=user_id, email="t@example.com")
 
 
 def test_ai_answer_keeps_only_known_ids(client):

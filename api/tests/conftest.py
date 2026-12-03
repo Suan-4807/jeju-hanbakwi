@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 import main  # noqa: E402
 from config import settings  # noqa: E402
 from repo import get_repo  # noqa: E402
+from services import rate_limit  # noqa: E402
 from tests.fakes import FakeRepo  # noqa: E402
 
 
@@ -19,6 +20,7 @@ def no_real_keys(monkeypatch):
     monkeypatch.setattr(settings, "supabase_url", "")
     monkeypatch.setattr(settings, "supabase_service_role_key", "")
     monkeypatch.setattr(settings, "gemini_api_key", "")  # 진짜 Gemini 도 부르지 않습니다
+    rate_limit.reset()  # 호출 제한은 테스트마다 새로 셉니다
 
 
 @pytest.fixture

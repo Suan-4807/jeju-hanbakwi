@@ -5,12 +5,14 @@
 
 from typing import Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, Header, HTTPException, Query
 
+from auth import get_optional_user
 from repo import get_repo
-from schemas import ChatRequest, ChatResponse, DishList, EateryList, EateryRowList, ScenePlaceList
-from services.chat import answer
-from services.gemini import get_ai
+from schemas import ChatQuota, ChatRequest, ChatResponse, DishList, EateryList, EateryRowList, KeyCheck, ScenePlaceList
+from services.chat_quota import chat_with_quota, check_key, quota_of
+from services.gemini import get_ai, get_user_ai_factory
+from services.rate_limit import chat_rate_limit
 from services.visitor import eateries_for
 
 router = APIRouter(prefix="/visitor", tags=["외국인 여행 준비"])
@@ -41,7 +43,35 @@ def list_eateries(dish_id: str, repo=Depends(get_repo)):
     return {"dish_id": dish_id, "items": eateries_for(repo, dish_id)}
 
 
-@router.post("/chat", response_model=ChatResponse)
-def chat(body: ChatRequest, repo=Depends(get_repo), ai=Depends(get_ai)):
-    """귤이 챗봇. DB 의 음식 · 촬영지로만 답합니다(자세한 것은 services/chat.py)."""
-    return answer(body.message, [h.model_dump() for h in body.history], repo, ai)
+# 내 Gemini 키는 머리글로만 받습니다(주소 · 본문 · 기록에 남기지 않음). 서버에 저장하지 않습니다.
+UserKey = Header(default=None, alias="X-Gemini-Key", max_length=200)
+
+
+@router.post("/chat", response_model=ChatResponse, dependencies=[Depends(chat_rate_limit)])
+def chat(
+    body: ChatRequest,
+    repo=Depends(get_repo),
+    ai=Depends(get_ai),
+    make_user_ai=Depends(get_user_ai_factory),
+    user=Depends(get_optional_user),
+    user_key: str | None = UserKey,
+):
+    """귤이 챗봇. 로그인 전엔 규칙 답, 로그인하면 하루 3번 무료 AI 답, 그다음은 내 키(services/chat_quota.py)."""
+    history = [h.model_dump() for h in body.history]
+    return chat_with_quota(body.message, history, repo, user, user_key, ai, make_user_ai)
+
+
+@router.get("/chat/quota", response_model=ChatQuota)
+def chat_quota(repo=Depends(get_repo), ai=Depends(get_ai), user=Depends(get_optional_user), user_key: str | None = UserKey):
+    """묻기 전에 화면이 "오늘 남은 무료 횟수"를 보여 줄 때 씁니다."""
+    return quota_of(user, repo, ai is not None, own_key=bool(user_key))
+
+
+@router.post("/chat/key-check", response_model=KeyCheck, dependencies=[Depends(chat_rate_limit)])
+def chat_key_check(make_user_ai=Depends(get_user_ai_factory), user=Depends(get_optional_user), user_key: str | None = UserKey):
+    """내 키를 저장하기 전에 진짜 쓸 수 있는 키인지 확인합니다. 로그인한 사람만."""
+    if user is None:
+        raise HTTPException(status_code=401, detail="로그인이 필요합니다. · Please log in.")
+    if not user_key:
+        raise HTTPException(status_code=400, detail="X-Gemini-Key 머리글에 키를 넣어 주세요.")
+    return {"ok": check_key(user_key, make_user_ai)}

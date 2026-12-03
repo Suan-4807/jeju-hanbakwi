@@ -11,6 +11,8 @@
   get_dish(dish_id) → 음식 하나 또는 None
   list_eateries_for(dish_id) → (확인된 곳, 메뉴 확인이 필요한 곳)
   list_eateries() → 식당 전체
+  count_chat_usage(user_id, since, key_source) → 그 뒤 AI 답을 받은 횟수   (귤이 챗봇)
+  add_chat_usage(user_id, key_source) → 한 줄 적기
 """
 
 from functools import lru_cache
@@ -67,6 +69,19 @@ class SupabaseRepo:
         sure = self.db.table("eateries").select("*").contains("dish_ids", [dish_id]).order("id").execute().data
         maybe = self.db.table("eateries").select("*").contains("check_menu", [dish_id]).order("id").execute().data
         return sure, maybe
+
+    # ---------- 귤이 챗봇 사용 기록 (항상 user_id 조건을 붙입니다) ----------
+    def count_chat_usage(self, user_id: str, since: str, key_source: str = "server") -> int:
+        """since(ISO 시각) 이후 이 사람이 key_source 로 AI 답을 받은 횟수"""
+        result = (
+            self.db.table("chat_usage").select("id", count="exact")
+            .eq("user_id", user_id).eq("key_source", key_source).gte("created_at", since)
+            .execute()
+        )
+        return result.count or 0
+
+    def add_chat_usage(self, user_id: str, key_source: str) -> None:
+        self.db.table("chat_usage").insert({"user_id": user_id, "key_source": key_source}).execute()
 
 
 def get_repo() -> SupabaseRepo:

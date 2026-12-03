@@ -75,7 +75,9 @@
 | GET | `/visitor/dishes` | - | 제주 음식 목록 |
 | GET | `/visitor/dishes/{dish_id}/eateries` | - | 그 음식을 먹을 수 있는 곳 (음식이 없으면 404) |
 | GET | `/visitor/eateries` | - | 식당 전체 (화면이 음식마다 겹치지 않게 나눌 때 씀) |
-| POST | `/visitor/chat` | - | 귤이 챗봇 — DB 의 음식 · 촬영지로만 답함 (Gemini, 실패하면 규칙 답) |
+| POST | `/visitor/chat` | 선택 | 귤이 챗봇 — 로그인 전 규칙 답, 로그인하면 하루 3번 무료 AI 답, 그다음은 내 키 |
+| GET | `/visitor/chat/quota` | 선택 | 오늘 남은 무료 횟수 |
+| POST | `/visitor/chat/key-check` | 필요 | 내 Gemini 키가 쓸 수 있는 키인지 확인 |
 
 ### GET /status
 
@@ -204,3 +206,12 @@ DB 표는 `supabase/migrations/003_visitor_topic.sql`, 데이터는 `supabase/se
   - 응답: `{ "reply": "...", "dish_ids": ["..."], "place_ids": ["..."], "phrase": { "ko": "...", "en": "..." } | null, "source": "ai"|"rule" }`
   - `dish_ids` · `place_ids` 는 DB 에 있는 id 만 최대 4개. 화면은 이미 받은 `/visitor/dishes` · `/places` 데이터로 카드를 그립니다.
   - 서버의 `GEMINI_API_KEY` 가 없거나 Gemini 가 실패하면 낱말로 고르는 규칙 답(`source: "rule"`)을 줍니다. 화면은 Gemini 를 직접 부르지 않습니다.
+  - **사용량 제한** (`supabase/migrations/004_chat_usage.sql` 의 `chat_usage` 표에 "누가 · 언제 · 누구 키로"만 적음)
+    - 로그인 전(`Authorization` 없음 · 틀린 토큰): AI 를 부르지 않고 규칙 답만.
+    - 로그인(`Authorization: Bearer <Supabase 액세스 토큰>`): 하루(한국 시간 자정 기준) 3번까지 서버 키로 AI 답. AI 답을 받았을 때만 셉니다.
+    - 무료를 다 쓰면 규칙 답 + `quota.need_key: true`. 머리글 `X-Gemini-Key: <내 키>` 를 보내면 그 키로 AI 답(로그인한 사람만, 키는 저장하지 않음).
+    - 같은 IP 가 1분에 10번을 넘게 부르면 `429`.
+  - 응답의 `quota`: `{ "logged_in": true, "free_limit": 3, "free_left": 2|null, "own_key": false, "need_key": false, "key_error": false }`
+    - `free_left` 는 로그인 전 `null`. `key_error` 는 보낸 내 키로 AI 를 부르지 못했을 때 `true`(키가 틀렸거나 한도 초과).
+- `GET /visitor/chat/quota` → `quota` 와 같은 모양. 채팅 창을 열 때 남은 횟수를 보여 주는 데 씁니다.
+- `POST /visitor/chat/key-check` (로그인 필요, 머리글 `X-Gemini-Key`) → `{ "ok": true|false }`. 내 키를 저장하기 전에 확인합니다. 로그인 안 했으면 `401`, 키가 없으면 `400`. 1분 10번 제한을 함께 셉니다.

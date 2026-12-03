@@ -155,9 +155,30 @@ class Phrase(BaseModel):
     en: str = ""
 
 
+class User(BaseModel):
+    """Supabase 가 확인해 준 로그인 사용자"""
+    id: str
+    email: str | None = None
+
+
+class ChatQuota(BaseModel):
+    """귤이의 AI 답을 얼마나 더 받을 수 있는지. 화면은 이걸 보고 로그인 · 내 키 안내를 띄웁니다."""
+    logged_in: bool
+    free_limit: int               # 하루 무료 횟수 (한국 시간 자정에 다시 채워짐)
+    free_left: int | None = None  # 오늘 남은 무료 횟수 (로그인 전에는 null)
+    own_key: bool = False         # 이번 요청에 내 키를 보냈는지
+    need_key: bool = False        # 무료를 다 써서 AI 답을 받으려면 내 키가 필요함
+    key_error: bool = False       # 보낸 내 키로 AI 를 부르지 못함(키가 틀렸거나 한도 초과)
+
+
 class ChatResponse(BaseModel):
     reply: str
     dish_ids: list[str] = []      # 화면이 카드로 보여 줄 음식 id (DB 에 있는 것만)
     place_ids: list[str] = []     # 화면이 카드로 보여 줄 촬영지 id (DB 에 있는 것만)
     phrase: Phrase | None = None  # 가게 · 기사님께 보여 줄 한국어 문장
-    source: Literal["ai", "rule"]  # ai: Gemini 답 · rule: 키가 없거나 AI 실패 때 규칙 답
+    source: Literal["ai", "rule"]  # ai: Gemini 답 · rule: 로그인 전 · 무료 끝 · AI 실패 때 규칙 답
+    quota: ChatQuota | None = None
+
+
+class KeyCheck(BaseModel):
+    ok: bool

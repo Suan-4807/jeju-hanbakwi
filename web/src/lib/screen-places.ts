@@ -128,7 +128,16 @@ export const SHOWS: Show[] = [
     channelEn: "SBS",
     video: { youtubeId: "XpL0vMv32-w", title: "현빈, 하지원 주연 '시크릿가든' 다시보기", channel: "SBS Catch" },
   },
-  { id: "architecture-101", ko: "건축학개론", en: "Architecture 101", year: 2012, kind: "film", channel: "영화", channelEn: "Film" },
+  {
+    id: "architecture-101",
+    ko: "건축학개론",
+    en: "Architecture 101",
+    year: 2012,
+    kind: "film",
+    channel: "영화",
+    channelEn: "Film",
+    video: { youtubeId: "D1D9YCP6ucY", title: "Architecture 101 | Official Main Trailer", channel: "Lotte Entertainment (International)" },
+  },
   {
     id: "werewolf-boy",
     ko: "늑대소년",

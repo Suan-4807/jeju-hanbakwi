@@ -41,8 +41,8 @@ class VisitorCopy {
   static const menuTitle = ('제주 메뉴, 사진으로 읽기', 'Read Jeju Menus with Photos');
   static const routeTitle = ('넷플릭스에 나온 촬영지 가보기', 'Visit Filming Locations Seen on Netflix');
   static const photoNote = (
-    '영상은 넷플릭스·방송사·배급사가 공식 유튜브 채널에 올린 것을 유튜브에서 엽니다. 사진은 위키미디어 공용의 자유 이용 사진이고, 저작자를 함께 적었습니다.',
-    'Videos open on the official YouTube channels of Netflix, broadcasters and distributors. Photos are freely licensed images from Wikimedia Commons, credited to their authors.',
+    '영상은 넷플릭스·방송사·배급사가 공식 유튜브 채널에 올린 예고편을 장소를 누르면 바로 재생합니다. 사진은 위키미디어 공용의 자유 이용 사진이고, 저작자를 함께 적었습니다.',
+    'Tap a place to play the official trailer from the YouTube channels of Netflix, broadcasters and distributors. Photos are freely licensed images from Wikimedia Commons, credited to their authors.',
   );
   static const noDish = ('고른 조건에 맞는 음식이 없어요. 체크를 몇 개 풀어 보세요.', 'No dishes match your choices. Try unchecking a few.');
   static const showToDriver = ('기사님께 이 화면을 보여 주세요', 'Show this screen to the driver');

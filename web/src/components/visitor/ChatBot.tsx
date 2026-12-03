@@ -36,10 +36,10 @@ export function ChatBot({ dishes, places, onOpenPlace }: Props) {
         type="button"
         onClick={() => chat.setOpen(true)}
         aria-label={`${CHAT_COPY.open.ko} ${CHAT_COPY.open.en}`}
-        className="fixed bottom-20 right-4 z-40 flex items-center gap-2 rounded-full bg-night-raised py-1 pl-1 pr-4 shadow-lg ring-2 ring-primary transition-transform hover:scale-105 md:bottom-6"
+        className="fixed bottom-20 right-4 z-40 flex items-center gap-2 rounded-full bg-night-raised py-1.5 pl-1.5 pr-5 shadow-lg ring-2 ring-primary transition-transform hover:scale-105 md:bottom-6"
       >
-        <Tangerine size={48} />
-        <span className="text-sm font-bold text-night-text">
+        <Tangerine size={56} />
+        <span className="text-base font-bold text-night-text">
           <Bi {...CHAT_COPY.open} stacked />
         </span>
       </button>

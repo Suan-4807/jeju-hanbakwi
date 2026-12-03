@@ -1,16 +1,16 @@
 "use client";
 
-// 넓은 화면: 위쪽 메뉴 / 768px 미만: 아래쪽 탭 3개. 메뉴 글자는 한국어와 영어를 함께 보여 줍니다.
+// 넓은 화면: 위쪽 메뉴 / 768px 미만: 아래쪽 탭 3개(외국인 여행 준비 · 촬영지 지도 · AI 플래너). 메뉴 글자는 한국어와 영어를 함께 보여 줍니다.
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Compass, Home, Plane, type LucideIcon } from "lucide-react";
+import { Map, Plane, Sparkles, type LucideIcon } from "lucide-react";
 import { Bi } from "@/components/Bi";
 import { BRAND, NAV_ITEMS } from "@/lib/brand";
 
 const ICONS: Record<(typeof NAV_ITEMS)[number]["icon"], LucideIcon> = {
-  home: Home,
-  compass: Compass,
   plane: Plane,
+  map: Map,
+  sparkles: Sparkles,
 };
 
 // 지금 주소가 메뉴의 href 에 해당하는지("/" 는 정확히 같을 때만)
@@ -25,7 +25,8 @@ export function Header() {
     <>
       <header className="sticky top-0 z-40 border-b border-line bg-surface/90 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
-          <Link href="/" className="text-lg font-extrabold text-primary">
+          {/* 홈을 메뉴에서 빼서, 로고는 첫 메뉴(외국인 여행 준비)로 갑니다. */}
+          <Link href="/visitors" className="text-lg font-extrabold text-primary">
             <Bi ko={BRAND.name} en={BRAND.nameEn} />
           </Link>
           {/* 넓은 화면에서만 보이는 상단 메뉴 */}

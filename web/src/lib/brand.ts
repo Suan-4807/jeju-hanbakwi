@@ -15,9 +15,10 @@ export const BRAND = {
 
 // 상단 메뉴·하단 탭에서 함께 쓰는 메뉴 목록
 export const NAV_ITEMS = [
-  { href: "/", label: "홈", en: "Home", icon: "home" },
-  { href: "/explore", label: "탐색", en: "Explore", icon: "compass" },
+  // 홈 · 탐색은 메뉴에서 뺐습니다(주소는 남아 있음). 외국인 여행자에게 필요한 세 가지만 둡니다.
   { href: "/visitors", label: "외국인 여행 준비", en: "Plan Your Jeju Trip", icon: "plane" },
+  { href: "/map", label: "K-드라마 촬영지 지도", en: "K-Drama Map", icon: "map" },
+  { href: "/planner", label: "AI 여행 플래너", en: "AI Trip Planner", icon: "sparkles" },
 ] as const;
 
 // 테마 칩의 영어 이름 (테마 목록 자체는 lib/spots.ts · 서버 constants.py 와 같습니다)

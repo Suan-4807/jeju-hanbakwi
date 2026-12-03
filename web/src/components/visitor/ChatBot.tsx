@@ -49,7 +49,7 @@ export function ChatBot({ dishes, places, onOpenPlace }: Props) {
   return (
     <section
       aria-label={`${CHAT_COPY.name.ko} ${CHAT_COPY.name.en}`}
-      className="fixed inset-x-2 bottom-20 z-40 flex max-h-[75vh] flex-col overflow-hidden rounded-xl border border-night-line bg-night-raised text-night-text shadow-2xl md:inset-x-auto md:bottom-6 md:right-6 md:w-96"
+      className="fixed inset-x-2 bottom-20 z-40 flex h-[70vh] max-h-[640px] flex-col overflow-hidden rounded-xl border border-night-line bg-night-raised text-night-text shadow-2xl md:inset-x-auto md:bottom-6 md:right-6 md:h-[80vh] md:w-[440px]"
     >
       <header className="flex items-center gap-2 bg-primary px-3 py-2 text-white">
         <Tangerine size={36} thinking={chat.sending} />

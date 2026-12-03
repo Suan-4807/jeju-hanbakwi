@@ -25,8 +25,9 @@ export function PlaceDetail({ place, onRoute }: { place: ScenePlace; onRoute: ()
   return (
     <article>
       {show.video ? (
-        // 넷플릭스 시리즈 줄의 장소는 누르자마자 예고편을 재생합니다. (브라우저가 소리를 막으면 유튜브가 소리 없이 재생해요)
-        <YouTubePlayer video={show.video} autoPlay={show.kind === "netflix"} />
+        // 장소를 누른 것이 곧 '보고 싶다'는 뜻이라, 영상이 있는 장소는 모두 창이 열리자마자 예고편을 재생합니다.
+        // (브라우저가 소리 있는 자동 재생을 막으면 유튜브가 소리 없이 재생해요)
+        <YouTubePlayer video={show.video} autoPlay />
       ) : (
         <div className="relative aspect-video overflow-hidden">
           <MediaImage photo={place.photo} alt={`${place.ko} ${place.en}`} fallbackTitle={show.ko} />

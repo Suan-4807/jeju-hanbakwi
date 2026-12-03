@@ -10,7 +10,7 @@
 export type Video = { youtubeId: string; title: string; channel: string };
 
 export function youtubeEmbedUrl(id: string) {
-  return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
+  return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&playsinline=1`;
 }
 
 export function youtubeThumbUrl(id: string) {

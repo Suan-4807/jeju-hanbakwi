@@ -6,6 +6,7 @@ import '../../controllers/visitor_controller.dart';
 import '../../models/visitor.dart';
 import '../../theme.dart';
 import '../../visitor.dart';
+import 'trailer_player.dart';
 import 'visitor_widgets.dart';
 
 class ScenesView extends StatelessWidget {
@@ -142,6 +143,11 @@ class PlaceDetail extends StatelessWidget {
               icon: const Icon(Icons.close),
             ),
           ),
+          // 웹과 같게: 공식 예고편이 있으면 맨 위에서 창이 열리자마자 재생하고, 장소 사진은 그 아래에
+          if (place.youtubeId != null) ...[
+            TrailerPlayer(youtubeId: place.youtubeId!),
+            const SizedBox(height: 16),
+          ],
           ClipRRect(
             borderRadius: BorderRadius.circular(AppRadius.card),
             child: NetPhoto(place.imageUrl, height: 220, icon: Icons.movie_outlined),
@@ -167,10 +173,6 @@ class PlaceDetail extends StatelessWidget {
               ),
             ]),
           ],
-          if (place.youtubeId != null) ...[
-            const SizedBox(height: 16),
-            _Trailer(youtubeId: place.youtubeId!),
-          ],
           const SizedBox(height: 16),
           Wrap(spacing: 8, runSpacing: 8, children: [
             FilledButton.icon(onPressed: onRoute, icon: const Icon(Icons.directions), label: const Text('여기로 길찾기 Directions')),
@@ -184,28 +186,5 @@ class PlaceDetail extends StatelessWidget {
         ],
       ),
     );
-  }
-}
-
-/// 공식 예고편 썸네일. 누르면 유튜브(앱 또는 브라우저)에서 재생합니다.
-class _Trailer extends StatelessWidget {
-  const _Trailer({required this.youtubeId});
-  final String youtubeId;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      const BiText('공식 예고편', 'Official trailer', style: TextStyle(fontWeight: FontWeight.w700)),
-      const SizedBox(height: 8),
-      ClipRRect(
-        borderRadius: BorderRadius.circular(AppRadius.card),
-        child: Stack(alignment: Alignment.center, children: [
-          NetPhoto(youtubeThumb(youtubeId), height: 190, icon: Icons.play_circle_outline),
-          const Icon(Icons.play_circle_fill, size: 64, color: Colors.white),
-        ]),
-      ),
-      const SizedBox(height: 8),
-      LinkButton(url: youtubeWatchUrl(youtubeId), icon: Icons.play_arrow, label: '유튜브에서 보기 Watch on YouTube', primary: true),
-    ]);
   }
 }

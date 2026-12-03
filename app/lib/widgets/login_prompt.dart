@@ -21,7 +21,7 @@ Future<void> showLoginPrompt(BuildContext context) {
               Navigator.pop(dialogContext);
               // 상세 화면 위에서 눌렀을 수도 있으니 첫 화면(탭)으로 돌아간 뒤 "내 여행" 탭으로 이동.
               Navigator.of(context).popUntil((route) => route.isFirst);
-              scope.shell.goTab(4);
+              scope.shell.goTab(ShellController.tripsTab);
             },
             child: const Text('내 여행으로 가기'),
           ),

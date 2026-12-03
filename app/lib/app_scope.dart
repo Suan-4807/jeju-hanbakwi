@@ -5,19 +5,14 @@ import 'auth/ai_key_store.dart';
 import 'auth/auth_service.dart';
 import 'auth/favorites_store.dart';
 
-/// 탐색 탭에 "이 조건으로 검색해 줘" 하고 전달하는 요청.
-/// 같은 조건을 두 번 보내도 새 요청으로 보이도록 객체 자체를 비교합니다.
-class ExploreRequest {
-  final String? q;
-  final String? theme;
-  final bool? indoor;
-  const ExploreRequest({this.q, this.theme, this.indoor});
-}
-
 /// 탭 이동과 탭 사이 전달을 맡는 작은 컨트롤러.
 class ShellController extends ChangeNotifier {
-  int tab = 0;
-  ExploreRequest? exploreRequest;
+  // 탭 순서: 여행 준비 · AI 플래너 · 내 여행 (home_shell.dart 의 _tabs 와 같은 순서)
+  static const visitorTab = 0;
+  static const plannerTab = 1;
+  static const tripsTab = 2;
+
+  int tab = visitorTab;
   String? plannerPrefill;
   int tripsRevision = 0; // 일정을 저장하면 올라가서 "내 여행"이 다시 불러옵니다.
 
@@ -26,15 +21,9 @@ class ShellController extends ChangeNotifier {
     notifyListeners();
   }
 
-  void goExplore({String? q, String? theme, bool? indoor}) {
-    exploreRequest = ExploreRequest(q: q, theme: theme, indoor: indoor);
-    tab = 1;
-    notifyListeners();
-  }
-
   void goPlanner({String? prefill}) {
     plannerPrefill = prefill;
-    tab = 2;
+    tab = plannerTab;
     notifyListeners();
   }
 

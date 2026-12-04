@@ -16,6 +16,7 @@ import { PlaceDetail } from "@/components/visitor/PlaceDetail";
 import { PlaceRow } from "@/components/visitor/PlaceRow";
 import { RouteSection } from "@/components/visitor/RouteSection";
 import { SceneMap } from "@/components/visitor/SceneMap";
+import { Heart } from "lucide-react";
 import { useSavedPlaces } from "@/hooks/useSaved";
 import { useScrolled } from "@/hooks/useScrolled";
 import { useVisitorData, type VisitorData } from "@/hooks/useVisitorData";
@@ -60,8 +61,23 @@ function VisitorGuide({ data, initialFeature }: { data: VisitorData; initialFeat
     <>
       {/* 공통 머리글(높이 h-14) 바로 아래에 붙어 따라오는 기능 메뉴 */}
       <div className={`sticky top-14 z-30 pt-3 transition-colors duration-300 ${scrolled ? "border-b border-night-line bg-night/95 backdrop-blur" : "border-b border-transparent bg-transparent"}`}>
-        <div className={WIDE}>
+        <div className={`${WIDE} flex items-start justify-between gap-3`}>
           <FeatureTabs value={g.feature} onChange={g.setFeature} />
+          {/* 찜한 곳이 있으면 개수를 보여 주고, 누르면 첫 화면의 "내가 찜한 곳" 줄로 이동 */}
+          {savedPlaces.length > 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                g.setFeature("scenes");
+                window.setTimeout(() => document.getElementById("saved-places")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+              }}
+              aria-label={`내가 찜한 곳 ${savedPlaces.length}곳 My saved places`}
+              className="flex shrink-0 items-center gap-1.5 rounded-full bg-primary px-3 py-1 text-sm font-bold text-white hover:bg-primary-dark"
+            >
+              <Heart size={14} fill="currentColor" aria-hidden="true" />
+              {savedPlaces.length}
+            </button>
+          )}
         </div>
       </div>
 
@@ -76,9 +92,11 @@ function VisitorGuide({ data, initialFeature }: { data: VisitorData; initialFeat
               </h1>
             </header>
             {savedPlaces.length > 0 && (
-              <Reveal>
-                <PlaceRow title="내가 찜한 곳" titleEn="My saved places" places={savedPlaces} onOpen={g.openPlace} onRoute={g.routeTo} />
-              </Reveal>
+              <div id="saved-places" className="scroll-mt-32">
+                <Reveal>
+                  <PlaceRow title="내가 찜한 곳" titleEn="My saved places" places={savedPlaces} onOpen={g.openPlace} onRoute={g.routeTo} />
+                </Reveal>
+              </div>
             )}
             {SHOW_ROWS.map((row) => (
               <Reveal key={row.kind}>

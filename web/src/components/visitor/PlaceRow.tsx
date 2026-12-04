@@ -194,6 +194,18 @@ function PlaceCard({
           </span>
         </button>
 
+        {/* 항상 보이는 찜 하트(터치 화면에서도 누를 수 있게). 카드 단추 안에 단추를 넣을 수 없어서 옆에 둡니다 */}
+        <button
+          type="button"
+          onClick={() => saved.toggle(place.id)}
+          aria-pressed={isSaved}
+          aria-label={isSaved ? "찜 취소 Remove from saved" : "찜하기 Save"}
+          title={isSaved ? "찜 취소 Remove from saved" : "찜하기 Save"}
+          className={`absolute left-2 top-2 z-10 flex h-8 w-8 items-center justify-center rounded-full shadow ${isSaved ? "bg-primary text-white" : "bg-black/60 text-white hover:bg-black/80"}`}
+        >
+          <Heart size={16} fill={isSaved ? "currentColor" : "none"} aria-hidden="true" />
+        </button>
+
         {/* 마우스를 올리면 아래로 펼쳐지는 칸: 버튼 + 짧은 정보 (터치 화면에서는 나오지 않음) */}
         <div className="pointer-events-none absolute left-0 right-0 top-full z-10 space-y-2 rounded-b-md bg-night-raised p-3 opacity-0 shadow-2xl transition-opacity duration-200 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100">
           <div className="flex items-center gap-2">

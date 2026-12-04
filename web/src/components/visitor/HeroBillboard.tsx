@@ -3,8 +3,9 @@
 // 첫 화면 맨 위 큰 배너(넷플릭스식): 대표 촬영지를 화면 가득 사진으로 보여 주고 몇 초마다 다음 장면으로 바꿉니다.
 // 사진은 공식 예고편의 장면(유튜브가 주는 이미지). 마우스를 올리거나 키보드로 들어오면 멈추고, "움직임 줄이기" 설정이면 자동으로 넘기지 않습니다.
 import { useEffect, useRef, useState } from "react";
-import { Info, Play } from "lucide-react";
+import { Heart, Info, Play } from "lucide-react";
 import { Bi, Tr } from "@/components/Bi";
+import { useSavedPlaces } from "@/hooks/useSaved";
 import { nextIndex, randomHeroPicks } from "@/lib/hero";
 import { showOf, type ScenePlace, type ShowKind } from "@/lib/screen-places";
 import { youtubeFrameUrl, youtubeHeroUrl } from "@/lib/youtube";
@@ -24,6 +25,7 @@ export function HeroBillboard({ places, onOpen, onRoute }: Props) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const section = useRef<HTMLElement>(null);
+  const saved = useSavedPlaces();
 
   // 패럴랙스: 스크롤을 내릴수록 사진이 글보다 천천히(아래로 조금 처져서) 따라옵니다. 큰 화면에서만, 움직임 줄이기 설정이면 안 함.
   useEffect(() => {
@@ -130,6 +132,15 @@ export function HeroBillboard({ places, onOpen, onRoute }: Props) {
             >
               <Info size={18} aria-hidden="true" />
               <Bi ko="길찾기" en="Get directions" />
+            </button>
+            <button
+              type="button"
+              onClick={() => saved.toggle(current.id)}
+              aria-pressed={saved.isSaved(current.id)}
+              className={`flex items-center gap-2 rounded-md px-5 py-2 text-sm font-bold backdrop-blur md:text-base ${saved.isSaved(current.id) ? "bg-primary text-white hover:bg-primary-dark" : "bg-white/25 text-white hover:bg-white/40"}`}
+            >
+              <Heart size={18} fill={saved.isSaved(current.id) ? "currentColor" : "none"} aria-hidden="true" />
+              {saved.isSaved(current.id) ? <Bi ko="찜 완료" en="Saved" /> : <Bi ko="찜하기" en="Save" />}
             </button>
           </div>
         </div>

@@ -20,50 +20,68 @@ class Tangerine extends StatelessWidget {
       );
 }
 
-/// 전체 모습. 웹 Tangerine.tsx 의 TangerineFull 과 같은 모양(64×64 칸).
+/// 전체 모습(동글동글한 만화 모양). 웹 Tangerine.tsx 의 TangerineFull 과 같은 모양(64×64 칸).
 class _FullPainter extends CustomPainter {
   const _FullPainter();
 
   @override
   void paint(Canvas canvas, Size size) {
     canvas.scale(size.width / 64);
-    final fill = Paint();
+    final fill = Paint()..color = AppColors.stone;
     const face = Color(0xFF2F2F33);
-    final shade = AppColors.stoneDark.withValues(alpha: 0.5);
+    Paint arm() => Paint()
+      ..color = AppColors.stone
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 6
+      ..strokeCap = StrokeCap.round;
 
-    fill.color = AppColors.stoneDark; // 받침
-    canvas.drawRRect(RRect.fromLTRBR(16, 56, 48, 62, const Radius.circular(3)), fill);
-    fill.color = AppColors.stone; // 몸통
-    canvas.drawRRect(RRect.fromLTRBR(14, 31, 50, 58, const Radius.circular(12)), fill);
-    fill.color = shade; // 두 손
-    canvas.drawOval(Rect.fromCenter(center: const Offset(23, 42), width: 9, height: 6.4), fill);
-    canvas.drawOval(Rect.fromCenter(center: const Offset(41, 48), width: 9, height: 6.4), fill);
-    fill.color = AppColors.stone; // 귀와 얼굴
-    canvas.drawOval(Rect.fromCenter(center: const Offset(18, 24), width: 5, height: 10), fill);
-    canvas.drawOval(Rect.fromCenter(center: const Offset(46, 24), width: 5, height: 10), fill);
-    canvas.drawRRect(RRect.fromLTRBR(19, 13, 45, 34, const Radius.circular(10)), fill);
-    fill.color = AppColors.stoneDark; // 벙거지
+    // 발 · 팔 · 몸통
+    canvas.drawOval(Rect.fromCenter(center: const Offset(25, 60), width: 13, height: 7), fill);
+    canvas.drawOval(Rect.fromCenter(center: const Offset(39, 60), width: 13, height: 7), fill);
+    canvas.drawLine(const Offset(22, 46), const Offset(12, 38), arm());
+    canvas.drawLine(const Offset(42, 46), const Offset(53, 34), arm());
+    canvas.drawRRect(RRect.fromLTRBR(20, 40, 44, 59, const Radius.circular(9)), fill);
+    // 귤
+    canvas.drawCircle(const Offset(54, 30), 4.5, fill..color = const Color(0xFFFF8A1F));
     canvas.drawPath(
       Path()
-        ..moveTo(21, 13)
-        ..cubicTo(21, 2, 43, 2, 43, 13)
+        ..moveTo(54, 25.5)
+        ..quadraticBezierTo(56, 23.5, 58, 24.5),
+      Paint()
+        ..color = const Color(0xFF4CAF50)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.6
+        ..strokeCap = StrokeCap.round,
+    );
+    // 귀와 얼굴
+    fill.color = AppColors.stone;
+    canvas.drawOval(Rect.fromCenter(center: const Offset(12, 31), width: 7, height: 9), fill);
+    canvas.drawOval(Rect.fromCenter(center: const Offset(52, 31), width: 7, height: 9), fill);
+    canvas.drawRRect(RRect.fromLTRBR(14, 17, 50, 44, const Radius.circular(13)), fill);
+    // 벙거지
+    fill.color = AppColors.stoneDark;
+    canvas.drawPath(
+      Path()
+        ..moveTo(17, 19)
+        ..cubicTo(17, 4, 47, 4, 47, 19)
         ..close(),
       fill,
     );
-    canvas.drawRRect(RRect.fromLTRBR(14, 10, 50, 15, const Radius.circular(2.5)), fill);
-    canvas.drawCircle(const Offset(27.5, 22), 1.9, fill..color = face); // 눈
-    canvas.drawCircle(const Offset(36.5, 22), 1.9, fill);
+    canvas.drawRRect(RRect.fromLTRBR(8, 15, 56, 22, const Radius.circular(3.5)), fill);
+    // 눈 · 코 · 볼 · 입
+    canvas.drawCircle(const Offset(26, 30), 1.9, fill..color = face);
+    canvas.drawCircle(const Offset(38, 30), 1.9, fill);
     canvas.drawOval(
-      Rect.fromCenter(center: const Offset(32, 27), width: 5.6, height: 6.8),
-      fill..color = AppColors.stoneDark.withValues(alpha: 0.45),
+      Rect.fromCenter(center: const Offset(32, 35), width: 8.4, height: 6.4),
+      fill..color = AppColors.stoneDark.withValues(alpha: 0.6),
     );
-    fill.color = const Color(0xB3FF9A9A); // 볼
-    canvas.drawCircle(const Offset(23.5, 27.5), 2, fill);
-    canvas.drawCircle(const Offset(40.5, 27.5), 2, fill);
+    fill.color = const Color(0xB3FF9A9A);
+    canvas.drawCircle(const Offset(21.5, 35.5), 2.4, fill);
+    canvas.drawCircle(const Offset(42.5, 35.5), 2.4, fill);
     canvas.drawPath(
       Path()
-        ..moveTo(29, 31)
-        ..quadraticBezierTo(32, 33, 35, 31),
+        ..moveTo(29, 39.5)
+        ..quadraticBezierTo(32, 42, 35, 39.5),
       Paint()
         ..color = face
         ..style = PaintingStyle.stroke

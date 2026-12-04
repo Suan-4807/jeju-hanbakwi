@@ -38,28 +38,35 @@ export function Tangerine({ size = 48, thinking = false, full = false }: { size?
 }
 
 function TangerineFull({ size, thinking }: { size: number; thinking: boolean }) {
+  // 동글동글한 만화 모양: 큰 벙거지 + 큰 얼굴 + 작은 몸통, 한 손에 귤을 들고 흔드는 모습
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" className={thinking ? "animate-bounce" : undefined}>
-      {/* 받침과 몸통 */}
-      <rect x="16" y="56" width="32" height="6" rx="3" fill="var(--color-stone-dark)" />
-      <rect x="14" y="31" width="36" height="27" rx="12" fill="var(--color-stone)" />
-      {/* 두 손: 한 손은 가슴 위, 한 손은 배 아래(돌하르방 자세) */}
-      <ellipse cx="23" cy="42" rx="4.5" ry="3.2" fill="var(--color-stone-dark)" opacity="0.5" />
-      <ellipse cx="41" cy="48" rx="4.5" ry="3.2" fill="var(--color-stone-dark)" opacity="0.5" />
+      {/* 발 */}
+      <ellipse cx="25" cy="60" rx="6.5" ry="3.5" fill="var(--color-stone)" />
+      <ellipse cx="39" cy="60" rx="6.5" ry="3.5" fill="var(--color-stone)" />
+      {/* 양팔(한쪽은 번쩍) */}
+      <path d="M22 46 L12 38" stroke="var(--color-stone)" strokeWidth="6" strokeLinecap="round" />
+      <path d="M42 46 L53 34" stroke="var(--color-stone)" strokeWidth="6" strokeLinecap="round" />
+      {/* 몸통 */}
+      <rect x="20" y="40" width="24" height="19" rx="9" fill="var(--color-stone)" />
+      {/* 귤 */}
+      <circle cx="54" cy="30" r="4.5" fill="#ff8a1f" />
+      <path d="M54 25.5 q2 -2 4 -1" stroke="#4caf50" strokeWidth="1.6" fill="none" strokeLinecap="round" />
       {/* 귀와 얼굴 */}
-      <ellipse cx="18" cy="24" rx="2.5" ry="5" fill="var(--color-stone)" />
-      <ellipse cx="46" cy="24" rx="2.5" ry="5" fill="var(--color-stone)" />
-      <rect x="19" y="13" width="26" height="21" rx="10" fill="var(--color-stone)" />
+      <ellipse cx="12" cy="31" rx="3.5" ry="4.5" fill="var(--color-stone)" />
+      <ellipse cx="52" cy="31" rx="3.5" ry="4.5" fill="var(--color-stone)" />
+      <rect x="14" y="17" width="36" height="27" rx="13" fill="var(--color-stone)" />
       {/* 벙거지 */}
-      <path d="M21 13 C21 2 43 2 43 13 Z" fill="var(--color-stone-dark)" />
-      <rect x="14" y="10" width="36" height="5" rx="2.5" fill="var(--color-stone-dark)" />
-      {/* 눈 · 코 · 볼 · 입 */}
-      <circle cx="27.5" cy="22" r="1.9" fill="#2f2f33" />
-      <circle cx="36.5" cy="22" r="1.9" fill="#2f2f33" />
-      <ellipse cx="32" cy="27" rx="2.8" ry="3.4" fill="var(--color-stone-dark)" opacity="0.45" />
-      <circle cx="23.5" cy="27.5" r="2" fill="#ff9a9a" opacity="0.7" />
-      <circle cx="40.5" cy="27.5" r="2" fill="#ff9a9a" opacity="0.7" />
-      <path d="M29 31 Q32 33 35 31" stroke="#2f2f33" strokeWidth="1.4" fill="none" strokeLinecap="round" />
+      <path d="M17 19 C17 4 47 4 47 19 Z" fill="var(--color-stone-dark)" />
+      <rect x="8" y="15" width="48" height="7" rx="3.5" fill="var(--color-stone-dark)" />
+      <ellipse cx="26" cy="10" rx="4" ry="2" fill="#fff" opacity="0.25" transform="rotate(-20 26 10)" />
+      {/* 눈 · 코 · 볼 · 웃는 입 */}
+      <circle cx="26" cy="30" r="1.9" fill="#2f2f33" />
+      <circle cx="38" cy="30" r="1.9" fill="#2f2f33" />
+      <ellipse cx="32" cy="35" rx="4.2" ry="3.2" fill="var(--color-stone-dark)" opacity="0.6" />
+      <circle cx="21.5" cy="35.5" r="2.4" fill="#ff9a9a" opacity="0.7" />
+      <circle cx="42.5" cy="35.5" r="2.4" fill="#ff9a9a" opacity="0.7" />
+      <path d="M29 39.5 Q32 42 35 39.5" stroke="#2f2f33" strokeWidth="1.4" fill="none" strokeLinecap="round" />
     </svg>
   );
 }

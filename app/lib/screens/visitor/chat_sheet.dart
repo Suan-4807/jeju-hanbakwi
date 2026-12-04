@@ -12,7 +12,7 @@ import '../../theme.dart';
 import 'tangerine.dart';
 import 'visitor_widgets.dart';
 
-/// 오른쪽 아래에 떠 있는 "하루에게 묻기" 버튼. 작은 동그라미라 내용을 덜 가리고,
+/// 오른쪽 아래에 떠 있는 "하루에게 묻기" 버튼. 캐릭터만 보이는 버튼이고,
 /// [hidden] 이면(아래로 스크롤하는 동안) 아래로 내려가며 사라집니다.
 class AskGyuliButton extends StatelessWidget {
   const AskGyuliButton({super.key, required this.onTap, this.hidden = false});
@@ -32,15 +32,11 @@ class AskGyuliButton extends StatelessWidget {
           child: Semantics(
             button: true,
             label: bi(context, ChatCopy.open.$1, ChatCopy.open.$2),
-            child: Material(
-              color: AppColors.nightRaised,
-              shape: const CircleBorder(side: BorderSide(color: AppColors.primary, width: 2)),
-              elevation: 6,
-              child: InkWell(
-                customBorder: const CircleBorder(),
-                onTap: onTap,
-                child: const Padding(padding: EdgeInsets.all(4), child: Tangerine(size: 56, full: true)),
-              ),
+            // 동그라미 바탕 없이 캐릭터만 보이고, 누르면 챗이 열립니다.
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: onTap,
+              child: const Padding(padding: EdgeInsets.all(2), child: Tangerine(size: 84, full: true)),
             ),
           ),
         ),

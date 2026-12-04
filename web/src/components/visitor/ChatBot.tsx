@@ -48,7 +48,7 @@ export function ChatBot({ dishes, places, onOpenPlace }: Props) {
           scrolling ? "pointer-events-none translate-y-6 opacity-0" : ""
         }`}
       >
-        <Tangerine size={84} full />
+        <span className="haru-wander inline-flex"><Tangerine size={84} full /></span>
       </button>
     );
   }

@@ -1,6 +1,8 @@
 // 하루 챗봇 창: 여행 준비 탭의 "하루에게 묻기" 버튼 → 아래에서 올라오는 큰 창.
 // 답에 나온 음식 · 촬영지는 카드로, 직원에게 보여 줄 문장은 따로 크게 보여 줍니다.
 // 서버(POST /visitor/chat)만 부르고, Gemini 키는 서버에만 있습니다.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../../controllers/lang_controller.dart';
@@ -14,29 +16,68 @@ import 'visitor_widgets.dart';
 
 /// 오른쪽 아래에 떠 있는 "하루에게 묻기" 버튼. 캐릭터만 보이는 버튼이고,
 /// [hidden] 이면(아래로 스크롤하는 동안) 아래로 내려가며 사라집니다.
-class AskGyuliButton extends StatelessWidget {
+/// 가끔(6초마다) 옆으로 살짝 걷고 조금 폴짝 뜁니다. 계속 도는 애니메이션이 아니라 한 번씩만 돌아서 테스트도 멈추지 않습니다.
+class AskGyuliButton extends StatefulWidget {
   const AskGyuliButton({super.key, required this.onTap, this.hidden = false});
   final VoidCallback onTap;
   final bool hidden;
 
   @override
+  State<AskGyuliButton> createState() => _AskGyuliButtonState();
+}
+
+class _AskGyuliButtonState extends State<AskGyuliButton> with SingleTickerProviderStateMixin {
+  late final AnimationController _move = AnimationController(vsync: this, duration: const Duration(milliseconds: 2800));
+  Timer? _timer;
+
+  // 웹 globals.css 의 haru-wander 와 같은 동선: 왼쪽으로 걷고 폴짝, 오른쪽으로 걷고 폴짝, 제자리
+  static const _xs = [0.0, -7.0, -7.0, -7.0, 0.0, 7.0, 7.0, 7.0, 0.0];
+  static const _ys = [0.0, 0.0, -9.0, 0.0, 0.0, 0.0, -9.0, 0.0, 0.0];
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer.periodic(const Duration(seconds: 6), (_) {
+      if (mounted && !widget.hidden && !MediaQuery.disableAnimationsOf(context)) _move.forward(from: 0);
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    _move.dispose();
+    super.dispose();
+  }
+
+  Offset _offset(double t) {
+    final p = t * (_xs.length - 1);
+    final i = p.floor().clamp(0, _xs.length - 2);
+    final f = Curves.easeInOut.transform(p - i);
+    return Offset(_xs[i] + (_xs[i + 1] - _xs[i]) * f, _ys[i] + (_ys[i + 1] - _ys[i]) * f);
+  }
+
+  @override
   Widget build(BuildContext context) {
     return IgnorePointer(
-      ignoring: hidden,
+      ignoring: widget.hidden,
       child: AnimatedSlide(
         duration: const Duration(milliseconds: 200),
-        offset: hidden ? const Offset(0, 1.5) : Offset.zero,
+        offset: widget.hidden ? const Offset(0, 1.5) : Offset.zero,
         child: AnimatedOpacity(
           duration: const Duration(milliseconds: 200),
-          opacity: hidden ? 0 : 1,
+          opacity: widget.hidden ? 0 : 1,
           child: Semantics(
             button: true,
             label: bi(context, ChatCopy.open.$1, ChatCopy.open.$2),
             // 동그라미 바탕 없이 캐릭터만 보이고, 누르면 챗이 열립니다.
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: onTap,
-              child: const Padding(padding: EdgeInsets.all(2), child: Tangerine(size: 84, full: true)),
+              onTap: widget.onTap,
+              child: AnimatedBuilder(
+                animation: _move,
+                builder: (_, child) => Transform.translate(offset: _offset(_move.value), child: child),
+                child: const Padding(padding: EdgeInsets.all(2), child: Tangerine(size: 84, full: true)),
+              ),
             ),
           ),
         ),

@@ -10,27 +10,48 @@
 const RATE = 22050;
 const SECONDS = 2;
 
+// 왜 낮은 음만으로는 안 되나요?
+//   북의 기본음(50~70Hz)은 노트북 · 휴대폰 스피커가 거의 내지 못해서 "소리가 안 나는 것처럼" 들립니다.
+//   그래서 기본음 위에 2배 · 3배 · 4배 높은 소리(배음)와 맨 앞의 짧은 "탁" 소리를 섞어, 작은 스피커에서도 들리게 합니다.
+const PARTIALS: [number, number][] = [[1, 1], [2, 0.8], [3, 0.6], [4, 0.35]]; // [배수, 세기]
+
 /** 북 한 번: 높은 음에서 낮은 음으로 빠르게 떨어지며 사라지는 소리를 samples 에 더합니다. */
 function addHit(samples: Float32Array, at: number, low: number, length: number, volume: number) {
   const start = Math.floor(at * RATE);
   const n = Math.floor(length * RATE);
-  let phase = 0;
+  const phases = PARTIALS.map(() => 0);
   for (let i = 0; i < n && start + i < samples.length; i++) {
     const t = i / RATE;
     // 처음 0.15초 동안 low*2.5 → low 로 지수적으로 내려옴
     const freq = t < 0.15 ? low * 2.5 * Math.pow(1 / 2.5, t / 0.15) : low;
-    phase += (2 * Math.PI * freq) / RATE;
-    const attack = Math.min(1, t / 0.02);
+    let v = 0;
+    PARTIALS.forEach(([mult, level], k) => {
+      phases[k] += (2 * Math.PI * freq * mult) / RATE;
+      v += Math.sin(phases[k]) * level;
+    });
+    // 맨 앞 20ms 의 "탁" (가려진 높은 소리)
+    if (t < 0.02) v += (Math.random() * 2 - 1) * 2.5 * (1 - t / 0.02);
+    const attack = Math.min(1, t / 0.004);
     const decay = Math.exp((-6.9 * t) / length); // length 초 뒤 약 0.001
-    samples[start + i] += Math.sin(phase) * volume * attack * decay;
+    samples[start + i] += v * volume * attack * decay;
   }
+}
+
+/** "두-둥" 소리의 값(-1~1). 가장 큰 값이 0.95 가 되도록 키웁니다. */
+export function dudumSamples(): Float32Array {
+  const samples = new Float32Array(RATE * SECONDS);
+  addHit(samples, 0, 110, 0.45, 0.7); // 두
+  addHit(samples, 0.4, 82, 1.5, 0.9); // 둥
+  let peak = 0;
+  for (const v of samples) peak = Math.max(peak, Math.abs(v));
+  const gain = peak > 0 ? 0.95 / peak : 1;
+  for (let i = 0; i < samples.length; i++) samples[i] *= gain;
+  return samples;
 }
 
 /** "두-둥" 을 16비트 모노 WAV 파일 내용으로 만듭니다(테스트에서 모양을 확인할 수 있게 따로 둠). */
 export function dudumWav(): Uint8Array {
-  const samples = new Float32Array(RATE * SECONDS);
-  addHit(samples, 0, 70, 0.45, 0.7); // 두
-  addHit(samples, 0.4, 52, 1.5, 0.9); // 둥
+  const samples = dudumSamples();
   const bytes = new Uint8Array(44 + samples.length * 2);
   const view = new DataView(bytes.buffer);
   const text = (at: number, s: string) => [...s].forEach((c, i) => view.setUint8(at + i, c.charCodeAt(0)));
@@ -53,29 +74,20 @@ export function dudumWav(): Uint8Array {
 
 type WindowWithWebkit = Window & { webkitAudioContext?: typeof AudioContext };
 
-/** 예전 방식: Web Audio 로 직접 소리를 냅니다(<audio> 가 막혔을 때만). */
+/** 두 번째 방법: <audio> 가 막혔을 때 Web Audio 로 같은 소리를 틉니다. */
 function playWithWebAudio() {
   try {
     const Ctx = window.AudioContext ?? (window as WindowWithWebkit).webkitAudioContext;
     if (!Ctx) return;
     const ctx = new Ctx();
     void ctx.resume(); // 아이폰 사파리는 만든 뒤에 깨워야 소리가 납니다
-    const now = ctx.currentTime;
-    const hit = (at: number, low: number, length: number, volume: number) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(low * 2.5, now + at);
-      osc.frequency.exponentialRampToValueAtTime(low, now + at + 0.15);
-      gain.gain.setValueAtTime(0.0001, now + at);
-      gain.gain.exponentialRampToValueAtTime(volume, now + at + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + at + length);
-      osc.connect(gain).connect(ctx.destination);
-      osc.start(now + at);
-      osc.stop(now + at + length + 0.05);
-    };
-    hit(0, 70, 0.45, 0.7);
-    hit(0.4, 52, 1.5, 0.9);
+    const data = dudumSamples();
+    const buffer = ctx.createBuffer(1, data.length, RATE);
+    buffer.getChannelData(0).set(data);
+    const source = ctx.createBufferSource();
+    source.buffer = buffer;
+    source.connect(ctx.destination);
+    source.start();
     window.setTimeout(() => void ctx.close(), 2500);
   } catch {
     // 소리를 못 내는 환경이어도 화면은 그대로 열립니다.

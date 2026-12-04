@@ -28,6 +28,7 @@ class _VisitorPlannerScreenState extends State<VisitorPlannerScreen> {
   late final VisitorController _data; // 카드를 그릴 촬영지 · 음식
   late final VisitorPlannerController _planner;
   final _message = TextEditingController();
+  final _scroll = ScrollController();
   bool _started = false;
 
   @override
@@ -45,6 +46,7 @@ class _VisitorPlannerScreenState extends State<VisitorPlannerScreen> {
     _data.dispose();
     _planner.dispose();
     _message.dispose();
+    _scroll.dispose();
     super.dispose();
   }
 
@@ -77,6 +79,7 @@ class _VisitorPlannerScreenState extends State<VisitorPlannerScreen> {
                 return CenteredBody(
                   maxWidth: 960,
                   child: ListView(
+                    controller: _scroll,
                     padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
                     children: [
                       const BiTitle(PlannerCopy.title),
@@ -86,6 +89,7 @@ class _VisitorPlannerScreenState extends State<VisitorPlannerScreen> {
                       _form(),
                       const SizedBox(height: 16),
                       ..._result(context),
+                      _savedPlans(context),
                     ],
                   ),
                 );
@@ -149,6 +153,42 @@ class _VisitorPlannerScreenState extends State<VisitorPlannerScreen> {
     );
   }
 
+  /// 저장한 일정 목록(이 기기에만). 누르면 위 결과 자리에 다시 펼칩니다.
+  Widget _savedPlans(BuildContext context) {
+    final saved = AppScope.of(context).saved;
+    return ListenableBuilder(
+      listenable: saved,
+      builder: (context, _) {
+        if (saved.plans.isEmpty) return const SizedBox.shrink();
+        return Card(
+          margin: const EdgeInsets.only(top: 20),
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(bi(context, '내가 저장한 일정', 'My saved plans'), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+              for (final p in saved.plans)
+                Row(children: [
+                  Expanded(
+                    child: TextButton(
+                      style: TextButton.styleFrom(alignment: Alignment.centerLeft),
+                      onPressed: () {
+                        _planner.show(p.plan);
+                        if (_scroll.hasClients) _scroll.animateTo(0, duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
+                      },
+                      child: Text('${DateTime.fromMillisecondsSinceEpoch(p.savedAt).toString().substring(0, 10)} · ${p.days}일 · ${dayText(p.days, LangScope.langOf(context))}', overflow: TextOverflow.ellipsis),
+                    ),
+                  ),
+                  IconButton(tooltip: bi(context, '삭제', 'Delete'), onPressed: () => saved.removePlan(p.id), icon: const Icon(Icons.delete_outline)),
+                ]),
+              BiText('로그인 없이 이 기기에만 저장돼요. 앱 데이터를 지우면 사라져요.', 'Stored only on this device, no login needed. Clearing app data removes them.',
+                  style: const TextStyle(fontSize: 12, color: AppColors.nightMuted)),
+            ]),
+          ),
+        );
+      },
+    );
+  }
+
   List<Widget> _result(BuildContext context) {
     final p = _planner;
     if (p.error != null) {
@@ -177,6 +217,23 @@ class _VisitorPlannerScreenState extends State<VisitorPlannerScreen> {
           onOpenPlace: (place) => showPlaceDetail(context, place, _data),
         ),
       ],
+      // 나만의 일정: 로그인 없이 이 기기에만 저장
+      const SizedBox(height: 12),
+      ListenableBuilder(
+        listenable: AppScope.of(context).saved,
+        builder: (context, _) {
+          final saved = AppScope.of(context).saved;
+          final done = saved.hasPlan(plan);
+          return Align(
+            alignment: Alignment.centerLeft,
+            child: OutlinedButton.icon(
+              onPressed: done ? null : () => saved.addPlan(plan),
+              icon: Icon(done ? Icons.bookmark : Icons.bookmark_border),
+              label: Text(done ? bi(context, '이 기기에 저장됨', 'Saved on this device') : bi(context, '이 일정을 이 기기에 저장', 'Save this plan on this device')),
+            ),
+          );
+        },
+      ),
     ];
   }
 }

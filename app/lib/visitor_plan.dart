@@ -35,6 +35,8 @@ class PlanItem {
         noteKo: (j['note_ko'] ?? '') as String,
         noteEn: (j['note_en'] ?? '') as String,
       );
+
+  Map<String, dynamic> toJson() => {'time': time, 'kind': kind, 'id': id, 'note_ko': noteKo, 'note_en': noteEn};
 }
 
 class PlanDay {
@@ -46,6 +48,8 @@ class PlanDay {
         day: j['day'] as int,
         items: (j['items'] as List).map((e) => PlanItem.fromJson(e as Map<String, dynamic>)).toList(),
       );
+
+  Map<String, dynamic> toJson() => {'day': day, 'items': items.map((e) => e.toJson()).toList()};
 }
 
 class VisitorPlan {
@@ -63,6 +67,8 @@ class VisitorPlan {
         summaryEn: (j['summary_en'] ?? '') as String,
         days: (j['days'] as List).map((e) => PlanDay.fromJson(e as Map<String, dynamic>)).toList(),
       );
+
+  Map<String, dynamic> toJson() => {'source': source, 'summary_ko': summaryKo, 'summary_en': summaryEn, 'days': days.map((e) => e.toJson()).toList()};
 }
 
 /// 일정 칸 하나를 화면에 그릴 모양. place 와 dish 중 하나만 있습니다.

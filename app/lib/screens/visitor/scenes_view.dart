@@ -1,6 +1,7 @@
 // 드라마·영화 속 제주: 넷플릭스 · K-드라마 · 영화 줄을 가로로 넘기고, 누르면 아래에서 상세가 올라옵니다.
 import 'package:flutter/material.dart';
 
+import '../../app_scope.dart';
 import '../../controllers/lang_controller.dart';
 import '../../i18n.dart';
 import '../../brand.dart';
@@ -18,10 +19,23 @@ class ScenesView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final saved = AppScope.of(context).saved;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const BiTitle(VisitorCopy.scenesTitle),
+        // 찜한 곳(이 기기에 저장): 받은 데이터에 있는 것만, 찜한 순서대로
+        ListenableBuilder(
+          listenable: saved,
+          builder: (context, _) {
+            final mine = [for (final id in saved.placeIds) ...controller.places.where((p) => p.id == id)];
+            if (mine.isEmpty) return const SizedBox.shrink();
+            return Padding(
+              padding: const EdgeInsets.only(top: 20),
+              child: _PlaceRow(title: const ('내가 찜한 곳', 'My saved places'), places: mine, onOpen: (p) => _openDetail(context, p)),
+            );
+          },
+        ),
         for (final row in showRows) ...[
           const SizedBox(height: 20),
           _PlaceRow(
@@ -181,6 +195,19 @@ class PlaceDetail extends StatelessWidget {
           const SizedBox(height: 16),
           Wrap(spacing: 8, runSpacing: 8, children: [
             FilledButton.icon(onPressed: onRoute, icon: const Icon(Icons.directions), label: Text(bi(context, '여기로 길찾기', 'Directions'))),
+            // 찜: 로그인 없이 이 기기에만 저장
+            ListenableBuilder(
+              listenable: AppScope.of(context).saved,
+              builder: (context, _) {
+                final saved = AppScope.of(context).saved;
+                final on = saved.isSaved(place.id);
+                return OutlinedButton.icon(
+                  onPressed: () => saved.togglePlace(place.id),
+                  icon: Icon(on ? Icons.favorite : Icons.favorite_border, color: AppColors.primary),
+                  label: Text(on ? bi(context, '찜 완료', 'Saved') : bi(context, '찜하기', 'Save')),
+                );
+              },
+            ),
             LinkButton(url: googleSearchUrl('${target.en} Jeju'), icon: Icons.public, label: bi(context, '구글 지도', 'Google Maps (English)')),
             LinkButton(url: naverSearchUrl(place.ko), icon: Icons.place_outlined, label: bi(context, '네이버 지도', 'Naver Map (Korean)')),
           ]),

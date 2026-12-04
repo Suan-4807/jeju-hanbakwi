@@ -25,6 +25,13 @@ class VisitorPlannerController extends ChangeNotifier with SafeNotifier {
     notifyListeners();
   }
 
+  /// 저장해 둔 일정을 다시 펼쳐 봅니다.
+  void show(VisitorPlan saved) {
+    plan = saved;
+    error = null;
+    notifyListeners();
+  }
+
   void addExample(String example) => setMessage(addPlanExample(message, example));
 
   Future<void> submit() async {

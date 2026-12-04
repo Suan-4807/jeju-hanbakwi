@@ -20,3 +20,6 @@ Thumbs.db
 .claude/
 .vercel
 .env*
+
+# 로컬 시작 스크립트의 로그
+.run/

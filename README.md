@@ -191,6 +191,22 @@ VS Code 에서 저장소 폴더를 열고 `Ctrl+Shift+P` → `Tasks: Run Task`:
 | 검사: 서버 테스트 (pytest) | 서버 테스트 |
 | 검사: 웹 (lint · 타입 · 테스트) | 웹 검사 |
 
+### 한 줄로 켜고 끄기 (Windows)
+
+설치(0~5번 중 1·2·3·4번)를 한 번 끝냈다면, 저장소 폴더에서 PowerShell 로:
+
+```powershell
+.\start.cmd
+```
+
+```powershell
+.\stop.cmd
+```
+
+- `start.cmd`: Docker Desktop → 로컬 DB → 서버(8000) → 웹(3000) 순서로 켜고, 뜰 때까지 기다린 뒤 주소를 알려 줍니다. 이미 켜진 것은 건너뜁니다. 로그는 `.run/` 폴더에 쌓입니다.
+- `stop.cmd`: 웹 · 서버를 끄고 DB 를 멈춥니다(데이터는 남음). DB 는 두고 싶으면 `.\stop.cmd -KeepDb`.
+- 폴더에서 `start.cmd` 를 더블클릭해도 됩니다. 앱(Flutter)은 아래 5번대로 따로 켭니다.
+
 ### 매일 다시 켜는 순서 (요약)
 
 1. (로컬 DB 를 쓰면) Docker Desktop 켜기 → `docker compose -f dev/docker-compose.yml up -d`

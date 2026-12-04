@@ -149,3 +149,98 @@ def test_specific_question_wins_over_general_recommendation():
     repo.dishes[0]["pork"] = True
     halal = rule_answer("recommend halal food", repo)
     assert halal["dish_ids"] == ["hoedeopbap"]  # 할랄 규칙이 먼저, 일반 추천이 덮어쓰지 않음
+
+
+# ---------- 오늘 날씨 · 더 많은 상황 · 솔직한 안내 ----------
+
+def _repo_with_cards():
+    from tests.fakes import make_dish, make_place
+    repo = FakeRepo()
+    for pid in ["haenyeo-museum", "hamdeok", "seopjikoji"]:
+        repo.places.append(make_place(pid, pid, "netflix"))
+    for did in ["momguk", "jari-mulhoe", "godeungeo-gui", "gogi-guksu"]:
+        repo.dishes.append(make_dish(did, did))
+    return repo
+
+
+def test_weather_question_uses_todays_weather(monkeypatch):
+    """'오늘 날씨에 어울리는 음식' → 비 오면 따뜻한 국물, 더우면 시원한 물회, 온도가 답에 들어감"""
+    import services.chat as chat
+    repo = _repo_with_cards()
+    monkeypatch.setattr(chat, "fetch_jeju_weather", lambda: {"temp": 12, "kind": "rain"})
+    rain = rule_answer("오늘 날씨에 어울리는 음식 추천해줘", repo)
+    assert "12°C" in rain["reply"] and "rainy" in rain["reply"]
+    assert "momguk" in rain["dish_ids"] and "jari-mulhoe" not in rain["dish_ids"]
+    monkeypatch.setattr(chat, "fetch_jeju_weather", lambda: {"temp": 31, "kind": "hot"})
+    hot = rule_answer("what food fits today's weather?", repo)
+    assert "31°C" in hot["reply"] and "jari-mulhoe" in hot["dish_ids"]
+    assert "momguk" not in hot["dish_ids"]
+
+
+def test_weather_failure_is_honest_and_still_helpful(monkeypatch):
+    import services.chat as chat
+    repo = _repo_with_cards()
+    monkeypatch.setattr(chat, "fetch_jeju_weather", lambda: None)
+    ans = rule_answer("오늘 날씨에 맞는 음식 알려줘", repo)
+    assert "can't check today's weather" in ans["reply"]  # 날씨를 못 봤다고 알림
+    assert ans["dish_ids"] and ans["place_ids"]  # 그래도 대표 카드는 줌
+
+
+def test_explicit_situation_does_not_call_weather(monkeypatch):
+    """'비 오는 날' 처럼 상황을 직접 말하면 날씨 서비스를 부르지 않는다"""
+    import services.chat as chat
+
+    def boom():
+        raise AssertionError("날씨 서비스를 부르면 안 됩니다")
+
+    monkeypatch.setattr(chat, "fetch_jeju_weather", boom)
+    assert "실내" in rule_answer("비오는 날 날씨 걱정돼요", _repo_with_cards())["reply"]
+
+
+def test_new_situations():
+    repo = _repo_with_cards()
+    assert "mulhoe" in rule_answer("너무 더운 여름이에요", repo)["reply"]
+    assert "hot soups" in rule_answer("겨울에 추운데 뭐 먹지", repo)["reply"]
+    assert "couples" in rule_answer("커플 여행이에요", repo)["reply"]
+    assert "solo" in rule_answer("traveling alone", repo)["reply"].lower()
+    assert "budget" in rule_answer("cheap eats please", repo)["reply"].lower()
+
+
+def test_general_recommendation_says_it_cannot_tailor():
+    reply = rule_answer("pls recommend something", _repo_with_cards())["reply"]
+    assert "can't tailor" in reply
+
+
+def test_classify_weather():
+    from services.weather import classify
+    assert classify(10, 0, 61) == "rain"
+    assert classify(10, 1.2, 3) == "rain"      # 비 코드가 아니어도 강수량이 있으면 비
+    assert classify(-1, 0, 73) == "snow"
+    assert classify(30, 0, 0) == "hot"
+    assert classify(5, 0, 0) == "cold"
+    assert classify(18, 0, 1) == "mild"
+
+
+def test_fetch_weather_failure_returns_none(monkeypatch):
+    """서비스가 안 되면 None, 되면 15분 동안 다시 부르지 않고 값을 재사용"""
+    import httpx
+    import services.weather as weather
+    weather._cache.update(at=0.0, value=None)
+
+    def fail(*a, **k):
+        raise httpx.ConnectError("끊김")
+
+    monkeypatch.setattr(weather.httpx, "get", fail)
+    assert weather.fetch_jeju_weather() is None
+
+    calls = []
+
+    class Res:
+        def raise_for_status(self): pass
+        def json(self): return {"current": {"temperature_2m": 9.6, "precipitation": 0.0, "weather_code": 1}}
+
+    monkeypatch.setattr(weather.httpx, "get", lambda *a, **k: calls.append(1) or Res())
+    first = weather.fetch_jeju_weather()
+    assert first == {"temp": 10, "kind": "mild"}
+    assert weather.fetch_jeju_weather() == first and len(calls) == 1
+    weather._cache.update(at=0.0, value=None)

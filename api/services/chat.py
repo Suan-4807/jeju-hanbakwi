@@ -9,6 +9,7 @@
 import json
 
 from services.gemini import AIError
+from services.weather import fetch_jeju_weather
 
 MAX_CARDS = 4
 
@@ -127,21 +128,109 @@ TOPICS = [
     },
 ]
 
+# 더 많은 상황(계절 · 시간대 · 누구와 · 예산). 위 표 뒤에 이어 붙여서, 앞의 상황이 먼저 걸립니다.
+TOPICS += [
+    {
+        "words": ["더운", "더워", "덥", "여름", "summer", "炎热", "夏天", "暑い", "夏"],
+        "reply": "더운 날엔 시원한 물회와 바닷가가 좋아요. 자리물회 · 한치물회로 열을 식히고, 함덕 · 김녕 바다에서 발을 담가 보세요. "
+                 "· On hot days, cool down with chilled raw-fish soup (mulhoe) and a dip at Hamdeok or Gimnyeong Beach.",
+        "places": ["hamdeok", "gimnyeong-beach", "gapado", "woljeongri"],
+        "dishes": ["jari-mulhoe", "hanchi-mulhoe", "hoedeopbap", "gamgyul"],
+    },
+    {
+        "words": ["추운", "추워", "춥", "겨울", "cold", "winter", "寒", "冬天", "冷", "寒い"],
+        "reply": "추운 날엔 뜨끈한 국물이 최고예요. 몸국 · 고기국수 · 갈치국으로 몸을 녹이고, 실내인 해녀박물관을 구경해 보세요. "
+                 "· On cold days, warm up with hot soups — momguk, gogi-guksu, hairtail soup — and visit the indoor Haenyeo Museum.",
+        "places": ["haenyeo-museum", "seoyeon-house", "mokgwana"],
+        "dishes": ["momguk", "gogi-guksu", "galchi-guk", "obunjagi-ttukbaegi"],
+    },
+    {
+        "words": ["아침", "브런치", "breakfast", "morning", "brunch", "早餐", "早上", "朝食", "朝ごはん"],
+        "reply": "아침엔 속이 편한 전복죽이나 성게국, 가볍게는 오메기떡 · 빙떡이 좋아요. 식사 뒤엔 가까운 바닷가를 산책해 보세요. "
+                 "· For breakfast: gentle abalone porridge or sea urchin soup, or a light bingtteok/omegi tteok, then a morning beach walk.",
+        "places": ["gimnyeong-beach", "hamdeok", "seaes-bench"],
+        "dishes": ["jeonbok-juk", "seongge-guk", "bingtteok", "omegi-tteok"],
+    },
+    {
+        "words": ["연인", "커플", "데이트", "신혼", "couple", "honeymoon", "romantic", "date night", "情侣", "蜜月", "デート", "カップル"],
+        "reply": "둘이라면 노을이 예쁜 섭지코지 · 월정리 카페 거리가 좋아요. 저녁엔 흑돼지구이나 고등어회로 분위기를 내 보세요. "
+                 "· For couples: Seopjikoji and the Woljeongri café street at sunset, then Jeju black pork or mackerel sashimi for dinner.",
+        "places": ["seopjikoji", "woljeongri", "seaes-bench", "sinchang-windmill"],
+        "dishes": ["heukdwaeji", "godeungeo-hoe", "galchi-gui"],
+    },
+    {
+        "words": ["혼자", "혼밥", "solo", "alone", "by myself", "一个人", "独自", "一人"],
+        "reply": "혼자라면 혼밥하기 편한 고기국수 · 회덮밥 · 전복죽이 좋아요. 걷기 좋은 비밀의숲이나 송악산 둘레길도 추천해요. "
+                 "· Travelling solo: easy one-bowl meals like gogi-guksu, hoedeopbap or abalone porridge, plus a quiet walk in the Secret Forest or Songaksan.",
+        "places": ["secret-forest", "songaksan", "seaes-bench"],
+        "dishes": ["gogi-guksu", "hoedeopbap", "jeonbok-juk", "bomal-kalguksu"],
+    },
+    {
+        "words": ["저렴", "가성비", "cheap", "budget", "affordable", "便宜", "实惠", "安い", "節約"],
+        "reply": "알뜰하게 다니려면 한 그릇으로 든든한 고기국수 · 회덮밥, 입장료 없는 바닷가를 추천해요. "
+                 "· On a budget: filling one-bowl meals (gogi-guksu, hoedeopbap) and free beaches like Hamdeok and Gimnyeong.",
+        "places": ["hamdeok", "gimnyeong-beach", "woljeongri", "dodubong"],
+        "dishes": ["gogi-guksu", "hoedeopbap", "bingtteok"],
+    },
+]
+
+# "오늘 날씨" 질문(날씨를 알아야 답할 수 있는 질문). 위 상황 낱말이 없을 때만 오늘 제주 날씨를 받아 답합니다.
+WEATHER_WORDS = ["날씨", "weather", "天气", "天氣", "天気"]
+# 날씨 종류별 답 · 카드. {temp} 자리에는 섭씨 온도가 들어갑니다.
+WEATHER_REPLIES = {
+    "rain": {
+        "reply": "오늘 제주는 비가 와요({temp}°C). 실내 명소 해녀박물관과 따뜻한 국물을 추천해요. "
+                 "· It's rainy in Jeju today ({temp}°C). Try the indoor Haenyeo Museum and warm soups.",
+        "places": ["haenyeo-museum", "seoyeon-house", "mokgwana"],
+        "dishes": ["gogi-guksu", "jeonbok-juk", "bomal-kalguksu", "momguk"],
+    },
+    "snow": {
+        "reply": "오늘 제주는 눈이 와요({temp}°C). 따뜻한 실내와 뜨끈한 국물이 좋아요. "
+                 "· It's snowing in Jeju today ({temp}°C). Stay cosy indoors with hot soups.",
+        "places": ["haenyeo-museum", "seoyeon-house", "mokgwana"],
+        "dishes": ["momguk", "gogi-guksu", "galchi-guk", "obunjagi-ttukbaegi"],
+    },
+    "hot": {
+        "reply": "오늘 제주는 더워요({temp}°C). 시원한 물회와 바닷가가 좋아요. "
+                 "· It's hot in Jeju today ({temp}°C). Cool down with chilled raw-fish soup (mulhoe) and a beach.",
+        "places": ["hamdeok", "gimnyeong-beach", "gapado", "woljeongri"],
+        "dishes": ["jari-mulhoe", "hanchi-mulhoe", "hoedeopbap", "gamgyul"],
+    },
+    "cold": {
+        "reply": "오늘 제주는 쌀쌀해요({temp}°C). 몸을 녹이는 뜨끈한 국물과 실내 명소를 추천해요. "
+                 "· It's chilly in Jeju today ({temp}°C). Warm up with hot soups and indoor spots.",
+        "places": ["haenyeo-museum", "seoyeon-house", "mokgwana"],
+        "dishes": ["momguk", "gogi-guksu", "galchi-guk", "obunjagi-ttukbaegi"],
+    },
+    "mild": {
+        "reply": "오늘 제주는 지내기 좋은 날씨예요({temp}°C). 바깥 촬영지를 걷고, 구이나 흑돼지로 든든하게 드세요. "
+                 "· Jeju has pleasant weather today ({temp}°C). Great for outdoor filming spots, then grilled fish or black pork.",
+        "places": ["seopjikoji", "woljeongri", "secret-forest", "gimnyeong-beach"],
+        "dishes": ["godeungeo-gui", "galchi-gui", "heukdwaeji", "bomal-kalguksu"],
+    },
+}
+WEATHER_FAILED = (
+    "오늘 날씨를 지금은 확인할 수 없어요. 대신 많이 찾는 곳을 보여 드려요. "
+    "· I can't check today's weather right now, so here are popular picks instead. "
+)
+
 # "추천해 줘" 처럼 상황을 안 밝힌 일반 추천 질문. 위의 어떤 낱말에도 안 걸렸을 때만 씁니다(구체적인 질문이 먼저).
 RECOMMEND = {
     "words": ["recommend", "suggest", "what to eat", "where to go", "what should i", "best place", "must-see", "must see",
               "places", "food", "추천", "뭐 먹", "뭐먹", "어디 가", "어디가", "가볼", "먹을", "推荐", "推薦", "哪里", "吃什么", "おすすめ", "オススメ", "どこ"],
     "reply": "For a first visit, try Gimnyeong Beach and Seopjikoji (filming spots with sea views), Hamdeok Beach and Gapado Island, "
              "and eat gogi-guksu (pork noodle soup), abalone porridge or Jeju black pork. Tap a card for details. "
-             "(처음이라면 김녕해수욕장 · 섭지코지 · 함덕해수욕장 · 가파도, 음식은 고기국수 · 전복죽 · 흑돼지를 추천해요. 카드를 눌러 보세요.)",
+             "(처음이라면 김녕해수욕장 · 섭지코지 · 함덕해수욕장 · 가파도, 음식은 고기국수 · 전복죽 · 흑돼지를 추천해요. 카드를 눌러 보세요.) "
+             "I can't tailor this to your situation yet — try 'today's weather', 'rainy day', 'with kids', 'sunset', 'couple' or 'budget'. "
+             "(상황에 딱 맞춘 추천은 아직 어려워요. '오늘 날씨', '비 오는 날', '아이와', '노을', '커플', '가성비'처럼 물어봐 주세요.)",
     "places": ["gimnyeong-beach", "seopjikoji", "hamdeok", "gapado"],
     "dishes": ["gogi-guksu", "jeonbok-juk", "heukdwaeji", "momguk"],
 }
 
 FALLBACK = (
-    "Hmm, I don't know that one yet. Try: 'rainy day', 'with kids', 'sunset spots', "
+    "Hmm, I don't know that one yet. Try: 'today's weather', 'rainy day', 'with kids', 'sunset spots', "
     "'walk with parents', 'halal food', 'recommend places and food' or 'Netflix filming spots'. "
-    "(음… 그 질문은 아직 잘 몰라요. '비 오는 날', '아이와 함께', '노을 보기 좋은 곳', '부모님과 산책', '할랄 메뉴', "
+    "(음… 그 질문은 아직 잘 몰라요. '오늘 날씨', '비 오는 날', '아이와 함께', '노을 보기 좋은 곳', '부모님과 산책', '할랄 메뉴', "
     "'넷플릭스 촬영지', '추천해 줘'처럼 물어봐 주세요.)"
 )
 
@@ -180,9 +269,23 @@ def rule_answer(message: str, repo) -> dict:
         place_by_id = {p["source_id"]: p for p in places}
         picked_places = [place_by_id[i] for i in topic["places"] if i in place_by_id] + picked_places
 
+    # "오늘 날씨" 질문: 위 상황 낱말이 없으면 오늘 제주 날씨를 받아 그에 맞는 답을 고릅니다. 못 받으면 솔직히 알리고 일반 추천.
+    weather_failed = False
+    if not topic and _has(text, WEATHER_WORDS):
+        weather = fetch_jeju_weather()
+        if weather:
+            topic = {**WEATHER_REPLIES[weather["kind"]]}
+            topic["reply"] = topic["reply"].replace("{temp}", str(weather["temp"]))
+            by_id = {d["source_id"]: d for d in dishes}
+            picked_dishes = [by_id[i] for i in topic["dishes"] if i in by_id] + picked_dishes
+            place_by_id = {p["source_id"]: p for p in places}
+            picked_places = [place_by_id[i] for i in topic["places"] if i in place_by_id] + picked_places
+        else:
+            weather_failed = True
+
     # 상황도 이름도 못 찾았는데 "추천해 줘" 류 낱말이 있으면 대표 장소 · 음식 카드를 줍니다.
     general = None
-    if not topic and not picked_dishes and not picked_places and _has(text, RECOMMEND["words"]):
+    if not topic and not picked_dishes and not picked_places and (weather_failed or _has(text, RECOMMEND["words"])):
         general = RECOMMEND
         by_id = {d["source_id"]: d for d in dishes}
         picked_dishes = [by_id[i] for i in RECOMMEND["dishes"] if i in by_id]
@@ -194,7 +297,7 @@ def rule_answer(message: str, repo) -> dict:
     if topic:
         reply = topic["reply"]
     elif general:
-        reply = general["reply"]
+        reply = (WEATHER_FAILED if weather_failed else "") + general["reply"]
     elif dish_ids or place_ids:
         reply = "이런 걸 찾았어요! 카드를 눌러 자세히 보세요. · Here's what I found! Tap a card for details."
     else:

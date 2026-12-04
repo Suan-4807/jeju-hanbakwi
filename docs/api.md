@@ -209,6 +209,7 @@ DB 표는 `supabase/migrations/003_visitor_topic.sql`, 데이터는 `supabase/se
   - 응답: `{ "reply": "...", "dish_ids": ["..."], "place_ids": ["..."], "phrase": { "ko": "...", "en": "..." } | null, "source": "ai"|"rule" }`
   - `dish_ids` · `place_ids` 는 DB 에 있는 id 만 최대 4개. 화면은 이미 받은 `/visitor/dishes` · `/places` 데이터로 카드를 그립니다.
   - 서버의 `GEMINI_API_KEY` 가 없거나 Gemini 가 실패하면 낱말로 고르는 규칙 답(`source: "rule"`)을 줍니다. 화면은 Gemini 를 직접 부르지 않습니다.
+  - 규칙 답은 상황 낱말(비 · 더위 · 추위 · 아침 · 아이 · 부모님 · 커플 · 혼자 · 가성비 · 노을)을 먼저 보고, "오늘 날씨" 질문이면 서버가 Open-Meteo(무료, 키 없음)에서 제주 날씨를 받아 날씨(비 · 눈 · 더움 · 추움 · 보통)에 맞는 음식 · 장소를 고릅니다(`services/weather.py`, 15분 재사용). 날씨를 못 받으면 "확인할 수 없어요"라고 알리고 대표 추천을 줍니다. 응답 모양은 그대로입니다.
   - **사용량 제한** (`supabase/migrations/004_chat_usage.sql` 의 `chat_usage` 표에 "누가 · 언제 · 누구 키로"만 적음)
     - 로그인 전(`Authorization` 없음 · 틀린 토큰): AI 를 부르지 않고 규칙 답만.
     - 로그인(`Authorization: Bearer <Supabase 액세스 토큰>`): 하루(한국 시간 자정 기준) 3번까지 서버 키로 AI 답. AI 답을 받았을 때만 셉니다.

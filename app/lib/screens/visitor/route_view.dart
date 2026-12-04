@@ -43,7 +43,7 @@ class RouteView extends StatelessWidget {
                   onChanged: (id) => id == null ? null : c.setGoal(id),
                   items: [
                     for (final p in c.places)
-                      DropdownMenuItem(value: p.id, child: Text('${p.ko} (${tr(context, p.en)}) · ${p.showKo}', overflow: TextOverflow.ellipsis)),
+                      DropdownMenuItem(value: p.id, child: Text('${tr(context, p.en)} (${p.ko}) · ${p.showKo}', overflow: TextOverflow.ellipsis)),
                   ],
                 ),
                 const SizedBox(height: 12),
@@ -51,10 +51,10 @@ class RouteView extends StatelessWidget {
                 const SizedBox(height: 6),
                 Wrap(spacing: 6, runSpacing: 6, children: [
                   for (var i = 0; i < startPoints.length; i++)
-                    NightChip(label: '${startPoints[i].ko} (${tr(context, startPoints[i].en)})', selected: c.startIndex == i, onTap: () => c.setStart(i)),
+                    NightChip(label: '${tr(context, startPoints[i].en)} (${startPoints[i].ko})', selected: c.startIndex == i, onTap: () => c.setStart(i)),
                 ]),
                 const SizedBox(height: 14),
-                Text('${start.ko} (${tr(context, start.en)}) → ${target.ko} (${tr(context, target.en)})'),
+                Text('${tr(context, start.en)} (${start.ko}) → ${tr(context, target.en)} (${target.ko})'),
                 Text('${bi(context, '직선', 'Straight-line distance')} ${advice.km}km', style: const TextStyle(fontWeight: FontWeight.w700)),
                 const SizedBox(height: 6),
                 Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -127,7 +127,7 @@ class _DriverCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('${VisitorCopy.showToDriver.$1} · ${VisitorCopy.showToDriver.$2}',
+          Text(bi(context, VisitorCopy.showToDriver.$1, VisitorCopy.showToDriver.$2),
               style: const TextStyle(fontSize: 12, color: AppColors.primary, fontWeight: FontWeight.w700)),
           const SizedBox(height: 10),
           Text(koBig, style: const TextStyle(fontSize: 34, fontWeight: FontWeight.w800, color: AppColors.ink)),

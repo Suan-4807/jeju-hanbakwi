@@ -79,7 +79,7 @@ class _VisitorPlannerScreenState extends State<VisitorPlannerScreen> {
                   child: ListView(
                     padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
                     children: [
-                      Text(bi(context, '${VisitorCopy.badge.$1} ·', VisitorCopy.badge.$2), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                      Text(bi(context, VisitorCopy.badge.$1, VisitorCopy.badge.$2), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary)),
                       const SizedBox(height: 10),
                       const BiTitle(PlannerCopy.title),
                       const SizedBox(height: 6),
@@ -109,7 +109,7 @@ class _VisitorPlannerScreenState extends State<VisitorPlannerScreen> {
           const SizedBox(height: 8),
           Wrap(spacing: 8, children: [
             for (final d in planDays)
-              NightChip(label: '$d일 · ${dayText(d, LangScope.langOf(context))}', selected: p.days == d, onTap: () => p.setDays(d)),
+              NightChip(label: '${dayText(d, LangScope.langOf(context))} · $d일', selected: p.days == d, onTap: () => p.setDays(d)),
           ]),
           const SizedBox(height: 14),
           BiText(PlannerCopy.wish.$1, PlannerCopy.wish.$2, style: const TextStyle(fontWeight: FontWeight.w700)),
@@ -195,7 +195,7 @@ class _DayCard extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('${day.day}일째 · ${dayLabel(day.day, LangScope.langOf(context))}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+          Text('${dayLabel(day.day, LangScope.langOf(context))} · ${day.day}일째', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
           const SizedBox(height: 8),
           for (final row in rows) _row(context, row),
         ]),
@@ -212,7 +212,7 @@ class _DayCard extends StatelessWidget {
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         SizedBox(
           width: 64,
-          child: Text('${time.$1}\n${tr(context, time.$2)}', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary)),
+          child: Text('${tr(context, time.$2)}\n${time.$1}', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary)),
         ),
         ClipRRect(
           borderRadius: BorderRadius.circular(8),
@@ -226,7 +226,7 @@ class _DayCard extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(bi(context, place?.ko ?? dish?.ko ?? '', place?.en ?? dish?.en ?? ''), style: const TextStyle(fontWeight: FontWeight.w700)),
             if (place != null)
-              Text('${place.showKo} · ${tr(context, place.showEn)}', style: const TextStyle(fontSize: 12, color: AppColors.primary)),
+              Text('${tr(context, place.showEn)} · ${place.showKo}', style: const TextStyle(fontSize: 12, color: AppColors.primary)),
             if (row.item.noteKo.isNotEmpty || row.item.noteEn.isNotEmpty)
               BiText(row.item.noteKo, row.item.noteEn, style: const TextStyle(fontSize: 12, color: AppColors.nightMuted)),
           ]),

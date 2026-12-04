@@ -137,11 +137,11 @@ void main() {
       expect(find.text('넷플릭스 시리즈 속 제주'), findsOneWidget);
       expect(find.text('김녕해수욕장'), findsOneWidget);
 
-      await tester.tap(find.text('맛집 지도 Food Map'));
+      await tester.tap(find.text('Food Map 맛집 지도'));
       await tester.pumpAndSettle();
       expect(find.text('몸국'), findsOneWidget);
 
-      await tester.tap(find.text('길찾기 Directions'));
+      await tester.tap(find.text('Directions 길찾기'));
       await tester.pumpAndSettle();
       expect(find.textContaining('기사님께'), findsOneWidget);
     });

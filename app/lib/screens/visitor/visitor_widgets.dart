@@ -8,10 +8,11 @@ import '../../theme.dart';
 
 /// 한국어 위, 영어 아래(작고 흐리게). 외국인과 한국인이 함께 읽도록 모든 글을 두 줄로 씁니다.
 class BiText extends StatelessWidget {
-  const BiText(this.ko, this.en, {super.key, this.style});
+  const BiText(this.ko, this.en, {super.key, this.style, this.maxLines});
   final String ko;
   final String en;
   final TextStyle? style;
+  final int? maxLines; // 카드처럼 높이가 정해진 곳: 줄마다 이만큼만, 넘치면 …
 
   @override
   Widget build(BuildContext context) {
@@ -20,8 +21,9 @@ class BiText extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(ko, style: s),
-        Text(tr(context, en), style: s.copyWith(fontSize: (s.fontSize ?? 14) * 0.8, color: AppColors.nightMuted, fontWeight: FontWeight.w400)),
+        // 외국인 대상이라 고른 언어를 위(크게), 한국어를 아래(작고 옅게)에 둡니다.
+        Text(tr(context, en), style: s, maxLines: maxLines, overflow: maxLines == null ? null : TextOverflow.ellipsis),
+        Text(ko, maxLines: maxLines, overflow: maxLines == null ? null : TextOverflow.ellipsis, style: s.copyWith(fontSize: (s.fontSize ?? 14) * 0.8, color: AppColors.nightMuted, fontWeight: FontWeight.w400)),
       ],
     );
   }

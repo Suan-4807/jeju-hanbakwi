@@ -110,7 +110,7 @@ void main() {
       expect(find.textContaining('하루'), findsWidgets);
       expect(find.byType(Tangerine), findsWidgets);
 
-      await tester.tap(find.text('할랄 메뉴 Halal food'));
+      await tester.tap(find.text('Halal food 할랄 메뉴'));
       await tester.pumpAndSettle();
       expect(find.text('이 촬영지와 음식을 보세요.'), findsOneWidget);
       expect(find.text('몸국 하나 주세요.'), findsOneWidget);

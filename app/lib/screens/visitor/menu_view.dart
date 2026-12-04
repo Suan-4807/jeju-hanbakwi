@@ -123,7 +123,7 @@ class _DishTile extends StatelessWidget {
             Expanded(child: NetPhoto(dish.imageUrl, icon: Icons.restaurant)),
             Padding(
               padding: const EdgeInsets.all(8),
-              child: BiText(dish.ko, dish.en, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
+              child: BiText(dish.ko, dish.en, maxLines: 1, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
             ),
           ],
         ),
@@ -167,9 +167,9 @@ class DishDetail extends StatelessWidget {
           const SizedBox(height: 4),
           PhotoCredit(dish.imageCredit),
           const SizedBox(height: 12),
-          Text(dish.ko, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800)),
+          Text(tr(context, dish.en), style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800)),
           // 영어를 고른 사람에게는 DB 의 중국어 이름도 함께 (중국어 · 일본어를 고르면 그 언어 이름만)
-          Text('${dish.roman} · ${tr(context, dish.en)}${dish.zh.isEmpty || LangScope.langOf(context) != AppLang.en ? '' : ' · ${dish.zh}'}', style: const TextStyle(color: AppColors.nightMuted)),
+          Text('${dish.ko} · ${dish.roman}${dish.zh.isEmpty || LangScope.langOf(context) != AppLang.en ? '' : ' · ${dish.zh}'}', style: const TextStyle(color: AppColors.nightMuted)),
           if (dish.wrong != null)
             Text('메뉴판에 "${dish.wrong}" 로 적혀 있기도 해요 · Sometimes mistranslated as "${dish.wrong}"',
                 style: const TextStyle(fontSize: 12, color: AppColors.primary)),
@@ -215,7 +215,7 @@ class _EateryCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             BiText(eatery.ko, eatery.en, style: const TextStyle(fontWeight: FontWeight.w700)),
-            Text('${kind?.ko ?? eatery.kind} ${tr(context, kind?.en ?? '')} · ${eatery.area} ${eatery.areaEn}',
+            Text('${tr(context, kind?.en ?? '')} ${kind?.ko ?? eatery.kind} · ${eatery.areaEn} ${eatery.area}',
                 style: const TextStyle(fontSize: 12, color: AppColors.nightMuted)),
             if (needsMenuCheck(eatery, dishId))
               Text(bi(context, '메뉴 확인 필요 ·', 'Check the menu first'), style: TextStyle(fontSize: 12, color: AppColors.primary)),

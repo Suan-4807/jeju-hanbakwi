@@ -39,7 +39,7 @@ void main() {
   testWidgets('여행 준비의 촬영지 지도 카테고리: 제목과 깃발이 보인다', (tester) async {
     await pumpApp(tester, FakeApi());
 
-    await tester.tap(find.text('K-드라마 촬영지 지도 K-Drama Map'));
+    await tester.tap(find.text('K-Drama Map K-드라마 촬영지 지도'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
     expect(find.text('K-드라마 촬영지 지도'), findsOneWidget);

@@ -89,18 +89,18 @@ void main() {
     await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('AI 여행 플래너')));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('2일 · 2 days'));
-    await tester.ensureVisible(find.text('일정 짜기 · Plan my trip')); // 좁은 화면에서 아래에 있어 먼저 보이게
+    await tester.tap(find.text('2 days · 2일'));
+    await tester.ensureVisible(find.text('Plan my trip · 일정 짜기')); // 좁은 화면에서 아래에 있어 먼저 보이게
     await tester.pumpAndSettle();
-    await tester.tap(find.text('일정 짜기 · Plan my trip'));
+    await tester.tap(find.text('Plan my trip · 일정 짜기'));
     await tester.pumpAndSettle();
 
     expect(api.sent.single.$1, 2);
     // 결과는 목록 아래쪽에 그려지므로 내려 가며 찾습니다.
     final list = find.descendant(of: find.byType(VisitorPlannerScreen), matching: find.byType(Scrollable)).first;
-    await tester.scrollUntilVisible(find.text('1일째 · Day 1'), 200, scrollable: list);
-    expect(find.text('1일째 · Day 1'), findsOneWidget);
-    expect(find.text('간단 추천 · Simple plan'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Day 1 · 1일째'), 200, scrollable: list);
+    expect(find.text('Day 1 · 1일째'), findsOneWidget);
+    expect(find.text('Simple plan · 간단 추천'), findsOneWidget);
     expect(find.textContaining('가파도'), findsWidgets);
   });
 }

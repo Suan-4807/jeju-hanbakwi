@@ -107,7 +107,7 @@ class _PlaceTile extends StatelessWidget {
               NetPhoto(thumb ?? place.imageUrl, height: 112, icon: Icons.movie_outlined),
               Padding(
                 padding: const EdgeInsets.all(8),
-                child: BiText(place.ko, place.en, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
+                child: BiText(place.ko, place.en, maxLines: 1, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -159,7 +159,7 @@ class PlaceDetail extends StatelessWidget {
           const SizedBox(height: 4),
           PhotoCredit(place.imageCredit),
           const SizedBox(height: 12),
-          Text('${place.showKo} · ${tr(context, place.showEn)}', style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.w700)),
+          Text('${tr(context, place.showEn)} · ${place.showKo}', style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.w700)),
           const SizedBox(height: 4),
           BiText(place.ko, place.en, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
           if (place.zh != null && LangScope.langOf(context) == AppLang.en) Text(place.zh!, style: const TextStyle(color: AppColors.nightMuted)),

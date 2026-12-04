@@ -48,12 +48,12 @@ class LangScope extends InheritedNotifier<LangController> {
 /// 영어 문장을 고른 언어로. (화면 코드에서 `tr(context, 'Close')` 처럼 씁니다)
 String tr(BuildContext context, String en) => translate(en, LangScope.langOf(context));
 
-/// 한 줄로 "한국어 둘째언어" (칩 · 단추 글자)
-String bi(BuildContext context, String ko, String en) => '$ko ${tr(context, en)}';
+/// 한 줄로 "고른언어 한국어" (칩 · 단추 글자). 외국인 대상이라 고른 언어를 앞에 둡니다.
+String bi(BuildContext context, String ko, String en) => '${tr(context, en)} $ko';
 
-/// brand.dart 의 "한국어 · English" 한 줄 문구에서 영어 쪽만 고른 언어로 바꿉니다.
+/// brand.dart 의 "한국어 · English" 한 줄 문구를 "고른언어 · 한국어" 로 바꿉니다.
 String trJoined(BuildContext context, String joined) {
   final i = joined.indexOf(' · ');
   if (i < 0) return joined;
-  return '${joined.substring(0, i)} · ${tr(context, joined.substring(i + 3))}';
+  return '${tr(context, joined.substring(i + 3))} · ${joined.substring(0, i)}';
 }

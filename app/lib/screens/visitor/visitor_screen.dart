@@ -93,7 +93,7 @@ class _VisitorScreenState extends State<VisitorScreen> {
                         // 맨 위 줄: 과제 표시와 오른쪽 위 언어 단추
                         Row(children: [
                           Expanded(
-                            child: Text(bi(context, '${VisitorCopy.badge.$1} ·', VisitorCopy.badge.$2), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                            child: Text(bi(context, VisitorCopy.badge.$1, VisitorCopy.badge.$2), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary)),
                           ),
                           const LangButton(color: AppColors.nightText),
                         ]),

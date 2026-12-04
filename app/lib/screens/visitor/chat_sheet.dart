@@ -37,9 +37,9 @@ class AskGyuliButton extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(ChatCopy.open.$1,
+                  Text(tr(context, ChatCopy.open.$2),
                       style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.nightText)),
-                  Text(tr(context, ChatCopy.open.$2), style: const TextStyle(fontSize: 11, color: AppColors.nightMuted)),
+                  Text(ChatCopy.open.$1, style: const TextStyle(fontSize: 11, color: AppColors.nightMuted)),
                 ],
               ),
             ],

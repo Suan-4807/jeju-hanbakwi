@@ -65,3 +65,7 @@
 | `S065.jpg` | 성산일출축제 | Sukkim1996 | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Sunrise_with_Seongsan_Ilchulbong.jpg) |
 | `S066.jpg` | 서귀포유채꽃축제 | Joycekim77 | CC BY-SA 3.0 | [보기](https://commons.wikimedia.org/wiki/File:Canola_Flowers_Jeju_Island-_%EC%A0%9C%EC%A3%BC%EB%8F%84_%EC%9C%A0%EC%B1%84%EA%BD%83.jpg) |
 | `S067.jpg` | 제주레일바이크 | ProjectManhattan | CC BY-SA 3.0 | [보기](https://commons.wikimedia.org/wiki/File:Jeju_Rail_Bike.jpg) |
+
+## 소리
+
+- `web/public/sounds/intro-cinematic.mp3` — 시작 화면 효과음. Pixabay 에서 내려받은 "intro cinematic" 파일(파일 이름 `u_8e8ungop1x-intro_cinematic-270840`), [Pixabay Content License](https://pixabay.com/service/license-summary/) — 무료로 쓸 수 있고 출처 표기는 필수가 아니나 밝혀 둡니다. 이 파일을 못 불러오면 `web/src/lib/intro-sound.ts` 가 직접 만든 북소리로 대신합니다.

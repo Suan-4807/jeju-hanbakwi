@@ -1,5 +1,7 @@
-// 시작 화면의 "두-둥" 소리. 소리 파일 없이 코드로 직접 만듭니다.
-// (다른 서비스의 시작 소리는 상표라 쓰지 않고, 낮은 북소리 두 번을 새로 만들었습니다.)
+// 시작 화면의 "두-둥" 소리.
+// - 기본: public/sounds/intro-cinematic.mp3 (Pixabay 에서 받은 시네마틱 인트로 효과음, Pixabay Content License —
+//   무료로 쓸 수 있고 출처 표기는 필수가 아님). 다른 서비스의 시작 소리는 상표라 쓰지 않습니다.
+// - 파일을 못 불러오거나 재생이 막히면: 아래에서 직접 만드는 낮은 북소리 두 번으로 대신합니다.
 //
 // 왜 WAV 를 만들어 <audio> 로 재생하나요?
 //   아이폰 사파리는 Web Audio(AudioContext)의 소리를 "무음 스위치"가 켜져 있으면 막고, 컨텍스트도 따로 깨워야 합니다.
@@ -94,7 +96,34 @@ function playWithWebAudio() {
   }
 }
 
+const FILE = "/sounds/intro-cinematic.mp3";
+let file: HTMLAudioElement | null = null;
+
+/** 시작 화면이 뜨는 즉시 소리 파일을 미리 받아 둡니다(아이폰은 누른 순간 받기 시작하면 늦거나 막힐 수 있음). */
+export function preloadDudum() {
+  if (file || typeof Audio === "undefined") return;
+  file = new Audio(FILE);
+  file.preload = "auto";
+}
+
 export function playDudum() {
+  preloadDudum();
+  if (file) {
+    try {
+      const audio = file;
+      audio.currentTime = 0;
+      const p = audio.play();
+      if (p) p.catch(() => playSynth());
+      audio.addEventListener("error", () => playSynth(), { once: true });
+      return;
+    } catch {
+      // 아래 직접 만든 소리로
+    }
+  }
+  playSynth();
+}
+
+function playSynth() {
   try {
     // iOS 17.4+ : 무음 스위치와 상관없이 "재생" 소리로 취급
     const nav = navigator as Navigator & { audioSession?: { type: string } };

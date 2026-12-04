@@ -1,4 +1,4 @@
-// 귤이 챗봇의 순수 함수 · 컨트롤러 · 화면 테스트. 서버 없이 가짜 API 로 돌립니다.
+// 하루 챗봇의 순수 함수 · 컨트롤러 · 화면 테스트. 서버 없이 가짜 API 로 돌립니다.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jeju_hanbakwi/api/api_client.dart';
@@ -101,13 +101,13 @@ void main() {
   });
 
   group('화면', () {
-    testWidgets('귤이 버튼 → 빠른 질문 → 답 · 카드 · 문장이 보인다', (tester) async {
+    testWidgets('하루 버튼 → 빠른 질문 → 답 · 카드 · 문장이 보인다', (tester) async {
       await pumpVisitor(tester, ChatFakeApi());
-      expect(find.text('귤이에게 묻기'), findsOneWidget);
+      expect(find.text('하루에게 묻기'), findsOneWidget);
 
-      await tester.tap(find.text('귤이에게 묻기'));
+      await tester.tap(find.text('하루에게 묻기'));
       await tester.pumpAndSettle();
-      expect(find.textContaining('귤이'), findsWidgets);
+      expect(find.textContaining('하루'), findsWidgets);
       expect(find.byType(Tangerine), findsWidgets);
 
       await tester.tap(find.text('할랄 메뉴 Halal food'));
@@ -120,7 +120,7 @@ void main() {
     testWidgets('글을 써서 보내고, 서버가 꺼져 있으면 안내를 보여 준다', (tester) async {
       final api = ChatFakeApi(chatFail: true);
       await pumpVisitor(tester, api);
-      await tester.tap(find.text('귤이에게 묻기'));
+      await tester.tap(find.text('하루에게 묻기'));
       await tester.pumpAndSettle();
 
       await tester.enterText(find.byType(TextField), 'vegan food?');

@@ -1,4 +1,4 @@
-// 귤이 챗봇 창: 여행 준비 탭의 "귤이에게 묻기" 버튼 → 아래에서 올라오는 큰 창.
+// 하루 챗봇 창: 여행 준비 탭의 "하루에게 묻기" 버튼 → 아래에서 올라오는 큰 창.
 // 답에 나온 음식 · 촬영지는 카드로, 직원에게 보여 줄 문장은 따로 크게 보여 줍니다.
 // 서버(POST /visitor/chat)만 부르고, Gemini 키는 서버에만 있습니다.
 import 'package:flutter/material.dart';
@@ -12,7 +12,7 @@ import '../../theme.dart';
 import 'tangerine.dart';
 import 'visitor_widgets.dart';
 
-/// 오른쪽 아래에 떠 있는 "귤이에게 묻기" 버튼
+/// 오른쪽 아래에 떠 있는 "하루에게 묻기" 버튼
 class AskGyuliButton extends StatelessWidget {
   const AskGyuliButton({super.key, required this.onTap});
   final VoidCallback onTap;
@@ -146,7 +146,7 @@ class _Header extends StatelessWidget {
         const Tangerine(size: 40),
         const SizedBox(width: 8),
         Expanded(
-          child: Text(bi(context, '귤이', 'Gyul-i'), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: Colors.white)),
+          child: Text(bi(context, '하루', 'Haru'), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: Colors.white)),
         ),
         IconButton(onPressed: onClose, tooltip: ChatCopy.close, icon: const Icon(Icons.close, color: Colors.white)),
       ]),

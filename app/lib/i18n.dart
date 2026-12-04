@@ -223,7 +223,7 @@ const Map<String, (String, String)> langDict = {
   'Plan my trip': ('生成行程', '日程を作る'),
   'Planning your trip…': ('正在安排行程…', '日程を作成中…'),
   'Simple plan': ('简单推荐', 'かんたんプラン'),
-  'Log in from the Gyul-i chat for 3 free AI plans a day (shared with Gyul-i). This is a simple loop-the-island plan.': ('在橘子聊天中登录，每天可免费使用 3 次 AI 行程（与橘子共用）。这是绕岛一圈的简单行程。', 'ギュリのチャットでログインすると AI 日程が 1 日 3 回まで無料です（ギュリと共用）。これは島を一周するかんたんプランです。'),
+  'Log in from the Haru chat for 3 free AI plans a day (shared with Haru). This is a simple loop-the-island plan.': ('在哈鲁聊天中登录，每天可免费使用 3 次 AI 行程（与哈鲁共用）。这是绕岛一圈的简单行程。', 'ハルのチャットでログインすると AI 日程が 1 日 3 回まで無料です（ハルと共用）。これは島を一周するかんたんプランです。'),
   'Can\'t reach the server. Please try again soon.': ('无法连接服务器。请稍后再试。', 'サーバーに接続できません。しばらくしてからもう一度お試しください。'),
   'Too many requests. Please wait a minute.': ('请求太频繁。请 1 分钟后再试。', 'リクエストが多すぎます。1 分ほどお待ちください。'),
   'Pick the trip length and press \'Plan my trip\'.': ('选好天数后，点“生成行程”。', '日数を選んで「日程を作る」を押してください。'),
@@ -235,12 +235,12 @@ const Map<String, (String, String)> langDict = {
   'Lunch': ('午餐', '昼食'),
   'Afternoon': ('下午', '午後'),
   'Dinner': ('晚餐', '夕食'),
-  'Gyul-i': ('橘子', 'ギュリ'),
-  'Ask Gyul-i': ('问问橘子', 'ギュリに聞く'),
+  'Haru': ('哈鲁', 'ハル'),
+  'Ask Haru': ('问问哈鲁', 'ハルに聞く'),
   'Close': ('关闭', '閉じる'),
   'Ask me anything': ('什么都可以问', '何でも聞いてください'),
   'Send': ('发送', '送信'),
-  'Gyul-i is thinking…': ('橘子正在思考…', 'ギュリが考え中…'),
+  'Haru is thinking…': ('哈鲁正在思考…', 'ハルが考え中…'),
   'Try saying this': ('试着这样说', 'こう言ってみよう'),
   'Netflix spots': ('网飞拍摄地', 'Netflix のロケ地'),
   'Quick answers only for now': ('目前只提供简单回答', '今はかんたんな回答のみです'),
@@ -270,9 +270,9 @@ const Map<String, (String, String)> langDict = {
     '卡片画面和视频来自网飞、电视台和发行公司在官方 YouTube 频道发布的预告片（使用 YouTube 提供的缩略图），点一下地点即可播放。详情页中的地点照片是维基共享资源的自由授权图片，并注明了作者。',
     'カードの場面と動画は、Netflix・放送局・配給会社が公式 YouTube チャンネルに公開した予告編（YouTube が提供するサムネイル）で、場所をタップすると再生します。詳細画面の場所の写真はウィキメディア・コモンズの自由利用画像で、作者を明記しています。'
   ),
-  'Log in for 3 free AI plans a day (shared with Gyul-i). This is a simple loop-the-island plan.': (
-    '登录后每天可免费使用 3 次 AI 行程（与橘子共用）。这是绕岛一圈的简单行程。',
-    'ログインすると AI 日程が 1 日 3 回まで無料です（ギュリと共用）。これは島を一周するかんたんプランです。'
+  'Log in for 3 free AI plans a day (shared with Haru). This is a simple loop-the-island plan.': (
+    '登录后每天可免费使用 3 次 AI 行程（与哈鲁共用）。这是绕岛一圈的简单行程。',
+    'ログインすると AI 日程が 1 日 3 回まで無料です（ハルと共用）。これは島を一周するかんたんプランです。'
   ),
   'No places listed yet. Search on the map.': ('还没有整理好的店家。请在地图上搜索。', 'まだ店の情報がありません。地図で探してください。'),
   'No places to go yet.': ('还没有可去的地方。', 'まだ行ける場所がありません。'),

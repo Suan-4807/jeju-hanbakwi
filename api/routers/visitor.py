@@ -1,4 +1,4 @@
-"""내 주제(외국인 여행 준비) 주소: 촬영지 · 제주 음식 · 음식별 식당 · 귤이 챗봇 · 촬영지 플래너.
+"""내 주제(외국인 여행 준비) 주소: 촬영지 · 제주 음식 · 음식별 식당 · 하루 챗봇 · 촬영지 플래너.
 
 주소 파일은 받아서 넘기고 돌려주기만 합니다. 계산은 services/visitor.py, DB 는 repo.py 가 맡습니다.
 """
@@ -60,7 +60,7 @@ def chat(
     user=Depends(get_optional_user),
     user_key: str | None = UserKey,
 ):
-    """귤이 챗봇. 로그인 전엔 규칙 답, 로그인하면 하루 3번 무료 AI 답, 그다음은 내 키(services/chat_quota.py)."""
+    """하루 챗봇. 로그인 전엔 규칙 답, 로그인하면 하루 3번 무료 AI 답, 그다음은 내 키(services/chat_quota.py)."""
     history = [h.model_dump() for h in body.history]
     return chat_with_quota(body.message, history, repo, user, user_key, ai, make_user_ai)
 
@@ -90,5 +90,5 @@ def plan(
     user=Depends(get_optional_user),
     user_key: str | None = UserKey,
 ):
-    """촬영지 여행 플래너. AI 를 쓸 수 있는지는 귤이와 같은 규칙이고, 하루 무료 횟수도 함께 셉니다."""
+    """촬영지 여행 플래너. AI 를 쓸 수 있는지는 하루와 같은 규칙이고, 하루 무료 횟수도 함께 셉니다."""
     return run_with_quota(lambda a: make_plan(body.days, body.message, repo, a), repo, user, user_key, ai, make_user_ai)

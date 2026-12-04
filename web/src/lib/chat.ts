@@ -1,4 +1,4 @@
-// 귤이 챗봇의 계산 — 화면 없이 테스트할 수 있게 순수 함수로 둡니다(chat.test.ts).
+// 하루 챗봇의 계산 — 화면 없이 테스트할 수 있게 순수 함수로 둡니다(chat.test.ts).
 import type { JejuDish } from "./jeju-menu";
 import type { ScenePlace } from "./screen-places";
 
@@ -62,7 +62,7 @@ export const MESSAGE_LIMIT = 500;
 
 /** 첫 인사 */
 export const GREETING =
-  "안녕하세요! 저는 제주 귤 '귤이'예요 🍊 무엇이 궁금하세요?\nHi! I'm Gyul-i, a Jeju tangerine. Ask me about food, filming spots or getting around!";
+  "안녕하세요! 저는 제주 돌하르방 '하루'예요 🗿 무엇이 궁금하세요?\nHi! I'm Haru, a Jeju dol hareubang (stone grandpa). Ask me about food, filming spots or getting around!";
 
 /** 눌러서 바로 묻는 질문 (외국인이 입력하지 않아도 되게) */
 export const QUICK_QUESTIONS: { ko: string; en: string; ask: string }[] = [

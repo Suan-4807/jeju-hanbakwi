@@ -101,7 +101,7 @@ def test_plan_with_login_uses_ai_and_counts_free_use(client):
     assert body["source"] == "ai"
     assert body["days"][0]["items"][0]["id"] == "gapado"
     assert body["quota"]["free_left"] == 2
-    assert len(repo.chat_usage) == 1  # 귤이와 같은 표에 함께 셈
+    assert len(repo.chat_usage) == 1  # 하루와 같은 표에 함께 셈
     assert "slow trip" in ai.calls[0]["turns"][-1]["text"]
 
 

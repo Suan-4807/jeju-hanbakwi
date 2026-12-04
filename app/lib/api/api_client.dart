@@ -141,11 +141,11 @@ class ApiClient {
     );
   }
 
-  /// 귤이 챗봇에게 묻습니다. 서버가 Gemini 를 부르고(키는 서버에만), DB 에 있는 id 만 돌려줍니다.
+  /// 하루 챗봇에게 묻습니다. 서버가 Gemini 를 부르고(키는 서버에만), DB 에 있는 id 만 돌려줍니다.
   Future<ChatAnswer> sendChat(String message, List<Map<String, String>> history) async => ChatAnswer.fromJson(
       await _send('POST', '/visitor/chat', body: {'message': message, 'history': history}) as Map<String, dynamic>);
 
-  /// 촬영지 여행 플래너. 로그인 · 내 키 규칙과 하루 무료 횟수는 귤이와 같습니다(서버 docs/api.md).
+  /// 촬영지 여행 플래너. 로그인 · 내 키 규칙과 하루 무료 횟수는 하루와 같습니다(서버 docs/api.md).
   Future<VisitorPlan> visitorPlan({required int days, String message = ''}) async {
     // 내 AI 키가 있으면 이 요청에만 함께 보냅니다. 서버는 저장하지 않습니다.
     final aiKey = aiKeyProvider?.call();

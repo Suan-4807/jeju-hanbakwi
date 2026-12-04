@@ -8,8 +8,8 @@
   --color-primary: #f26b1d; /* 감귤 오렌지: 주요 버튼, 선택된 칩 */
   --color-primary-dark: #d4560f; /* 버튼 눌림·호버 */
   --color-secondary: #0f766e; /* 바다 틸: 태그, 링크 */
-  --color-tangerine: #ffa54f; /* 귤이(챗봇 캐릭터) 몸통: 버튼 주황보다 연하게 */
-  --color-tangerine-dark: #f08a2c; /* 귤이 껍질 점 */
+  --color-stone: #c9c9cd; /* 하루(챗봇 캐릭터, 돌하르방) 얼굴 */
+  --color-stone-dark: #8f8f95; /* 하루 모자 · 코 */
   --color-film: #8b5cf6; /* 촬영지 지도: 영화 깃발 (넷플릭스=primary, 드라마=secondary 와 구분) */
   --color-ink: #1f2430; /* 본문 글자 */
   --color-muted: #6b7280; /* 보조 글자 */

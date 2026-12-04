@@ -1,6 +1,6 @@
 "use client";
 
-// 귤이 챗봇: 오른쪽 아래 귤 버튼 → 대화 창. 답에 나온 음식 · 촬영지는 카드로 보여 줍니다.
+// 하루 챗봇: 오른쪽 아래 하루 버튼 → 대화 창. 답에 나온 음식 · 촬영지는 카드로 보여 줍니다.
 // 서버(POST /visitor/chat)만 부르고, Gemini 키는 서버에만 있습니다.
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";

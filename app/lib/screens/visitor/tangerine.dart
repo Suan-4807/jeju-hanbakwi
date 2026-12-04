@@ -1,5 +1,5 @@
-// 귤이: 챗봇 마스코트(연한 주황 귤). 그림 파일 없이 직접 그려 어떤 크기에서도 선명합니다.
-// 웹 Tangerine.tsx 의 SVG 와 같은 모양(64×64 칸)이고, 색은 theme.dart 의 토큰을 씁니다.
+// 하루: 챗봇 마스코트(제주 돌하르방). 그림 파일 없이 직접 그려 어떤 크기에서도 선명합니다.
+// 남의 그림을 따오지 않고 직접 그린 모양입니다. 웹 Tangerine.tsx 의 SVG 와 같은 모양(64×64 칸)이고, 색은 theme.dart 의 토큰을 씁니다.
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -19,60 +19,59 @@ class _TangerinePainter extends CustomPainter {
   const _TangerinePainter();
 
   // 얼굴 색은 그림 안에서만 쓰는 값이라 여기 둡니다(웹 SVG 와 같은 값).
-  static const _face = Color(0xFF3B2412);
+  static const _face = Color(0xFF2F2F33);
   static const _cheek = Color(0xB3FF9A9A);
+  static const _pore = Color(0x26000000);
 
   @override
   void paint(Canvas canvas, Size size) {
     canvas.scale(size.width / 64);
     final fill = Paint();
 
-    // 잎과 꼭지
-    canvas.drawPath(
-      Path()
-        ..moveTo(32, 14)
-        ..cubicTo(30, 8, 34, 5, 36, 4),
-      Paint()
-        ..color = AppColors.secondary
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 3
-        ..strokeCap = StrokeCap.round,
-    );
-    canvas.drawPath(
-      Path()
-        ..moveTo(34, 11)
-        ..cubicTo(40, 4, 50, 6, 52, 10)
-        ..cubicTo(46, 14, 38, 14, 34, 11)
-        ..close(),
-      fill..color = AppColors.secondary,
-    );
+    // 귀와 얼굴(돌)
+    fill.color = AppColors.stone;
+    canvas.drawOval(Rect.fromCenter(center: const Offset(13, 39), width: 7, height: 14), fill);
+    canvas.drawOval(Rect.fromCenter(center: const Offset(51, 39), width: 7, height: 14), fill);
+    canvas.drawRRect(RRect.fromLTRBR(14, 20, 50, 60, const Radius.circular(15)), fill);
 
-    // 몸통과 반짝임
-    canvas.drawCircle(const Offset(32, 37), 23, fill..color = AppColors.tangerine);
+    // 벙거지 모자: 둥근 윗부분 + 넓은 챙
+    fill.color = AppColors.stoneDark;
+    canvas.drawPath(
+      Path()
+        ..moveTo(18, 19)
+        ..cubicTo(18, 5, 46, 5, 46, 19)
+        ..close(),
+      fill,
+    );
+    canvas.drawRRect(RRect.fromLTRBR(8, 16, 56, 24, const Radius.circular(4)), fill);
     canvas
       ..save()
-      ..translate(24, 27)
-      ..rotate(-25 * math.pi / 180)
-      ..drawOval(Rect.fromCenter(center: Offset.zero, width: 12, height: 7), fill..color = const Color(0x59FFFFFF))
+      ..translate(26, 11)
+      ..rotate(-20 * math.pi / 180)
+      ..drawOval(Rect.fromCenter(center: Offset.zero, width: 8, height: 4), fill..color = const Color(0x4DFFFFFF))
       ..restore();
 
-    // 귤껍질 점
-    fill.color = AppColors.tangerineDark;
-    for (final o in const [Offset(45, 30), Offset(47, 44), Offset(18, 46)]) {
-      canvas.drawCircle(o, 1, fill);
+    // 돌 구멍(현무암 느낌)
+    fill.color = _pore;
+    for (final o in const [Offset(38, 11), Offset(16, 20), Offset(47, 21)]) {
+      canvas.drawCircle(o, 0.9, fill);
     }
 
-    // 눈 · 볼 · 입
-    canvas.drawCircle(const Offset(25, 37), 2.6, fill..color = _face);
-    canvas.drawCircle(const Offset(39, 37), 2.6, fill);
-    canvas.drawCircle(const Offset(26, 36), 0.9, fill..color = Colors.white);
-    canvas.drawCircle(const Offset(40, 36), 0.9, fill);
-    canvas.drawCircle(const Offset(20, 43), 3, fill..color = _cheek);
-    canvas.drawCircle(const Offset(44, 43), 3, fill);
+    // 눈 · 큰 코 · 볼 · 입
+    canvas.drawCircle(const Offset(24, 35), 2.6, fill..color = _face);
+    canvas.drawCircle(const Offset(40, 35), 2.6, fill);
+    canvas.drawCircle(const Offset(25, 34), 0.9, fill..color = Colors.white);
+    canvas.drawCircle(const Offset(41, 34), 0.9, fill);
+    canvas.drawOval(
+      Rect.fromCenter(center: const Offset(32, 42), width: 10, height: 12),
+      fill..color = AppColors.stoneDark.withValues(alpha: 0.45),
+    );
+    canvas.drawCircle(const Offset(19, 44), 3, fill..color = _cheek);
+    canvas.drawCircle(const Offset(45, 44), 3, fill);
     canvas.drawPath(
       Path()
-        ..moveTo(28, 43)
-        ..quadraticBezierTo(32, 47, 36, 43),
+        ..moveTo(28, 51)
+        ..quadraticBezierTo(32, 54.5, 36, 51),
       Paint()
         ..color = _face
         ..style = PaintingStyle.stroke

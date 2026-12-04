@@ -39,7 +39,7 @@ class ScenesView extends StatelessWidget {
   void _openDetail(BuildContext context, ScenePlace place) => showPlaceDetail(context, place, controller);
 }
 
-/// 촬영지 상세 창을 엽니다. 촬영지 줄과 귤이 챗봇의 카드가 함께 씁니다.
+/// 촬영지 상세 창을 엽니다. 촬영지 줄과 하루 챗봇의 카드가 함께 씁니다.
 /// "여기로 길찾기"는 위에 떠 있는 창(챗봇 창 포함)을 모두 닫고 길찾기 기능으로 갑니다.
 void showPlaceDetail(BuildContext context, ScenePlace place, VisitorController controller) {
   showModalBottomSheet<void>(

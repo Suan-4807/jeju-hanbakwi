@@ -6,7 +6,7 @@ import '../chat.dart';
 import '../models/visitor.dart';
 import 'safe_notifier.dart';
 
-/// 귤이 챗봇의 상태: 말풍선 목록 · 보내는 중. 웹 useChat.ts 와 같은 일을 합니다.
+/// 하루 챗봇의 상태: 말풍선 목록 · 보내는 중. 웹 useChat.ts 와 같은 일을 합니다.
 /// 음식 · 촬영지는 여행 준비 탭이 이미 받은 데이터를 함수로 받아 카드로 바꿉니다(다시 받지 않음).
 class ChatController extends ChangeNotifier with SafeNotifier {
   ChatController({required this.api, required this.dishes, required this.places});

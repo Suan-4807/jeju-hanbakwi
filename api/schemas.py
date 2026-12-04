@@ -138,7 +138,7 @@ class EateryRowList(BaseModel):
     total: int
 
 
-# ---------- 귤이 챗봇 (/visitor/chat) ----------
+# ---------- 하루 챗봇 (/visitor/chat) ----------
 
 class ChatTurn(BaseModel):
     role: Literal["user", "bot"]
@@ -162,7 +162,7 @@ class User(BaseModel):
 
 
 class ChatQuota(BaseModel):
-    """귤이의 AI 답을 얼마나 더 받을 수 있는지. 화면은 이걸 보고 로그인 · 내 키 안내를 띄웁니다."""
+    """하루의 AI 답을 얼마나 더 받을 수 있는지. 화면은 이걸 보고 로그인 · 내 키 안내를 띄웁니다."""
     logged_in: bool
     free_limit: int               # 하루 무료 횟수 (한국 시간 자정에 다시 채워짐)
     free_left: int | None = None  # 오늘 남은 무료 횟수 (로그인 전에는 null)

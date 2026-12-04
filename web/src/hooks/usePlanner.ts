@@ -1,7 +1,7 @@
 "use client";
 
 // 촬영지 여행 플래너의 상태: 기간 · 바라는 것 · 짜는 중 · 결과 · 오류.
-// 로그인 토큰과 내 키(귤이 채팅 창에서 넣은 것)를 함께 보내, 하루 무료 횟수 · 내 키 규칙을 귤이와 같게 씁니다.
+// 로그인 토큰과 내 키(하루 채팅 창에서 넣은 것)를 함께 보내, 하루 무료 횟수 · 내 키 규칙을 하루와 같게 씁니다.
 import { useState } from "react";
 import { ApiError, requestPlan } from "@/lib/api";
 import { loadKey } from "@/lib/aiKey";

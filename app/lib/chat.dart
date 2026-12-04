@@ -1,4 +1,4 @@
-// 귤이 챗봇의 자료 모양과 계산 — 화면 없이 테스트할 수 있게 순수 함수로 둡니다(test/chat_test.dart).
+// 하루 챗봇의 자료 모양과 계산 — 화면 없이 테스트할 수 있게 순수 함수로 둡니다(test/chat_test.dart).
 // 웹 web/src/lib/chat.ts 와 같은 규칙입니다.
 import 'models/visitor.dart';
 

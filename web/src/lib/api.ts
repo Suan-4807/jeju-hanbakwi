@@ -12,7 +12,7 @@ async function getJson<T>(path: string, signal?: AbortSignal): Promise<T> {
   return (await res.json()) as T;
 }
 
-/** 귤이에게 물을 때 함께 보내는 것: 로그인 토큰(하루 무료) · 내 Gemini 키(무료를 다 쓴 뒤). 둘 다 선택. */
+/** 하루에게 물을 때 함께 보내는 것: 로그인 토큰(하루 무료) · 내 Gemini 키(무료를 다 쓴 뒤). 둘 다 선택. */
 export type ChatAuth = { token?: string | null; aiKey?: string | null };
 
 function chatHeaders(auth: ChatAuth, json = false): Record<string, string> {
@@ -30,7 +30,7 @@ export class ApiError extends Error {
   }
 }
 
-/** 귤이 챗봇에게 묻습니다. 서버가 Gemini 를 부르고, DB 에 있는 id 만 돌려줍니다. docs/api.md 참고 */
+/** 하루 챗봇에게 묻습니다. 서버가 Gemini 를 부르고, DB 에 있는 id 만 돌려줍니다. docs/api.md 참고 */
 export async function sendChat(message: string, history: ChatTurn[], auth: ChatAuth = {}, signal?: AbortSignal): Promise<ChatAnswer> {
   const res = await fetch(`${API_URL}/visitor/chat`, {
     method: "POST",
@@ -42,7 +42,7 @@ export async function sendChat(message: string, history: ChatTurn[], auth: ChatA
   return (await res.json()) as ChatAnswer;
 }
 
-/** 촬영지 여행 플래너. 로그인 · 내 키 규칙과 하루 무료 횟수는 귤이와 같습니다. docs/api.md 참고 */
+/** 촬영지 여행 플래너. 로그인 · 내 키 규칙과 하루 무료 횟수는 하루와 같습니다. docs/api.md 참고 */
 export async function requestPlan(days: number, message: string, auth: ChatAuth = {}, signal?: AbortSignal): Promise<PlanAnswer> {
   const res = await fetch(`${API_URL}/visitor/plan`, {
     method: "POST",

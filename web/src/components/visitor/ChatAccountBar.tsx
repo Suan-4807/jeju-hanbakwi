@@ -1,6 +1,6 @@
 "use client";
 
-// 귤이 채팅 창 위의 안내 줄: 로그인 · 오늘 남은 무료 횟수 · 내 Gemini 키.
+// 하루 채팅 창 위의 안내 줄: 로그인 · 오늘 남은 무료 횟수 · 내 Gemini 키.
 // 어떤 안내를 보일지는 lib/chat.ts 의 quotaNotice(순수 함수)가 정합니다.
 import { useState } from "react";
 import { Bi } from "@/components/Bi";

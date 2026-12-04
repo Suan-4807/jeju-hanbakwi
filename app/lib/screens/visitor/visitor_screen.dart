@@ -30,7 +30,7 @@ class VisitorScreen extends StatefulWidget {
 
 class _VisitorScreenState extends State<VisitorScreen> {
   late final VisitorController _controller;
-  ChatController? _chat; // 귤이 챗봇. 처음 열 때 만들고, 닫았다 열어도 대화가 이어집니다.
+  ChatController? _chat; // 하루 챗봇. 처음 열 때 만들고, 닫았다 열어도 대화가 이어집니다.
   final _scroll = ScrollController();
   bool _started = false;
 
@@ -66,7 +66,7 @@ class _VisitorScreenState extends State<VisitorScreen> {
       data: buildNightTheme(Theme.of(context)),
       child: Builder(
         builder: (context) => Scaffold(
-          // 데이터를 받은 뒤에만 귤이 버튼을 띄웁니다(카드로 바꿀 음식 · 촬영지가 있어야 하므로).
+          // 데이터를 받은 뒤에만 하루 버튼을 띄웁니다(카드로 바꿀 음식 · 촬영지가 있어야 하므로).
           floatingActionButton: ListenableBuilder(
             listenable: _controller,
             builder: (context, _) =>
@@ -88,7 +88,7 @@ class _VisitorScreenState extends State<VisitorScreen> {
                     maxWidth: 960,
                     child: ListView(
                       controller: _scroll,
-                      padding: const EdgeInsets.fromLTRB(16, 16, 16, 112), // 아래 귤이 버튼에 가리지 않게
+                      padding: const EdgeInsets.fromLTRB(16, 16, 16, 112), // 아래 하루 버튼에 가리지 않게
                       children: [
                         // 맨 위 줄: 과제 표시와 오른쪽 위 언어 단추
                         Row(children: [

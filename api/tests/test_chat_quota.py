@@ -1,4 +1,4 @@
-"""귤이 챗봇의 사용량 제한 테스트: 로그인 전 규칙 답 · 하루 무료 3번 · 내 키 · 호출 제한."""
+"""하루 챗봇의 사용량 제한 테스트: 로그인 전 규칙 답 · 하루 무료 3번 · 내 키 · 호출 제한."""
 
 import json
 from datetime import datetime, timezone

@@ -10,17 +10,17 @@ class Brand {
   static const String loginNotReady = '로그인 설정이 아직 없어요';
 }
 
-/// 귤이 챗봇 문구. 웹 brand.ts 의 CHAT_COPY · chat.ts 와 같은 글입니다.
+/// 하루 챗봇 문구. 웹 brand.ts 의 CHAT_COPY · chat.ts 와 같은 글입니다.
 class ChatCopy {
-  static const name = '귤이 Gyul-i';
-  static const open = ('귤이에게 묻기', 'Ask Gyul-i');
+  static const name = '하루 Haru';
+  static const open = ('하루에게 묻기', 'Ask Haru');
   static const close = '닫기 Close';
   static const placeholder = '무엇이든 물어보세요 · Ask me anything';
   static const send = '보내기';
-  static const thinking = '귤이가 생각하는 중… Gyul-i is thinking…';
+  static const thinking = '하루가 생각하는 중… Haru is thinking…';
   static const phrase = '이렇게 말해 보세요 · Try saying this';
   static const greeting =
-      "안녕하세요! 저는 제주 귤 '귤이'예요 🍊 무엇이 궁금하세요?\nHi! I'm Gyul-i, a Jeju tangerine. Ask me about food, filming spots or getting around!";
+      "안녕하세요! 저는 제주 돌하르방 '하루'예요 🗿 무엇이 궁금하세요?\nHi! I'm Haru, a Jeju dol hareubang (stone grandpa). Ask me about food, filming spots or getting around!";
   static const error = '서버에 연결할 수 없어요. 잠시 후 다시 물어봐 주세요.\nCan\'t reach the server. Please try again soon.';
 
   /// 눌러서 바로 묻는 질문 (한국어, 영어, 실제로 보낼 글)
@@ -71,8 +71,8 @@ class PlannerCopy {
   static const planning = '일정을 짜는 중… · Planning…';
   static const rule = '간단 추천 · Simple plan';
   static const ruleNote = (
-    'AI 일정은 로그인하면 하루 3번 무료(귤이와 함께 셈)예요. 지금은 섬을 한 바퀴 도는 간단 일정이에요.',
-    'Log in for 3 free AI plans a day (shared with Gyul-i). This is a simple loop-the-island plan.',
+    'AI 일정은 로그인하면 하루 3번 무료(하루와 함께 셈)예요. 지금은 섬을 한 바퀴 도는 간단 일정이에요.',
+    'Log in for 3 free AI plans a day (shared with Haru). This is a simple loop-the-island plan.',
   );
   static const empty = ("기간을 고르고 '일정 짜기'를 눌러 보세요.", "Pick the trip length and press 'Plan my trip'.");
 }

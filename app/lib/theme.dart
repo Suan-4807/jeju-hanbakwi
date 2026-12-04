@@ -18,9 +18,9 @@ class AppColors {
   static const nightMuted = Color(0xFFA3A3A3); // 보조 글자
   static const nightText = Color(0xFFF5F5F5); // 본문 글자
 
-  // 귤이(챗봇 캐릭터). 웹 globals.css 의 tangerine 토큰과 같은 값 — 버튼 주황보다 연하게.
-  static const tangerine = Color(0xFFFFA54F); // 몸통
-  static const tangerineDark = Color(0xFFF08A2C); // 껍질 점
+  // 하루(챗봇 캐릭터, 돌하르방). 웹 globals.css 의 stone 토큰과 같은 값.
+  static const stone = Color(0xFFC9C9CD); // 얼굴
+  static const stoneDark = Color(0xFF8F8F95); // 모자 · 코
   static const film = Color(0xFF8B5CF6); // 촬영지 지도: 영화 깃발 (넷플릭스=primary, 드라마=secondary 와 구분)
 }
 

@@ -269,9 +269,9 @@ export const DICT: Record<string, Tr> = {
   "Plan my trip": { zh: "生成行程", ja: "日程を作る" },
   "Planning your trip…": { zh: "正在安排行程…", ja: "日程を作成中…" },
   "Simple plan": { zh: "简单推荐", ja: "かんたんプラン" },
-  "Log in from the Gyul-i chat for 3 free AI plans a day (shared with Gyul-i). This is a simple loop-the-island plan.": {
-    zh: "在橘子聊天中登录，每天可免费使用 3 次 AI 行程（与橘子共用）。这是绕岛一圈的简单行程。",
-    ja: "ギュリのチャットでログインすると AI 日程が 1 日 3 回まで無料です（ギュリと共用）。これは島を一周するかんたんプランです。",
+  "Log in from the Haru chat for 3 free AI plans a day (shared with Haru). This is a simple loop-the-island plan.": {
+    zh: "在哈鲁聊天中登录，每天可免费使用 3 次 AI 行程（与哈鲁共用）。这是绕岛一圈的简单行程。",
+    ja: "ハルのチャットでログインすると AI 日程が 1 日 3 回まで無料です（ハルと共用）。これは島を一周するかんたんプランです。",
   },
   "Can't reach the server. Please try again soon.": { zh: "无法连接服务器。请稍后再试。", ja: "サーバーに接続できません。しばらくしてからもう一度お試しください。" },
   "Too many requests. Please wait a minute.": { zh: "请求太频繁。请 1 分钟后再试。", ja: "リクエストが多すぎます。1 分ほどお待ちください。" },
@@ -285,13 +285,13 @@ export const DICT: Record<string, Tr> = {
   Afternoon: { zh: "下午", ja: "午後" },
   Dinner: { zh: "晚餐", ja: "夕食" },
 
-  // ---------- 귤이 챗봇 ----------
-  "Gyul-i": { zh: "橘子", ja: "ギュリ" },
-  "Ask Gyul-i": { zh: "问问橘子", ja: "ギュリに聞く" },
+  // ---------- 하루 챗봇 ----------
+  "Haru": { zh: "哈鲁", ja: "ハル" },
+  "Ask Haru": { zh: "问问哈鲁", ja: "ハルに聞く" },
   Close: { zh: "关闭", ja: "閉じる" },
   "Ask me anything": { zh: "什么都可以问", ja: "何でも聞いてください" },
   Send: { zh: "发送", ja: "送信" },
-  "Gyul-i is thinking…": { zh: "橘子正在思考…", ja: "ギュリが考え中…" },
+  "Haru is thinking…": { zh: "哈鲁正在思考…", ja: "ハルが考え中…" },
   "Try saying this": { zh: "试着这样说", ja: "こう言ってみよう" },
   "Netflix spots": { zh: "网飞拍摄地", ja: "Netflix のロケ地" },
   "Quick answers only for now": { zh: "目前只提供简单回答", ja: "今はかんたんな回答のみです" },

@@ -71,22 +71,22 @@ export const PLANNER_COPY = {
   planning: { ko: "일정을 짜는 중…", en: "Planning your trip…" },
   rule: { ko: "간단 추천", en: "Simple plan" },
   ruleNote: {
-    ko: "AI 일정은 귤이 채팅 창에서 로그인하면 하루 3번 무료(귤이와 함께 셈)예요. 지금은 섬을 한 바퀴 도는 간단 일정이에요.",
-    en: "Log in from the Gyul-i chat for 3 free AI plans a day (shared with Gyul-i). This is a simple loop-the-island plan.",
+    ko: "AI 일정은 하루 채팅 창에서 로그인하면 하루 3번 무료(하루와 함께 셈)예요. 지금은 섬을 한 바퀴 도는 간단 일정이에요.",
+    en: "Log in from the Haru chat for 3 free AI plans a day (shared with Haru). This is a simple loop-the-island plan.",
   },
   offline: { ko: "서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.", en: "Can't reach the server. Please try again soon." },
   tooMany: { ko: "너무 자주 눌렀어요. 1분 뒤에 다시 시도해 주세요.", en: "Too many requests. Please wait a minute." },
   empty: { ko: "기간을 고르고 '일정 짜기'를 눌러 보세요.", en: "Pick the trip length and press 'Plan my trip'." },
 } satisfies Record<string, Text>;
 
-// 귤이 챗봇(오른쪽 아래 떠 있는 귤 캐릭터)의 문구
+// 하루 챗봇(오른쪽 아래 떠 있는 돌하르방 캐릭터)의 문구
 export const CHAT_COPY = {
-  name: { ko: "귤이", en: "Gyul-i" },
-  open: { ko: "귤이에게 묻기", en: "Ask Gyul-i" },
+  name: { ko: "하루", en: "Haru" },
+  open: { ko: "하루에게 묻기", en: "Ask Haru" },
   close: { ko: "닫기", en: "Close" },
   placeholder: { ko: "무엇이든 물어보세요", en: "Ask me anything" },
   send: { ko: "보내기", en: "Send" },
-  thinking: { ko: "귤이가 생각하는 중…", en: "Gyul-i is thinking…" },
+  thinking: { ko: "하루가 생각하는 중…", en: "Haru is thinking…" },
   phrase: { ko: "이렇게 말해 보세요", en: "Try saying this" },
   // 로그인 · 사용량 · 내 키 (lib/chat.ts 의 quotaNotice 종류와 짝)
   noLogin: { ko: "지금은 간단 답만 해요", en: "Quick answers only for now" },

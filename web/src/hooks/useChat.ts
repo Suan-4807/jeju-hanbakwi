@@ -1,6 +1,6 @@
 "use client";
 
-// 귤이 챗봇의 상태: 말풍선 목록 · 보내는 중 · 열림/닫힘 · 남은 무료 횟수 · 내 키.
+// 하루 챗봇의 상태: 말풍선 목록 · 보내는 중 · 열림/닫힘 · 남은 무료 횟수 · 내 키.
 import { useEffect, useRef, useState } from "react";
 import { ApiError, checkAiKey, fetchChatQuota, sendChat } from "@/lib/api";
 import { clearKey, loadKey, looksLikeKey, normalizeKey, saveKey } from "@/lib/aiKey";

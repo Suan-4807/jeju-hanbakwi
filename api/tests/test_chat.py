@@ -1,4 +1,4 @@
-"""귤이 챗봇(/visitor/chat) 테스트. 진짜 Gemini 대신 가짜 AI 를 끼웁니다."""
+"""하루 챗봇(/visitor/chat) 테스트. 진짜 Gemini 대신 가짜 AI 를 끼웁니다."""
 
 import json
 
@@ -58,7 +58,7 @@ def test_ai_gets_catalog_and_history_without_leading_bot_greeting(client):
     client.post("/visitor/chat", json={
         "message": "and drama?",
         "history": [
-            {"role": "bot", "text": "Hi! I'm Gyul-i"},
+            {"role": "bot", "text": "Hi! I'm Haru"},
             {"role": "user", "text": "netflix spots?"},
             {"role": "bot", "text": "Gimnyeong Beach!"},
         ],

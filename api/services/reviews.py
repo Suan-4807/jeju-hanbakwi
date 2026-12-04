@@ -42,6 +42,8 @@ def summary(repo, kind: str, target: str) -> dict:
 
 def add(repo, body, ip: str, now: datetime | None = None) -> dict:
     """리뷰 한 개를 적습니다. 틀리면 HTTPException(404 · 422 · 429)."""
+    if not body.agreed:
+        raise HTTPException(status_code=422, detail="개인정보 수집·이용에 동의해 주세요. Please agree to the privacy terms.")
     if not target_exists(repo, body.kind, body.target):
         raise HTTPException(status_code=404, detail="장소나 음식을 찾을 수 없어요. Not found.")
     comment = clean(body.comment)

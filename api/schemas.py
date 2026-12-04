@@ -219,6 +219,7 @@ class ReviewIn(BaseModel):
     nickname: str = Field(default="", max_length=20)
     rating: int = Field(ge=1, le=5)
     comment: str = Field(min_length=1, max_length=500)
+    agreed: bool = False  # 개인정보 수집 · 이용 동의. true 가 아니면 서비스가 422 로 막음
 
 
 class Review(BaseModel):

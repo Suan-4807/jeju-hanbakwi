@@ -230,7 +230,8 @@ DB 표는 `supabase/migrations/003_visitor_topic.sql`, 데이터는 `supabase/se
   - Review: `{ "id": 12, "nickname": "Mina", "rating": 5, "comment": "...", "created_at": "2026-12-04T..." }` — 새것이 먼저, 최대 20개. `count` · `average` 는 전체 기준.
   - `target` 이 DB 의 촬영지 · 음식 id 가 아니면 `404`.
 - `POST /visitor/reviews` — 리뷰 남기기 (로그인 없음, `supabase/migrations/005_reviews.sql` 의 `reviews` 표)
-  - 요청: `{ "kind": "place"|"dish", "target": "gapado", "nickname": "Mina"(선택, 0~20자, 비우면 "Traveler"), "rating": 1~5, "comment": "..."(1~500자) }`
+  - 요청: `{ "kind": "place"|"dish", "target": "gapado", "nickname": "Mina"(선택, 0~20자, 비우면 "Traveler"), "rating": 1~5, "comment": "..."(1~500자), "agreed": true }`
+  - `agreed` 는 개인정보 수집 · 이용 동의(화면의 체크 칸). `true` 가 아니면 `422`. 동의 내용은 [docs/privacy.md](privacy.md).
   - 응답 `201`: 만든 Review 하나.
   - 서버가 코멘트 · 닉네임의 링크(`http…`, `www.…`)를 지우고 앞뒤 빈칸을 다듬습니다. 다듬은 코멘트가 비면 `422`.
   - 같은 IP 가 10분에 3개를 넘게 쓰면 `429`. IP 는 그대로 적지 않고 해시값만 적습니다(이 제한에만 씀, 응답에 안 나옴).

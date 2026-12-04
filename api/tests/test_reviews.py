@@ -4,7 +4,7 @@ from services.reviews import clean
 
 
 def post(client, **over):
-    body = {"kind": "place", "target": "gapado", "nickname": "Mina", "rating": 5, "comment": "Beautiful island!"}
+    body = {"kind": "place", "target": "gapado", "nickname": "Mina", "rating": 5, "comment": "Beautiful island!", "agreed": True}
     body.update(over)
     return client.post("/visitor/reviews", json=body)
 
@@ -60,3 +60,10 @@ def test_three_reviews_per_ten_minutes_per_ip(client):
     for i in range(3):
         assert post(client, comment=f"review {i}").status_code == 201
     assert post(client, comment="one more").status_code == 429
+
+
+def test_without_consent_is_rejected_and_nothing_saved(client):
+    assert post(client, agreed=False).status_code == 422
+    body = {"kind": "place", "target": "gapado", "rating": 5, "comment": "no agreed field"}
+    assert client.post("/visitor/reviews", json=body).status_code == 422
+    assert client.get("/visitor/reviews", params={"kind": "place", "target": "gapado"}).json()["count"] == 0

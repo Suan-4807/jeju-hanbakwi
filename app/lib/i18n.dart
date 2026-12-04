@@ -247,7 +247,7 @@ const Map<String, (String, String)> langDict = {
   'KakaoMap (Korean)': ('KakaoMap（韩语）', 'カカオマップ（韓国語）'),
   'KakaoMap app': ('KakaoMap App 路线', 'カカオマップ アプリで道案内'),
   'How to take a taxi': ('出租车乘坐方法', 'タクシーの乗り方'),
-  'Show the Korean card below to the driver.': ('请把下面的韩语卡片给司机看。', '下の韓国語カードを運転手に見せてください。'),
+  'Show the Korean card above to the driver.': ('请把上面的韩语卡片给司机看。', '上の韓国語カードを運転手に見せてください。'),
   'Airports, ports and terminals have taxi stands. Just take the next taxi in line.': ('机场、港口和客运站都有出租车乘车点，坐排在最前面的车即可。', '空港・港・ターミナルにはタクシー乗り場があります。並んでいる車に乗ればOKです。'),
   'Taxis are scarce outside towns. Call one with the Kakao T app, or ask your hotel to call.': ('市区以外出租车很少，请用 Kakao T 叫车，或请住宿帮忙叫车。', '市街地の外ではタクシーが少ないです。Kakao T で呼ぶか、宿に呼んでもらってください。'),
   'The fare runs on the meter. Pay the driver when you get off (card or cash).': ('车费按计价器计算，下车时直接付给司机（刷卡或现金）。', '料金はメーターで決まります。降りるときに運転手へ直接支払います（カード・現金）。'),

@@ -278,7 +278,7 @@ export const DICT: Record<string, Tr> = {
   "KakaoMap (Korean)": { zh: "KakaoMap（韩语）", ja: "カカオマップ（韓国語）" },
   "KakaoMap app": { zh: "KakaoMap App 路线", ja: "カカオマップ アプリで道案内" },
   "How to take a taxi": { zh: "出租车乘坐方法", ja: "タクシーの乗り方" },
-  "Show the Korean card on the right to the driver.": { zh: "请把右边的韩语卡片给司机看。", ja: "右の韓国語カードを運転手に見せてください。" },
+  "Show the Korean card above to the driver.": { zh: "请把右边的韩语卡片给司机看。", ja: "右の韓国語カードを運転手に見せてください。" },
   "Airports, ports and terminals have taxi stands. Just take the next taxi in line.": { zh: "机场、港口和客运站都有出租车乘车点，坐排在最前面的车即可。", ja: "空港・港・ターミナルにはタクシー乗り場があります。並んでいる車に乗ればOKです。" },
   "Taxis are scarce outside towns. Call one with the Kakao T app, or ask your hotel to call.": { zh: "市区以外出租车很少，请用 Kakao T 叫车，或请住宿帮忙叫车。", ja: "市街地の外ではタクシーが少ないです。Kakao T で呼ぶか、宿に呼んでもらってください。" },
   "The fare runs on the meter. Pay the driver when you get off (card or cash).": { zh: "车费按计价器计算，下车时直接付给司机（刷卡或现金）。", ja: "料金はメーターで決まります。降りるときに運転手へ直接支払います（カード・現金）。" },

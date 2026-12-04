@@ -94,8 +94,6 @@ class RouteView extends StatelessWidget {
                   LinkButton(url: kakaoWebRouteUrl(target, start), icon: Icons.place_outlined, label: bi(context, '카카오맵', 'KakaoMap (Korean)')),
                   LinkButton(url: kakaoAppRouteUrl(target, start), icon: Icons.smartphone, label: bi(context, '카카오맵 앱', 'KakaoMap app')),
                 ]),
-                const SizedBox(height: 14),
-                const _TaxiGuide(),
               ],
             ),
           ),
@@ -110,6 +108,8 @@ class RouteView extends StatelessWidget {
             if (!goal.hasFerry && goal.zh != null && LangScope.langOf(context) == AppLang.en) goal.zh!,
           ],
         ),
+        const SizedBox(height: 12),
+        const _TaxiGuide(),
       ],
     );
   }
@@ -120,7 +120,7 @@ class _TaxiGuide extends StatelessWidget {
   const _TaxiGuide();
 
   static const _tips = [
-    ('아래 카드의 한글 문장을 운전기사에게 보여 주세요.', 'Show the Korean card below to the driver.'),
+    ('위 카드의 한글 문장을 운전기사에게 보여 주세요.', 'Show the Korean card above to the driver.'),
     ('공항 · 항구 · 터미널에는 택시 승강장이 있어요. 줄 서 있는 택시를 타면 됩니다.', 'Airports, ports and terminals have taxi stands. Just take the next taxi in line.'),
     ('도시 밖에서는 택시가 드물어요. 카카오 T 앱으로 부르거나 숙소에 호출을 부탁하세요.', 'Taxis are scarce outside towns. Call one with the Kakao T app, or ask your hotel to call.'),
     ('미터기로 요금이 나와요. 내릴 때 운전기사에게 직접 내면 됩니다(카드 · 현금).', 'The fare runs on the meter. Pay the driver when you get off (card or cash).'),

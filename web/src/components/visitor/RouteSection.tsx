@@ -66,100 +66,102 @@ export function RouteSection({ route }: { route: ReturnType<typeof useRoute> }) 
         </div>
 
         {advice && start && (
-          <div className="space-y-2 rounded-md bg-night p-4 text-sm">
-            <p>
-              <Tr en={start.en} /> ({start.ko}) → <Tr en={target.en} /> ({target.ko})
-              <br />
-              <Bi ko="직선" en="Straight-line distance" /> <b>{advice.km}km</b>
-            </p>
-            {advice.way === "walk" ? (
-              <p className="flex items-start gap-1 font-semibold text-secondary">
-                <Footprints size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
+            <div className="space-y-2 rounded-md bg-night p-4 text-sm">
+              <p>
+                <Tr en={start.en} /> ({start.ko}) → <Tr en={target.en} /> ({target.ko})
+                <br />
+                <Bi ko="직선" en="Straight-line distance" /> <b>{advice.km}km</b>
+              </p>
+              {advice.way === "walk" ? (
+                <p className="flex items-start gap-1 font-semibold text-secondary">
+                  <Footprints size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
+                  <Bi
+                    stacked
+                    ko={`걸어서 약 ${advice.walkMin}분 — 걸어갈 만해요`}
+                    en={walkText(advice.walkMin, lang)}
+                  />
+                </p>
+              ) : (
+                <p className="flex items-start gap-1 font-semibold text-primary">
+                  <BusFront size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
+                  <Bi stacked ko="걸어가기엔 멀어요 — 버스나 택시를 타세요" en="Too far to walk — take a bus or taxi" />
+                </p>
+              )}
+              {goal.ferry && (
+                <p className="flex items-start gap-1 font-semibold">
+                  <Ship size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
+                  <Bi
+                    stacked
+                    ko={`${goal.ko}는 섬이라 ${goal.ferry.ko}에서 배를 타요. 배 시간은 미리 확인하세요.`}
+                    en={ferryText(t(goal.en), t(goal.ferry.en), lang)}
+                  />
+                </p>
+              )}
+              <p className="text-xs text-night-muted">
                 <Bi
                   stacked
-                  ko={`걸어서 약 ${advice.walkMin}분 — 걸어갈 만해요`}
-                  en={walkText(advice.walkMin, lang)}
+                  ko="직선거리로 어림한 값이에요. 실제 길과 버스 번호는 지도에서 확인하세요."
+                  en="Estimated from straight-line distance. Check the actual route and bus numbers on a map."
                 />
               </p>
-            ) : (
-              <p className="flex items-start gap-1 font-semibold text-primary">
-                <BusFront size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
-                <Bi stacked ko="걸어가기엔 멀어요 — 버스나 택시를 타세요" en="Too far to walk — take a bus or taxi" />
-              </p>
-            )}
-            {goal.ferry && (
-              <p className="flex items-start gap-1 font-semibold">
-                <Ship size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
-                <Bi
-                  stacked
-                  ko={`${goal.ko}는 섬이라 ${goal.ferry.ko}에서 배를 타요. 배 시간은 미리 확인하세요.`}
-                  en={ferryText(t(goal.en), t(goal.ferry.en), lang)}
-                />
-              </p>
-            )}
-            <p className="text-xs text-night-muted">
-              <Bi
-                stacked
-                ko="직선거리로 어림한 값이에요. 실제 길과 버스 번호는 지도에서 확인하세요."
-                en="Estimated from straight-line distance. Check the actual route and bus numbers on a map."
-              />
-            </p>
-          </div>
-        )}
+            </div>
+          )}
 
-        <div className="flex flex-wrap gap-2">
-          <ActionButton primary href={googleTransitUrl(target, start)}>
-            <Globe size={16} aria-hidden="true" />
-            <Bi ko="구글 지도 대중교통 길찾기" en="Google Maps transit" />
-          </ActionButton>
-          <ActionButton href={naverWebSearchUrl(goal.ko)}>
-            <MapPin size={16} aria-hidden="true" />
-            <Bi ko="네이버 지도" en="Naver Map (Korean)" />
-          </ActionButton>
-          <ActionButton href={naverAppRouteUrl(target, start)} newTab={false}>
-            <Smartphone size={16} aria-hidden="true" />
-            <Bi ko="네이버 지도 앱 길찾기" en="Naver Map app" />
-          </ActionButton>
-          <ActionButton href={kakaoWebRouteUrl(target, start)}>
-            <MapPin size={16} aria-hidden="true" />
-            <Bi ko="카카오맵 길찾기" en="KakaoMap (Korean)" />
-          </ActionButton>
-          <ActionButton href={kakaoAppRouteUrl(target, start)} newTab={false}>
-            <Smartphone size={16} aria-hidden="true" />
-            <Bi ko="카카오맵 앱 길찾기" en="KakaoMap app" />
-          </ActionButton>
-        </div>
-        <p className="text-xs text-night-muted">
-          <Bi
-            stacked
-            ko="네이버 지도 웹은 한국어 화면만 있어요. 영어 안내는 구글 지도나, 언어를 English 로 바꾼 네이버 지도 앱(휴대폰에 앱이 있을 때만 열림)으로 보세요."
-            en="Naver Map web is in Korean only. For English, use Google Maps or the Naver Map app set to English (opens only if the app is installed)."
+          <div className="flex flex-wrap gap-2">
+            <ActionButton primary href={googleTransitUrl(target, start)}>
+              <Globe size={16} aria-hidden="true" />
+              <Bi ko="구글 지도 대중교통 길찾기" en="Google Maps transit" />
+            </ActionButton>
+            <ActionButton href={naverWebSearchUrl(goal.ko)}>
+              <MapPin size={16} aria-hidden="true" />
+              <Bi ko="네이버 지도" en="Naver Map (Korean)" />
+            </ActionButton>
+            <ActionButton href={naverAppRouteUrl(target, start)} newTab={false}>
+              <Smartphone size={16} aria-hidden="true" />
+              <Bi ko="네이버 지도 앱 길찾기" en="Naver Map app" />
+            </ActionButton>
+            <ActionButton href={kakaoWebRouteUrl(target, start)}>
+              <MapPin size={16} aria-hidden="true" />
+              <Bi ko="카카오맵 길찾기" en="KakaoMap (Korean)" />
+            </ActionButton>
+            <ActionButton href={kakaoAppRouteUrl(target, start)} newTab={false}>
+              <Smartphone size={16} aria-hidden="true" />
+              <Bi ko="카카오맵 앱 길찾기" en="KakaoMap app" />
+            </ActionButton>
+          </div>
+          <p className="text-xs text-night-muted">
+            <Bi
+              stacked
+              ko="네이버 지도 웹은 한국어 화면만 있어요. 영어 안내는 구글 지도나, 언어를 English 로 바꾼 네이버 지도 앱(휴대폰에 앱이 있을 때만 열림)으로 보세요."
+              en="Naver Map web is in Korean only. For English, use Google Maps or the Naver Map app set to English (opens only if the app is installed)."
+            />
+          </p>
+        </section>
+
+        <div className="space-y-4 self-start">
+          <ShowCard
+            label={VISITOR_COPY.showToDriver}
+            koBig={target.ko}
+            koLines={[`${target.ko}까지 가 주세요.`, goal.ferry ? `(${goal.ko} 가는 배를 타려고 해요)` : `(${goal.area})`]}
+            lines={[
+              driverText(t(target.en), lang),
+              goal.ferry ? ferryRideText(t(goal.en), lang) : `(${goal.areaEn})`,
+              ...(!goal.ferry && goal.zh ? [goal.zh] : []),
+            ]}
           />
-        </p>
         <div className="space-y-2 rounded-md bg-night p-4 text-sm">
           <p className="flex items-center gap-1 font-bold">
             <Car size={16} aria-hidden="true" />
             <Bi ko="택시 타는 법" en="How to take a taxi" />
           </p>
           <ul className="list-disc space-y-1 pl-5 text-night-muted">
-            <li><Bi stacked ko="오른쪽 카드의 한글 문장을 운전기사에게 보여 주세요." en="Show the Korean card on the right to the driver." /></li>
+            <li><Bi stacked ko="위 카드의 한글 문장을 운전기사에게 보여 주세요." en="Show the Korean card above to the driver." /></li>
             <li><Bi stacked ko="공항 · 항구 · 터미널에는 택시 승강장이 있어요. 줄 서 있는 택시를 타면 됩니다." en="Airports, ports and terminals have taxi stands. Just take the next taxi in line." /></li>
             <li><Bi stacked ko="도시 밖에서는 택시가 드물어요. 카카오 T 앱으로 부르거나 숙소에 호출을 부탁하세요." en="Taxis are scarce outside towns. Call one with the Kakao T app, or ask your hotel to call." /></li>
             <li><Bi stacked ko="미터기로 요금이 나와요. 내릴 때 운전기사에게 직접 내면 됩니다(카드 · 현금)." en="The fare runs on the meter. Pay the driver when you get off (card or cash)." /></li>
           </ul>
         </div>
-      </section>
-
-      <ShowCard
-        label={VISITOR_COPY.showToDriver}
-        koBig={target.ko}
-        koLines={[`${target.ko}까지 가 주세요.`, goal.ferry ? `(${goal.ko} 가는 배를 타려고 해요)` : `(${goal.area})`]}
-        lines={[
-          driverText(t(target.en), lang),
-          goal.ferry ? ferryRideText(t(goal.en), lang) : `(${goal.areaEn})`,
-          ...(!goal.ferry && goal.zh ? [goal.zh] : []),
-        ]}
-      />
+      </div>
     </div>
   );
 }

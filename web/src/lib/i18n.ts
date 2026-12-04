@@ -64,7 +64,8 @@ export const DICT: Record<string, Tr> = {
   "Where shall we go around Jeju?": { zh: "今天去济州哪里转转？", ja: "済州のどこへ行きましょうか？" },
   "Plan Your Jeju Trip": { zh: "济州旅行准备", ja: "済州旅行の準備" },
   "AI Trip Planner": { zh: "AI 旅行规划", ja: "AI 旅行プランナー" },
-  "Company project · Learning sample": { zh: "企业课题 · 学习用示例", ja: "企業課題 · 学習用サンプル" },
+  "Plan Trip": { zh: "行程准备", ja: "旅行準備" },
+  "AI Planner": { zh: "AI 规划", ja: "AIプランナー" },
   Welcome: { zh: "欢迎", ja: "ようこそ" },
 
   // ---------- 여행 준비: 카테고리 · 제목 ----------

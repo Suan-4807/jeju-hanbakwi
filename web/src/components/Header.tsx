@@ -1,6 +1,6 @@
 "use client";
 
-// 오른쪽 위: 언어 단추(영어 · 중국어 · 일본어). 넓은 화면: 위쪽 메뉴 / 768px 미만: 아래쪽 탭 2개(외국인 여행 준비 · AI 여행 플래너). 메뉴 글자는 한국어와 영어를 함께 보여 줍니다.
+// 오른쪽 위: 언어 단추(영어 · 중국어 · 일본어). 넓은 화면: 위쪽 메뉴 / 768px 미만: 아래쪽 탭 2개(여행 준비 · AI 플래너, 짧은 이름). 메뉴 글자는 고른 언어를 앞에 두고, "한국어 함께 보기"를 켜면 한국어도 보입니다.
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Plane, Sparkles, type LucideIcon } from "lucide-react";
@@ -73,7 +73,7 @@ export function Header() {
               }`}
             >
               <Icon size={22} aria-hidden="true" />
-              <Bi ko={item.label} en={item.en} stacked className="text-center leading-tight" />
+              <Bi {...item.short} stacked className="text-center leading-tight" />
             </Link>
           );
         })}

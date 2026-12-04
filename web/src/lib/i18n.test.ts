@@ -30,6 +30,7 @@ describe("언어 선택", () => {
     const short = (s: string) => s.length <= 120; // 긴 안내문도 대부분 있지만, 짧은 문구는 꼭
     const texts = [
       ...NAV_ITEMS.map((n) => n.en),
+      ...NAV_ITEMS.map((n) => n.short.en),
       ...FEATURES.map((f) => f.en),
       ...Object.values(TIME_LABEL).map((t) => t.en),
       ...PLAN_EXAMPLES.map((e) => e.en),

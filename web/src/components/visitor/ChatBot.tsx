@@ -8,6 +8,7 @@ import { Bi, Tr } from "@/components/Bi";
 import { useAuth } from "@/hooks/useAuth";
 import { useT } from "@/hooks/useLang";
 import { useChat } from "@/hooks/useChat";
+import { useScrollHide } from "@/hooks/useScrollHide";
 import { CHAT_COPY } from "@/lib/brand";
 import { canSend, QUICK_QUESTIONS, quotaNotice, type ChatMessage } from "@/lib/chat";
 import { ChatAccountBar } from "./ChatAccountBar";
@@ -22,6 +23,7 @@ export function ChatBot({ dishes, places, onOpenPlace }: Props) {
   const chat = useChat(dishes, places, auth.token);
   const [text, setText] = useState("");
   const { t } = useT();
+  const scrolling = useScrollHide();
   const bottom = useRef<HTMLDivElement>(null);
 
   // 새 말풍선이 생기면 맨 아래로
@@ -41,12 +43,12 @@ export function ChatBot({ dishes, places, onOpenPlace }: Props) {
         type="button"
         onClick={() => chat.setOpen(true)}
         aria-label={`${CHAT_COPY.open.ko} ${CHAT_COPY.open.en}`}
-        className="fixed bottom-20 right-4 z-40 flex items-center gap-2 rounded-full bg-night-raised py-1.5 pl-1.5 pr-5 shadow-lg ring-2 ring-primary transition-transform hover:scale-105 md:bottom-6"
+        title={t(CHAT_COPY.open.en)}
+        className={`fixed bottom-20 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-night-raised shadow-lg ring-2 ring-primary transition-all duration-200 hover:scale-105 md:bottom-6 ${
+          scrolling ? "pointer-events-none translate-y-6 opacity-0" : ""
+        }`}
       >
-        <Tangerine size={56} />
-        <span className="text-base font-bold text-night-text">
-          <Bi {...CHAT_COPY.open} stacked />
-        </span>
+        <Tangerine size={48} />
       </button>
     );
   }

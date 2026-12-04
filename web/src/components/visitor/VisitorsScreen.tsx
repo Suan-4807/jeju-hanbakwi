@@ -61,9 +61,6 @@ function VisitorGuide({ data, initialFeature }: { data: VisitorData; initialFeat
         <>
           <div className={`${WIDE} space-y-6`}>
             <header className="space-y-2 pt-2">
-              <p className="text-xs font-semibold text-primary">
-                <Bi {...VISITOR_COPY.badge} />
-              </p>
               <h1 className="text-3xl font-extrabold md:text-4xl">
                 <Bi {...VISITOR_COPY.scenesTitle} stacked />
               </h1>
@@ -81,9 +78,6 @@ function VisitorGuide({ data, initialFeature }: { data: VisitorData; initialFeat
       {g.feature !== "scenes" && (
         <div className={`${WIDE} space-y-6`}>
           <header className="space-y-2">
-            <p className="text-xs font-semibold text-primary">
-              <Bi {...VISITOR_COPY.badge} />
-            </p>
             <h1 className="text-3xl font-extrabold md:text-4xl">
               <Bi {...FEATURE_TITLE[g.feature]} stacked />
             </h1>

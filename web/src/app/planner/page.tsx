@@ -14,7 +14,7 @@ import { useT } from "@/hooks/useLang";
 import { dayText } from "@/lib/i18n";
 import { usePlanner } from "@/hooks/usePlanner";
 import { useVisitorData } from "@/hooks/useVisitorData";
-import { PLANNER_COPY, VISITOR_COPY } from "@/lib/brand";
+import { PLANNER_COPY } from "@/lib/brand";
 import { addExample, PLAN_DAYS, PLAN_EXAMPLES, PLAN_MESSAGE_LIMIT } from "@/lib/plan";
 
 export default function PlannerPage() {
@@ -29,9 +29,6 @@ export default function PlannerPage() {
   return (
     <div data-page-theme="night" className="mx-auto w-full max-w-4xl space-y-6 px-4 pb-10 pt-6">
       <header className="space-y-2">
-        <p className="text-xs font-semibold text-primary">
-          <Bi {...VISITOR_COPY.badge} />
-        </p>
         <h1 className="text-3xl font-extrabold md:text-4xl">
           <Bi {...PLANNER_COPY.title} stacked />
         </h1>

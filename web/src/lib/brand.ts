@@ -16,8 +16,9 @@ export const BRAND = {
 // 상단 메뉴·하단 탭에서 함께 쓰는 메뉴 목록
 export const NAV_ITEMS = [
   // 홈 · 탐색은 메뉴에서 뺐습니다(주소는 남아 있음). 촬영지 지도는 외국인 여행 준비 안의 카테고리로만 둡니다.
-  { href: "/visitors", label: "외국인 여행 준비", en: "Plan Your Jeju Trip", icon: "plane" },
-  { href: "/planner", label: "AI 여행 플래너", en: "AI Trip Planner", icon: "sparkles" },
+  // short: 좁은 화면의 아래쪽 탭에 쓰는 짧은 이름(웹 · 앱이 같은 이름을 씁니다)
+  { href: "/visitors", label: "외국인 여행 준비", en: "Plan Your Jeju Trip", icon: "plane", short: { ko: "여행 준비", en: "Plan Trip" } },
+  { href: "/planner", label: "AI 여행 플래너", en: "AI Trip Planner", icon: "sparkles", short: { ko: "AI 플래너", en: "AI Planner" } },
 ] as const;
 
 // 테마 칩의 영어 이름 (테마 목록 자체는 lib/spots.ts · 서버 constants.py 와 같습니다)
@@ -39,7 +40,6 @@ export const THEME_EN: Record<string, string> = {
 // 기업 과제 "외국인이 제주를 더 쉽게 알게 하려면?" 화면(/visitors)의 문구
 export const VISITOR_COPY = {
   navLabel: { ko: "외국인 여행 준비", en: "Plan Your Jeju Trip" },
-  badge: { ko: "기업 과제 · 학습용 샘플", en: "Company project · Learning sample" },
   scenesTitle: { ko: "드라마·영화 속 제주, 골라 보세요", en: "Pick a Jeju spot from K-dramas and films" },
   menuTitle: { ko: "제주 메뉴, 사진으로 읽기", en: "Read Jeju Menus with Photos" },
   mapTitle: { ko: "K-드라마 촬영지 지도", en: "K-Drama Filming Map" },

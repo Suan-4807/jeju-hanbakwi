@@ -1,0 +1,342 @@
+[
+ {
+  "id": "nature-hallasan",
+  "category": "nature",
+  "en": "Hallasan",
+  "ko": "한라산",
+  "lat": 33.35,
+  "lng": 126.51667,
+  "area": "Jeju Province",
+  "desc": "Hallasan is a shield volcano comprising much of Jeju Island in South Korea.",
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Hallasan_Above.jpg/960px-Hallasan_Above.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "author": "LG전자",
+   "license": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hallasan_Above.jpg"
+  },
+  "source": {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Hallasan"
+  }
+ },
+ {
+  "id": "nature-manjanggul",
+  "category": "nature",
+  "en": "Manjanggul",
+  "ko": "김녕굴·만장굴",
+  "lat": 33.52825,
+  "lng": 126.77014,
+  "area": "Gimnyeong-ri",
+  "desc": "Manjanggul is a lava tube located in Gimnyeong-ri, Gujwaeup, Jeju City, South Korea.",
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Manjanggul_lava_column%2C_largest_in_the_world.jpg/960px-Manjanggul_lava_column%2C_largest_in_the_world.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "author": "AhmadElq",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Manjanggul_lava_column,_largest_in_the_world.jpg"
+  },
+  "source": {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Manjanggul"
+  }
+ },
+ {
+  "id": "nature-hyeopjae-beach",
+  "category": "nature",
+  "en": "Hyeopjae Beach",
+  "ko": "협재해수욕장",
+  "lat": 33.39417,
+  "lng": 126.23944,
+  "area": "Jeju Province",
+  "desc": "Hyeopjae Beach is a beach in Hallim, Jeju Province, South Korea.",
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Hyeopjae.jpg/960px-Hyeopjae.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "author": "Lcarrion88",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hyeopjae.jpg"
+  },
+  "source": {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Hyeopjae_Beach"
+  }
+ },
+ {
+  "id": "nature-hamdeok-beach",
+  "category": "nature",
+  "en": "Hamdeok Beach",
+  "ko": "함덕해수욕장",
+  "lat": 33.54385,
+  "lng": 126.6696,
+  "desc": "Hamdeok Beach, also called Hamdeok Seoubong Beach, is a beach in Hamdeok Village, Jocheon, Jeju City, Jeju Province, South Korea.",
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Hamdeok_Beach_May_2026_04.jpg/960px-Hamdeok_Beach_May_2026_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "author": "Grapesurgeon",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hamdeok_Beach_May_2026_04.jpg"
+  },
+  "source": {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Hamdeok_Beach"
+  }
+ },
+ {
+  "id": "nature-marado",
+  "category": "nature",
+  "en": "Marado",
+  "ko": "마라도",
+  "lat": 33.11826,
+  "lng": 126.26791,
+  "area": "Jeju Province",
+  "desc": "Marado or Mara Island is an island in Jeju Province, South Korea.",
+  "source": {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Marado"
+  }
+ },
+ {
+  "id": "nature-gapado",
+  "category": "nature",
+  "en": "Gapado",
+  "ko": "가파도",
+  "lat": 33.17,
+  "lng": 126.27083,
+  "area": "Jeju Province",
+  "desc": "Gapado is a small island 2.2 kilometers south of Jeju Island in South Korea.",
+  "source": {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gapado"
+  }
+ },
+ {
+  "id": "nature-daepo-jusangjeolli-cliff",
+  "category": "nature",
+  "en": "Daepo Jusangjeolli Cliff",
+  "ko": "제주 중문·대포 해안 주상절리대대포주상절리대",
+  "lat": 33.23669,
+  "lng": 126.42533,
+  "area": "Jeju Province",
+  "desc": "Daepo Jusangjeolli Cliff is a volcanic rock formation at the southern coast of Jeju Island, South Korea.",
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Daepo_Jusangjeolli_Cliff_01.jpg/960px-Daepo_Jusangjeolli_Cliff_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "author": "Bernard Gagnon",
+   "license": "CC0",
+   "page": "https://commons.wikimedia.org/wiki/File:Daepo_Jusangjeolli_Cliff_01.jpg"
+  },
+  "source": {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Daepo_Jusangjeolli_Cliff"
+  }
+ },
+ {
+  "id": "nature-oedolgae",
+  "category": "nature",
+  "en": "Oedolgae",
+  "ko": "외돌개",
+  "lat": 33.23921,
+  "lng": 126.54486,
+  "desc": "Oedolgae is a pillar rock formation located in Seoheung-dong, Seogwipo, Jeju Province, South Korea.",
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Jeju_Ollewallk5_Oedolgae.jpg/960px-Jeju_Ollewallk5_Oedolgae.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "author": "Olga Lipunova",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Jeju_Ollewallk5_Oedolgae.jpg"
+  },
+  "source": {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Oedolgae"
+  }
+ },
+ {
+  "id": "nature-yongnuni-oreum",
+  "category": "nature",
+  "en": "Yongnuni Oreum",
+  "ko": "용눈이오름",
+  "lat": 33.4762,
+  "lng": 126.8229,
+  "desc": "Yongnuni Oreum is an oreum in Gujwa, Jeju City, South Korea.",
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/%EC%9A%A9%EB%88%88%EC%9D%B4%EC%98%A4%EB%A6%84_%282018.05.08%29.jpg/960px-%EC%9A%A9%EB%88%88%EC%9D%B4%EC%98%A4%EB%A6%84_%282018.05.08%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "author": "Y-S.Ko",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%EC%9A%A9%EB%88%88%EC%9D%B4%EC%98%A4%EB%A6%84_(2018.05.08).jpg"
+  },
+  "source": {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Yongnuni_Oreum"
+  }
+ },
+ {
+  "id": "nature-geomunoreum",
+  "category": "nature",
+  "en": "Geomunoreum",
+  "ko": "거문오름",
+  "lat": 33.45472,
+  "lng": 126.71917,
+  "desc": "Geomunoreum, alternatively Geomeunoreum, is an oreum around Jocheon and Gujwa in Jeju City, South Korea.",
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Geomunoreum.jpg/960px-Geomunoreum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "author": "강동희",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Geomunoreum.jpg"
+  },
+  "source": {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Geomunoreum"
+  }
+ },
+ {
+  "id": "attractions-seogwipo-maeil-olle-market",
+  "category": "attractions",
+  "en": "Seogwipo Maeil Olle Market",
+  "ko": "서귀포매일올레시장",
+  "lat": 33.2486,
+  "lng": 126.5643,
+  "desc": "Seogwipo Maeil Olle Market is a large traditional market in Seogwi-dong, Seogwipo, Jeju Province, South Korea.",
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Seogwipo_Maeil_Olle_Market_03.jpg/960px-Seogwipo_Maeil_Olle_Market_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "author": "Seefooddiet",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Seogwipo_Maeil_Olle_Market_03.jpg"
+  },
+  "source": {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Seogwipo_Maeil_Olle_Market"
+  }
+ },
+ {
+  "id": "attractions-hallim-park",
+  "category": "attractions",
+  "en": "Hallim Park",
+  "ko": "한림공원",
+  "lat": 33.38889,
+  "lng": 126.24167,
+  "area": "Jeju Province",
+  "desc": "Hallim Park is a park in Hallim, Jeju City, Jeju Province, South Korea.",
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Hallim_Park_41.jpg/960px-Hallim_Park_41.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "author": "Grapesurgeon",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hallim_Park_41.jpg"
+  },
+  "source": {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Hallim_Park"
+  }
+ },
+ {
+  "id": "attractions-jeju-stone-park",
+  "category": "attractions",
+  "en": "Jeju Stone Park",
+  "ko": "제주돌문화공원",
+  "lat": 33.44857,
+  "lng": 126.65866,
+  "desc": "Jeju Stone Park is a museum and park that focuses on how stone has culturally been used in Jeju Province, South Korea.",
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Jeju_Stone_Museum_01.jpg/960px-Jeju_Stone_Museum_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "author": "Bernard Gagnon",
+   "license": "CC0",
+   "page": "https://commons.wikimedia.org/wiki/File:Jeju_Stone_Museum_01.jpg"
+  },
+  "source": {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Jeju_Stone_Park"
+  }
+ },
+ {
+  "id": "attractions-sanbangsan",
+  "category": "attractions",
+  "en": "Sanbangsan",
+  "ko": "산방산",
+  "lat": 33.24056,
+  "lng": 126.31361,
+  "area": "Seogwipo",
+  "desc": "Sanbangsan is a volcano located on the southwest coast of Jeju Island, in Andeok-myeon, Seogwipo, South Korea.",
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/KOCIS_Jeju_Island_%285982744003%29.jpg/960px-KOCIS_Jeju_Island_%285982744003%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "author": "Korea.net / Korean Culture and Information Service",
+   "license": "CC BY-SA 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:KOCIS_Jeju_Island_(5982744003).jpg"
+  },
+  "source": {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Sanbangsan"
+  }
+ },
+ {
+  "id": "culture-jeju-national-museum",
+  "category": "culture",
+  "en": "Jeju National Museum",
+  "ko": "국립제주박물관",
+  "lat": 33.51325,
+  "lng": 126.54859,
+  "desc": "Jeju National Museum is an archeological and local history museum located in Jeju, South Korea.",
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Jeju_Island_20141129_10_%2815926202611%29.jpg/960px-Jeju_Island_20141129_10_%2815926202611%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "author": "Republic of Korea from Seoul, Republic of Korea",
+   "license": "CC BY-SA 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Jeju_Island_20141129_10_(15926202611).jpg"
+  },
+  "source": {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Jeju_National_Museum"
+  }
+ },
+ {
+  "id": "culture-seongeup-folk-village",
+  "category": "culture",
+  "en": "Seongeup Folk Village",
+  "ko": "제주 성읍마을",
+  "lat": 33.38667,
+  "lng": 126.78528,
+  "area": "Jeju Province",
+  "desc": "Seongeup Folk Village is a traditional Korean folk village in Pyoseon-myeon, Seogwipo, Jeju Province, South Korea.",
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Seongeup_Historic_Village.jpg/960px-Seongeup_Historic_Village.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "author": "Trainholic",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Seongeup_Historic_Village.jpg"
+  },
+  "source": {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Seongeup_Folk_Village"
+  }
+ },
+ {
+  "id": "culture-samseonghyeol",
+  "category": "culture",
+  "en": "Samseonghyeol",
+  "ko": "삼성혈",
+  "lat": 33.50426,
+  "lng": 126.52887,
+  "area": "Jeju",
+  "desc": "The Samseonghyeol is an archeological, historical, and cultural landmark in Jeju City, Jeju Province, South Korea.",
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Samseonghyeol_2026_01.jpg/960px-Samseonghyeol_2026_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "author": "Grapesurgeon",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Samseonghyeol_2026_01.jpg"
+  },
+  "source": {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Samseonghyeol"
+  }
+ },
+ {
+  "id": "food-seogwipo-maeil-olle-market",
+  "category": "food",
+  "en": "Seogwipo Maeil Olle Market",
+  "ko": "서귀포매일올레시장",
+  "lat": 33.2486,
+  "lng": 126.5643,
+  "desc": "Seogwipo Maeil Olle Market is a large traditional market in Seogwi-dong, Seogwipo, Jeju Province, South Korea.",
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Seogwipo_Maeil_Olle_Market_03.jpg/960px-Seogwipo_Maeil_Olle_Market_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "author": "Seefooddiet",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Seogwipo_Maeil_Olle_Market_03.jpg"
+  },
+  "source": {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Seogwipo_Maeil_Olle_Market"
+  }
+ }
+]

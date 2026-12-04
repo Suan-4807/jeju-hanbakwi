@@ -4,12 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart' hide Path; // 그림용 Path(dart:ui)와 이름이 겹침
 
+import '../../config.dart';
 import '../../controllers/lang_controller.dart';
 import '../../brand.dart';
 import '../../controllers/visitor_controller.dart';
 import '../../models/visitor.dart';
 import '../../theme.dart';
 import '../../visitor.dart';
+import '../../widgets/spot_map_3d.dart';
 import 'scenes_view.dart';
 import 'visitor_widgets.dart';
 
@@ -45,6 +47,17 @@ class SceneMapView extends StatelessWidget {
               Text(row.ko.replaceAll(' 속 제주', ''), style: const TextStyle(fontSize: 13)),
             ]),
         ]),
+        const SizedBox(height: 12),
+        // 자유롭게 확대 · 기울이고 3D 지형으로 보는 지도(웹 /embed/visitor-map 을 웹뷰로). 촬영지 말고 자연 · 명소 · 문화 · 음식도 있습니다.
+        FilledButton.icon(
+          onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const Explore3dScreen())),
+          icon: const Icon(Icons.terrain),
+          label: Text(bi(context, '3D 지도로 탐험', 'Explore in 3D')),
+        ),
+        const SizedBox(height: 4),
+        BiText('촬영지 · 자연 · 명소 · 문화 · 음식을 확대 · 기울이며 카테고리별로 볼 수 있어요.',
+            'Filming spots, nature, attractions, culture and food — zoom, tilt and filter by category.',
+            style: const TextStyle(fontSize: 12, color: AppColors.nightMuted)),
         const SizedBox(height: 12),
         ClipRRect(
           borderRadius: BorderRadius.circular(AppRadius.card),
@@ -161,4 +174,15 @@ class _FlagPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_FlagPainter old) => old.color != color;
+}
+
+/// 3D 탐험 지도 전체 화면: 웹의 /embed/visitor-map 을 웹뷰로 띄웁니다(웹이 켜져 있어야 보임).
+class Explore3dScreen extends StatelessWidget {
+  const Explore3dScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: Text(bi(context, '3D 탐험 지도', '3D Explorer'))),
+        body: SafeArea(child: SpotMap3d(url: '${Config.webUrl}/embed/visitor-map')),
+      );
 }

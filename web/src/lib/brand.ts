@@ -43,7 +43,7 @@ export const VISITOR_COPY = {
   scenesTitle: { ko: "드라마·영화 속 제주, 골라 보세요", en: "Pick a Jeju spot from K-dramas and films" },
   menuTitle: { ko: "제주 메뉴, 사진으로 읽기", en: "Read Jeju Menus with Photos" },
   mapTitle: { ko: "K-드라마 촬영지 지도", en: "K-Drama Filming Map" },
-  mapHint: { ko: "깃발을 누르면 장소와 예고편이 열려요.", en: "Tap a flag to see the place and its trailer." },
+  mapHint: { ko: "마음대로 확대 · 이동하고, 3D 로 기울여 보세요. 점을 누르면 장소 정보가 열려요.", en: "Zoom, drag and tilt freely. Tap a dot for details, or filter by category." },
   routeTitle: { ko: "넷플릭스에 나온 촬영지 가보기", en: "Visit Filming Locations Seen on Netflix" },
   photoNote: {
     ko: "영상과 장소 카드의 장면은 넷플릭스·방송사·배급사가 공식 유튜브 채널에 올린 예고편(유튜브가 주는 썸네일)입니다. 상세 창의 장소 사진은 위키미디어 공용의 자유 이용 사진이고, 저작자를 함께 적었습니다.",

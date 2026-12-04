@@ -22,7 +22,8 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.allowed_origins,
     # 개발 중에는 localhost 의 어떤 포트든 허용 (Flutter 웹은 실행할 때마다 포트가 바뀝니다)
-    allow_origin_regex=r"http://(localhost|127\.0\.0\.1)(:\d+)?",
+    # 10.0.2.2 는 안드로이드 에뮬레이터가 PC 를 부르는 주소(앱의 3D 지도 웹뷰가 이 주소로 웹을 엽니다)
+    allow_origin_regex=r"http://(localhost|127\.0\.0\.1|10\.0\.2\.2)(:\d+)?",
     allow_methods=["*"],
     allow_headers=["*"],
 )

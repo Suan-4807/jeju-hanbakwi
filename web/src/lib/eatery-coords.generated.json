@@ -1,0 +1,110 @@
+[
+ {
+  "id": "sinseol-oreum",
+  "lat": 33.50544,
+  "lng": 126.54143,
+  "osm": "https://www.openstreetmap.org/node/4200240010"
+ },
+ {
+  "id": "ollae-guksu",
+  "lat": 33.49155,
+  "lng": 126.49719,
+  "osm": "https://www.openstreetmap.org/node/5873532385"
+ },
+ {
+  "id": "gasi-abang",
+  "lat": 33.43866,
+  "lng": 126.91778,
+  "osm": "https://www.openstreetmap.org/node/8441484598"
+ },
+ {
+  "id": "samdae-haenyeo",
+  "lat": 33.40663,
+  "lng": 126.90671,
+  "osm": "https://www.openstreetmap.org/node/8441493830"
+ },
+ {
+  "id": "negeori-sikdang",
+  "lat": 33.24762,
+  "lng": 126.55952,
+  "osm": "https://www.openstreetmap.org/node/4200239823"
+ },
+ {
+  "id": "jinju-sikdang",
+  "lat": 33.24665,
+  "lng": 126.55905,
+  "osm": "https://www.openstreetmap.org/node/8441984131"
+ },
+ {
+  "id": "eojinine",
+  "lat": 33.2409,
+  "lng": 126.61069,
+  "osm": "https://www.openstreetmap.org/node/8441494836"
+ },
+ {
+  "id": "olle-market",
+  "lat": 33.25016,
+  "lng": 126.56356,
+  "osm": "https://www.openstreetmap.org/way/375049019"
+ },
+ {
+  "id": "deokseung-sikdang",
+  "lat": 33.21925,
+  "lng": 126.25134,
+  "osm": "https://www.openstreetmap.org/node/8441472850"
+ },
+ {
+  "id": "ujin-haejangguk",
+  "lat": 33.51151,
+  "lng": 126.52004,
+  "osm": "https://www.openstreetmap.org/node/14019464214"
+ },
+ {
+  "id": "mulhang-sikdang",
+  "lat": 33.51691,
+  "lng": 126.5291,
+  "osm": "https://www.openstreetmap.org/node/13959396239"
+ },
+ {
+  "id": "budu-sikdang",
+  "lat": 33.21882,
+  "lng": 126.25103,
+  "osm": "https://www.openstreetmap.org/node/8441984018"
+ },
+ {
+  "id": "manseon-sikdang",
+  "lat": 33.21785,
+  "lng": 126.24993,
+  "osm": "https://www.openstreetmap.org/node/8441493773"
+ },
+ {
+  "id": "wondam",
+  "lat": 33.24023,
+  "lng": 126.5627,
+  "osm": "https://www.openstreetmap.org/node/8441495020"
+ },
+ {
+  "id": "memilae",
+  "lat": 33.23633,
+  "lng": 126.49743,
+  "osm": "https://www.openstreetmap.org/node/7553515116"
+ },
+ {
+  "id": "jeju-madang",
+  "lat": 33.48592,
+  "lng": 126.48463,
+  "osm": "https://www.openstreetmap.org/node/6055074490"
+ },
+ {
+  "id": "jeju-ttukbaegi",
+  "lat": 33.46114,
+  "lng": 126.93308,
+  "osm": "https://www.openstreetmap.org/node/8441898012"
+ },
+ {
+  "id": "dombedon",
+  "lat": 33.51556,
+  "lng": 126.52669,
+  "osm": "https://www.openstreetmap.org/node/13964513250"
+ }
+]

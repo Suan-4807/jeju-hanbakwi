@@ -7,7 +7,7 @@ const eslintConfig = defineConfig([
   ...nextTs,
   // 관광지 사진은 외부 주소라서 next/image 대신 일반 <img> 를 씁니다(이 규칙만 끔).
   { rules: { "@next/next/no-img-element": "off" } },
-  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
+  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", "public/maplibre-gl-worker.mjs"]),
 ]);
 
 export default eslintConfig;

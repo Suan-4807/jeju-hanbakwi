@@ -75,7 +75,7 @@ export const DICT: Record<string, Tr> = {
   Directions: { zh: "路线", ja: "道案内" },
   "Pick a Jeju spot from K-dramas and films": { zh: "从韩剧和电影里挑一个济州景点", ja: "韓国ドラマ・映画の済州スポットを選んでみよう" },
   "Read Jeju Menus with Photos": { zh: "看图读懂济州菜单", ja: "写真で読む済州メニュー" },
-  "Tap a flag to see the place and its trailer.": { zh: "点小旗即可查看地点和预告片。", ja: "旗をタップすると場所と予告編が開きます。" },
+  "Zoom, drag and tilt freely. Tap a dot for details, or filter by category.": { zh: "可自由缩放、拖动和倾斜地图。点圆点查看详情，或按类别筛选。", ja: "自由にズーム・ドラッグ・傾けられます。点をタップすると詳細、カテゴリで絞り込みもできます。" },
   "Visit Filming Locations Seen on Netflix": { zh: "去网飞剧里的拍摄地看看", ja: "Netflix に出たロケ地へ行ってみよう" },
   "Jeju in Netflix Series": { zh: "网飞剧集里的济州", ja: "Netflix シリーズの中の済州" },
   "Jeju in K-Dramas": { zh: "韩剧里的济州", ja: "韓国ドラマの中の済州" },

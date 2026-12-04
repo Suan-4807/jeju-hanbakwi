@@ -171,3 +171,20 @@ body:has([data-page-theme="night"]) > nav a:not([aria-current="page"]) {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* 제주 탐험 지도의 장소 팝업 (components/visitor/JejuMap.tsx 가 DOM 으로 만든 것) */
+.maplibregl-popup .maplibregl-popup-content { padding: 0; overflow: hidden; border-radius: 12px; color: var(--color-ink); }
+.jeju-popup { color: var(--color-ink); }
+.jeju-popup .jeju-popup__photo { display: block; width: 100%; height: 140px; object-fit: cover; }
+.jeju-popup__body { padding: 12px 14px 10px; font-size: 13px; line-height: 1.45; }
+.jeju-popup__badge { display: inline-block; border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 700; color: #fff; }
+.jeju-popup__title { margin: 6px 0 0; font-size: 16px; font-weight: 800; }
+.jeju-popup__ko { margin: 0; color: #666; font-size: 12px; }
+.jeju-popup__work { margin: 4px 0 0; font-weight: 600; color: var(--color-primary-dark); }
+.jeju-popup__area { margin: 4px 0 0; color: #444; }
+.jeju-popup__desc { margin: 6px 0 0; }
+.jeju-popup__actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.jeju-popup__btn { border: 0; border-radius: 999px; background: var(--color-primary); padding: 6px 12px; font-size: 12px; font-weight: 700; color: #fff; text-decoration: none; cursor: pointer; }
+.jeju-popup__btn--ghost { background: #eee; color: var(--color-ink); }
+.jeju-popup__credit { margin: 8px 0 0; font-size: 10px; color: #777; }
+.jeju-popup__credit a { color: var(--color-secondary); text-decoration: underline; }

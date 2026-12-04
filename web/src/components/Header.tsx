@@ -20,6 +20,8 @@ function isActive(pathname: string, href: string) {
 
 export function Header() {
   const pathname = usePathname();
+  // 앱의 웹뷰 · 새 창에 지도만 띄우는 /embed/... 화면에는 메뉴를 그리지 않습니다.
+  if (pathname.startsWith("/embed")) return null;
 
   return (
     <>

@@ -93,7 +93,7 @@ function VisitorGuide({ data, initialFeature }: { data: VisitorData; initialFeat
               </p>
             )}
           </header>
-          {g.feature === "map" && <SceneMap places={g.data.places} onOpen={g.openPlace} />}
+          {g.feature === "map" && <SceneMap places={g.data.places} eateries={g.data.eateries} onOpen={g.openPlace} />}
           {g.feature === "menu" && <MenuSection dishes={g.data.dishes} eateries={g.data.eateries} />}
           {g.feature === "route" && <RouteSection route={g.route} />}
         </div>

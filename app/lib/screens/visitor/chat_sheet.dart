@@ -76,7 +76,7 @@ class _AskGyuliButtonState extends State<AskGyuliButton> with SingleTickerProvid
               child: AnimatedBuilder(
                 animation: _move,
                 builder: (_, child) => Transform.translate(offset: _offset(_move.value), child: child),
-                child: const Padding(padding: EdgeInsets.all(2), child: Tangerine(size: 84, full: true)),
+                child: const Padding(padding: EdgeInsets.all(2), child: Tangerine(size: 112, full: true)),
               ),
             ),
           ),

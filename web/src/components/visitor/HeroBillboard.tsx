@@ -37,7 +37,7 @@ export function HeroBillboard({ places, onOpen, onRoute }: Props) {
   return (
     <section
       aria-label="추천 촬영지 Featured filming location"
-      className="relative h-[56vh] min-h-[360px] w-full overflow-hidden bg-night md:h-[62vh] md:max-h-[600px]"
+      className="relative h-[600px] w-full overflow-hidden bg-night md:h-[62vh] md:min-h-[400px] md:max-h-[600px]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -62,13 +62,15 @@ export function HeroBillboard({ places, onOpen, onRoute }: Props) {
                 img.src = youtubeFrameUrl(id, 0);
               }
             }}
-            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${active ? "hero-zoom opacity-100" : "opacity-0"}`}
+            className={`absolute inset-x-0 top-0 aspect-video w-full object-cover md:inset-y-0 md:left-auto md:right-0 md:aspect-video md:h-full md:w-auto md:max-w-none transition-opacity duration-1000 ${active ? "hero-zoom opacity-100" : "opacity-0"}`}
           />
         );
       })}
       {/* 글이 잘 읽히게 왼쪽 · 아래를 어둡게, 맨 아래는 바탕색으로 이어지게 */}
-      <div className="absolute inset-0 bg-gradient-to-r from-night/90 via-night/40 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-night via-night/60 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-night/90 via-night/30 to-transparent md:hidden" />
+      {/* 넓은 화면: 사진(오른쪽, 원래 비율)의 왼쪽 끝이 바탕색으로 서서히 이어지게 */}
+      <div className="absolute inset-y-0 right-0 hidden aspect-video bg-gradient-to-r from-night from-0% via-night/60 via-30% to-transparent to-60% md:block" />
+      <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-night via-night/70 to-transparent md:h-1/2 md:via-night/60" />
 
       <div className="absolute inset-x-0 bottom-0 mx-auto w-full max-w-6xl px-4 pb-10 md:pb-14">
         <div key={current.id} className="max-w-xl space-y-3">

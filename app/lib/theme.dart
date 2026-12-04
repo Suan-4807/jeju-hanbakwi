@@ -63,6 +63,12 @@ ThemeData buildNightTheme(ThemeData base) {
       labelStyle: const TextStyle(fontFamily: 'Pretendard', fontSize: 14, color: AppColors.nightText),
     ),
     bottomSheetTheme: const BottomSheetThemeData(backgroundColor: AppColors.nightRaised),
+    // 언어 · 필터 팝업 메뉴: 바탕이 밝게 남으면 밝은 글자가 안 보이므로 어둡게 맞춥니다
+    popupMenuTheme: PopupMenuThemeData(
+      color: AppColors.nightRaised,
+      surfaceTintColor: Colors.transparent,
+      textStyle: const TextStyle(fontFamily: 'Pretendard', fontSize: 14, color: AppColors.nightText),
+    ),
     dividerColor: AppColors.nightLine,
   );
 }

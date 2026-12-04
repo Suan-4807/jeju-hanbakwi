@@ -155,7 +155,7 @@ function PlaceCard({
         onMouseEnter={startPreview}
         onMouseLeave={stopPreview}
         onBlur={stopPreview}
-        className="group relative transition-transform duration-200 hover:z-30 hover:-translate-y-2 hover:scale-140 focus-within:z-30 focus-within:-translate-y-2 focus-within:scale-140"
+        className="group relative transition-transform duration-200 hover:z-30 hover:-translate-y-2 hover:scale-130 focus-within:z-30 focus-within:-translate-y-2 focus-within:scale-130"
       >
         <button
           type="button"

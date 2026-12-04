@@ -265,6 +265,13 @@ export const DICT: Record<string, Tr> = {
   },
   "Google Maps transit": { zh: "Google 地图 公共交通路线", ja: "Google マップ 乗換案内" },
   "Naver Map app": { zh: "Naver 地图 App 路线", ja: "NAVER マップ アプリで道案内" },
+  "KakaoMap (Korean)": { zh: "KakaoMap（韩语）", ja: "カカオマップ（韓国語）" },
+  "KakaoMap app": { zh: "KakaoMap App 路线", ja: "カカオマップ アプリで道案内" },
+  "How to take a taxi": { zh: "出租车乘坐方法", ja: "タクシーの乗り方" },
+  "Show the Korean card on the right to the driver.": { zh: "请把右边的韩语卡片给司机看。", ja: "右の韓国語カードを運転手に見せてください。" },
+  "Airports, ports and terminals have taxi stands. Just take the next taxi in line.": { zh: "机场、港口和客运站都有出租车乘车点，坐排在最前面的车即可。", ja: "空港・港・ターミナルにはタクシー乗り場があります。並んでいる車に乗ればOKです。" },
+  "Taxis are scarce outside towns. Call one with the Kakao T app, or ask your hotel to call.": { zh: "市区以外出租车很少，请用 Kakao T 叫车，或请住宿帮忙叫车。", ja: "市街地の外ではタクシーが少ないです。Kakao T で呼ぶか、宿に呼んでもらってください。" },
+  "The fare runs on the meter. Pay the driver when you get off (card or cash).": { zh: "车费按计价器计算，下车时直接付给司机（刷卡或现金）。", ja: "料金はメーターで決まります。降りるときに運転手へ直接支払います（カード・現金）。" },
   "Naver Map web is in Korean only. For English, use Google Maps or the Naver Map app set to English (opens only if the app is installed).":
     {
       zh: "Naver 地图网页版只有韩文。需要中文时，请使用 Google 地图，或把 Naver 地图 App 的语言改为中文（手机上装有 App 时才能打开）。",

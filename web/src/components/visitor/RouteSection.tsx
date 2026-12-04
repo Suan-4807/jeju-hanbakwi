@@ -1,15 +1,15 @@
 "use client";
 
 // 길찾기: 도착지(촬영지)와 출발지를 고르면 거리 · 걷는 시간을 어림하고,
-// 구글 지도(영어) · 네이버 지도(웹은 한국어, 앱은 설정에 따라 영어)와 기사님께 보여 줄 한글 카드로 이어 줍니다.
-import { Footprints, BusFront, Globe, LocateFixed, MapPin, Ship, Smartphone } from "lucide-react";
+// 구글 지도(영어) · 네이버 지도 · 카카오맵(웹은 한국어, 앱은 설정에 따라 영어), 택시 안내와 기사님께 보여 줄 한글 카드로 이어 줍니다.
+import { Footprints, BusFront, Car, Globe, LocateFixed, MapPin, Ship, Smartphone } from "lucide-react";
 import { Bi, Tr } from "@/components/Bi";
 import { useT } from "@/hooks/useLang";
 import { driverText, ferryRideText, ferryText, walkText } from "@/lib/i18n";
 import { chipDark } from "@/components/ui";
 import type { useRoute } from "@/hooks/useRoute";
 import { VISITOR_COPY } from "@/lib/brand";
-import { googleTransitUrl, naverAppRouteUrl, naverWebSearchUrl } from "@/lib/map-links";
+import { googleTransitUrl, kakaoAppRouteUrl, kakaoWebRouteUrl, naverAppRouteUrl, naverWebSearchUrl } from "@/lib/map-links";
 import { showOf } from "@/lib/screen-places";
 import { START_POINTS } from "@/lib/visitor-sample";
 import { ActionButton } from "./LinkButton";
@@ -120,6 +120,14 @@ export function RouteSection({ route }: { route: ReturnType<typeof useRoute> }) 
             <Smartphone size={16} aria-hidden="true" />
             <Bi ko="네이버 지도 앱 길찾기" en="Naver Map app" />
           </ActionButton>
+          <ActionButton href={kakaoWebRouteUrl(target, start)}>
+            <MapPin size={16} aria-hidden="true" />
+            <Bi ko="카카오맵 길찾기" en="KakaoMap (Korean)" />
+          </ActionButton>
+          <ActionButton href={kakaoAppRouteUrl(target, start)} newTab={false}>
+            <Smartphone size={16} aria-hidden="true" />
+            <Bi ko="카카오맵 앱 길찾기" en="KakaoMap app" />
+          </ActionButton>
         </div>
         <p className="text-xs text-night-muted">
           <Bi
@@ -128,6 +136,18 @@ export function RouteSection({ route }: { route: ReturnType<typeof useRoute> }) 
             en="Naver Map web is in Korean only. For English, use Google Maps or the Naver Map app set to English (opens only if the app is installed)."
           />
         </p>
+        <div className="space-y-2 rounded-md bg-night p-4 text-sm">
+          <p className="flex items-center gap-1 font-bold">
+            <Car size={16} aria-hidden="true" />
+            <Bi ko="택시 타는 법" en="How to take a taxi" />
+          </p>
+          <ul className="list-disc space-y-1 pl-5 text-night-muted">
+            <li><Bi stacked ko="오른쪽 카드의 한글 문장을 기사님께 보여 주세요." en="Show the Korean card on the right to the driver." /></li>
+            <li><Bi stacked ko="공항 · 항구 · 터미널에는 택시 승강장이 있어요. 줄 서 있는 택시를 타면 됩니다." en="Airports, ports and terminals have taxi stands. Just take the next taxi in line." /></li>
+            <li><Bi stacked ko="도시 밖에서는 택시가 드물어요. 카카오 T 앱으로 부르거나 숙소에 호출을 부탁하세요." en="Taxis are scarce outside towns. Call one with the Kakao T app, or ask your hotel to call." /></li>
+            <li><Bi stacked ko="미터기로 요금이 나와요. 내릴 때 기사님께 직접 내면 됩니다(카드 · 현금)." en="The fare runs on the meter. Pay the driver when you get off (card or cash)." /></li>
+          </ul>
+        </div>
       </section>
 
       <ShowCard

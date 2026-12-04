@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { googleSearchUrl, googleTransitUrl, naverAppRouteUrl, naverFoodSearchUrl, naverWebSearchUrl } from "./map-links";
+import { kakaoAppRouteUrl, kakaoWebRouteUrl, googleSearchUrl, googleTransitUrl, naverAppRouteUrl, naverFoodSearchUrl, naverWebSearchUrl } from "./map-links";
 
 const goal = { ko: "가파도", lat: 33.17, lng: 126.272 };
 const airport = { ko: "제주국제공항", lat: 33.5066, lng: 126.4929 };
@@ -49,5 +49,26 @@ describe("구글 지도 (영어 화면)", () => {
 
   it("출발지가 없으면 origin 을 비워 현재 위치에서 출발", () => {
     expect(new URL(googleTransitUrl(goal)).searchParams.has("origin")).toBe(false);
+  });
+});
+
+describe("카카오맵 링크", () => {
+  it("웹: 출발지가 없으면 도착지 링크, 있으면 대중교통 길찾기 링크", () => {
+    expect(decodeURIComponent(kakaoWebRouteUrl(goal))).toBe("https://map.kakao.com/link/to/가파도,33.17,126.272");
+    const by = decodeURIComponent(kakaoWebRouteUrl(goal, airport));
+    expect(by).toContain("/link/by/traffic/제주국제공항,33.5066,126.4929/가파도,33.17,126.272");
+  });
+
+  it("이름 안의 쉼표 · 슬래시는 링크를 깨지 않게 뺀다", () => {
+    expect(decodeURIComponent(kakaoWebRouteUrl({ ko: "A,B/C", lat: 1, lng: 2 }))).toBe("https://map.kakao.com/link/to/A B C,1,2");
+  });
+
+  it("앱: kakaomap://route 에 도착지(ep)와 대중교통(by)을 담는다", () => {
+    const url = new URL(kakaoAppRouteUrl(goal, airport));
+    expect(url.protocol).toBe("kakaomap:");
+    expect(url.searchParams.get("ep")).toBe("33.17,126.272");
+    expect(url.searchParams.get("sp")).toBe("33.5066,126.4929");
+    expect(url.searchParams.get("by")).toBe("PUBLICTRANSIT");
+    expect(new URL(kakaoAppRouteUrl(goal)).searchParams.has("sp")).toBe(false);
   });
 });

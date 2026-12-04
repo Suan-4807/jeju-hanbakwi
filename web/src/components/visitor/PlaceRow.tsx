@@ -1,7 +1,7 @@
 "use client";
 
 // 가로로 넘기는 사진 줄 하나 (예: "K-드라마 속 제주").
-// 넘기는 법: 터치는 손가락으로, 마우스는 끌어서(드래그) · 트랙패드는 옆으로 밀어서 · 양옆 ◀ ▶ 버튼(넘길 것이 남았을 때만).
+// 넘기는 법: 터치는 손가락으로, 마우스는 끌어서(드래그) · 트랙패드는 옆으로 밀어서 · 제목 줄 오른쪽 ◀ ▶ 버튼.
 // 카드에 마우스를 올리면(넷플릭스처럼) 카드가 커지며 떠오르고, 아래에 버튼(상세 · 찜 · 길찾기)과 짧은 정보가 펼쳐지고,
 // 잠깐 머물면 사진 위에서 예고편이 소리 없이 미리 재생됩니다. 터치 화면에서는 이 효과 없이 눌러서 상세 창을 엽니다.
 // 썸네일은 그 장소 작품의 공식 예고편 장면입니다(lib/youtube.ts 의 trailerFrames). 예고편이 없으면 원래 사진.
@@ -81,9 +81,18 @@ export function PlaceRow({ title, titleEn, places, onOpen, onRoute }: Props) {
 
   return (
     <section aria-label={`${title} ${titleEn}`} className="space-y-2">
-      <h2 className="text-lg font-bold md:text-xl">
-        <Bi ko={title} en={titleEn} />
-      </h2>
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="text-lg font-bold md:text-xl">
+          <Bi ko={title} en={titleEn} />
+        </h2>
+        {/* 카드 위에 겹치지 않게 제목 줄 오른쪽 끝에 둡니다(넘길 곳이 없으면 흐리게) */}
+        {(edge.left || edge.right) && (
+          <div className="flex gap-2">
+            <SlideButton side="left" disabled={!edge.left} onClick={() => slide(-1)} />
+            <SlideButton side="right" disabled={!edge.right} onClick={() => slide(1)} />
+          </div>
+        )}
+      </div>
       <div className="relative">
         {/* 아래 여백(pb-40)은 카드 밑에 펼쳐지는 버튼 칸이 잘리지 않게 한 것이고, -mb-36 으로 다음 줄과의 간격은 그대로 둡니다 */}
         <ul
@@ -106,8 +115,6 @@ export function PlaceRow({ title, titleEn, places, onOpen, onRoute }: Props) {
             <PlaceCard key={place.id} place={place} frame={frames.get(place.id)} onOpen={onOpen} onRoute={onRoute} />
           ))}
         </ul>
-        {edge.left && <SlideButton side="left" onClick={() => slide(-1)} />}
-        {edge.right && <SlideButton side="right" onClick={() => slide(1)} />}
       </div>
     </section>
   );
@@ -248,16 +255,17 @@ function RoundButton({
   );
 }
 
-function SlideButton({ side, onClick }: { side: "left" | "right"; onClick: () => void }) {
+function SlideButton({ side, disabled, onClick }: { side: "left" | "right"; disabled: boolean; onClick: () => void }) {
   const Icon = side === "left" ? ChevronLeft : ChevronRight;
   return (
     <button
       type="button"
       onClick={onClick}
+      disabled={disabled}
       aria-label={side === "left" ? "이전 사진 Previous" : "다음 사진 Next"}
-      className={`absolute top-[calc(50%-4.5rem)] z-20 -translate-y-1/2 rounded-full bg-black/70 p-2 text-white shadow-lg ring-1 ring-white/30 hover:bg-primary ${side === "left" ? "left-0" : "right-0"}`}
+      className="rounded-full bg-white/15 p-1.5 text-white ring-1 ring-white/30 hover:bg-primary disabled:cursor-default disabled:opacity-30 disabled:hover:bg-white/15"
     >
-      <Icon size={24} aria-hidden="true" />
+      <Icon size={20} aria-hidden="true" />
     </button>
   );
 }

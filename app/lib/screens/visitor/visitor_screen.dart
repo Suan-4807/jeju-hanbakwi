@@ -3,6 +3,8 @@
 // 데이터는 서버(api)의 /visitor/... 에서 받고, 꺼져 있으면 오류 안내와 다시 시도 버튼을 보여 줍니다.
 import 'package:flutter/material.dart';
 
+import '../../controllers/lang_controller.dart';
+import '../../widgets/lang_button.dart';
 import '../../app_scope.dart';
 import '../../brand.dart';
 import '../../controllers/chat_controller.dart';
@@ -75,10 +77,10 @@ class _VisitorScreenState extends State<VisitorScreen> {
               listenable: _controller,
               builder: (context, _) {
                 final c = _controller;
-                if (c.loading) return const LoadingView(message: '불러오는 중 · Loading…');
+                if (c.loading) return LoadingView(message: bi(context, '불러오는 중 ·', 'Loading…'));
                 if (c.error != null) return ErrorView(message: c.error!, onRetry: c.load);
                 if (c.places.isEmpty && c.totalDishes == 0) {
-                  return const EmptyView(message: '아직 준비된 여행 정보가 없어요. · No travel info yet.', icon: Icons.luggage_outlined);
+                  return EmptyView(message: bi(context, '아직 준비된 여행 정보가 없어요. ·', 'No travel info yet.'), icon: Icons.luggage_outlined);
                 }
                 return RefreshIndicator(
                   onRefresh: c.load,
@@ -88,8 +90,14 @@ class _VisitorScreenState extends State<VisitorScreen> {
                       controller: _scroll,
                       padding: const EdgeInsets.fromLTRB(16, 16, 16, 112), // 아래 귤이 버튼에 가리지 않게
                       children: [
-                        const Text(VisitorCopy.badge, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary)),
-                        const SizedBox(height: 10),
+                        // 맨 위 줄: 과제 표시와 오른쪽 위 언어 단추
+                        Row(children: [
+                          Expanded(
+                            child: Text(bi(context, '${VisitorCopy.badge.$1} ·', VisitorCopy.badge.$2), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                          ),
+                          const LangButton(color: AppColors.nightText),
+                        ]),
+                        const SizedBox(height: 4),
                         _FeatureChips(value: c.feature, onChanged: (f) {
                           c.setFeature(f);
                           if (_scroll.hasClients) _scroll.jumpTo(0);
@@ -130,7 +138,7 @@ class _FeatureChips extends StatelessWidget {
         for (final f in VisitorFeature.values)
           NightChip(
             icon: _icons[f.index],
-            label: '${VisitorCopy.features[f.index].$1} ${VisitorCopy.features[f.index].$2}',
+            label: bi(context, VisitorCopy.features[f.index].$1, VisitorCopy.features[f.index].$2),
             selected: value == f,
             onTap: () => onChanged(f),
           ),

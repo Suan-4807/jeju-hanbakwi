@@ -2,6 +2,8 @@
 // 구글 지도(영어) · 네이버 지도(한국어) · 네이버 지도 앱과 기사님께 보여 줄 한글 카드로 이어 줍니다.
 import 'package:flutter/material.dart';
 
+import '../../controllers/lang_controller.dart';
+import '../../i18n.dart';
 import '../../brand.dart';
 import '../../controllers/visitor_controller.dart';
 import '../../theme.dart';
@@ -33,7 +35,7 @@ class RouteView extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('도착지 · To', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.nightMuted)),
+                Text(bi(context, '도착지 ·', 'To'), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.nightMuted)),
                 DropdownButton<String>(
                   value: goal.id,
                   isExpanded: true,
@@ -41,19 +43,19 @@ class RouteView extends StatelessWidget {
                   onChanged: (id) => id == null ? null : c.setGoal(id),
                   items: [
                     for (final p in c.places)
-                      DropdownMenuItem(value: p.id, child: Text('${p.ko} (${p.en}) · ${p.showKo}', overflow: TextOverflow.ellipsis)),
+                      DropdownMenuItem(value: p.id, child: Text('${p.ko} (${tr(context, p.en)}) · ${p.showKo}', overflow: TextOverflow.ellipsis)),
                   ],
                 ),
                 const SizedBox(height: 12),
-                const Text('출발지 · From', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.nightMuted)),
+                Text(bi(context, '출발지 ·', 'From'), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.nightMuted)),
                 const SizedBox(height: 6),
                 Wrap(spacing: 6, runSpacing: 6, children: [
                   for (var i = 0; i < startPoints.length; i++)
-                    NightChip(label: '${startPoints[i].ko} (${startPoints[i].en})', selected: c.startIndex == i, onTap: () => c.setStart(i)),
+                    NightChip(label: '${startPoints[i].ko} (${tr(context, startPoints[i].en)})', selected: c.startIndex == i, onTap: () => c.setStart(i)),
                 ]),
                 const SizedBox(height: 14),
-                Text('${start.ko} (${start.en}) → ${target.ko} (${target.en})'),
-                Text('직선 Straight-line distance ${advice.km}km', style: const TextStyle(fontWeight: FontWeight.w700)),
+                Text('${start.ko} (${tr(context, start.en)}) → ${target.ko} (${tr(context, target.en)})'),
+                Text('${bi(context, '직선', 'Straight-line distance')} ${advice.km}km', style: const TextStyle(fontWeight: FontWeight.w700)),
                 const SizedBox(height: 6),
                 Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Icon(advice.walkable ? Icons.directions_walk : Icons.directions_bus,
@@ -61,7 +63,7 @@ class RouteView extends StatelessWidget {
                   const SizedBox(width: 6),
                   Expanded(
                     child: advice.walkable
-                        ? BiText('걸어서 약 ${advice.walkMin}분 — 걸어갈 만해요', 'About ${advice.walkMin} min on foot — walkable')
+                        ? BiText('걸어서 약 ${advice.walkMin}분 — 걸어갈 만해요', walkText(advice.walkMin, LangScope.langOf(context)))
                         : const BiText('걸어가기엔 멀어요 — 버스나 택시를 타세요', 'Too far to walk — take a bus or taxi'),
                   ),
                 ]),
@@ -73,7 +75,7 @@ class RouteView extends StatelessWidget {
                     Expanded(
                       child: BiText(
                         '${goal.ko}는 섬이라 ${goal.ferryKo}에서 배를 타요. 배 시간은 미리 확인하세요.',
-                        '${goal.en} is an island — take the ferry from ${goal.ferryEn ?? goal.ferryKo}. Check ferry times in advance.',
+                        ferryText(tr(context, goal.en), tr(context, goal.ferryEn ?? goal.ferryKo ?? ''), LangScope.langOf(context)),
                       ),
                     ),
                   ]),
@@ -86,9 +88,9 @@ class RouteView extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 Wrap(spacing: 8, runSpacing: 8, children: [
-                  LinkButton(url: googleTransitUrl(target, start), icon: Icons.public, label: '구글 지도 대중교통 Google Maps transit (English)', primary: true),
-                  LinkButton(url: naverSearchUrl(goal.ko), icon: Icons.place_outlined, label: '네이버 지도 Naver Map (한국어)'),
-                  LinkButton(url: naverAppRouteUrl(target, start), icon: Icons.smartphone, label: '네이버 지도 앱 Naver Map app'),
+                  LinkButton(url: googleTransitUrl(target, start), icon: Icons.public, label: bi(context, '구글 지도 대중교통', 'Google Maps transit'), primary: true),
+                  LinkButton(url: naverSearchUrl(goal.ko), icon: Icons.place_outlined, label: bi(context, '네이버 지도', 'Naver Map (Korean)')),
+                  LinkButton(url: naverAppRouteUrl(target, start), icon: Icons.smartphone, label: bi(context, '네이버 지도 앱', 'Naver Map app')),
                 ]),
               ],
             ),
@@ -99,9 +101,9 @@ class RouteView extends StatelessWidget {
           koBig: target.ko,
           koLine: goal.hasFerry ? '(${goal.ko} 가는 배를 타려고 해요)' : '(${goal.area})',
           enLines: [
-            'Please take me to ${target.en}.',
-            goal.hasFerry ? "(I'm taking the ferry to ${goal.en}.)" : '(${goal.areaEn})',
-            if (!goal.hasFerry && goal.zh != null) goal.zh!,
+            driverText(tr(context, target.en), LangScope.langOf(context)),
+            goal.hasFerry ? ferryRideText(tr(context, goal.en), LangScope.langOf(context)) : '(${goal.areaEn})',
+            if (!goal.hasFerry && goal.zh != null && LangScope.langOf(context) == AppLang.en) goal.zh!,
           ],
         ),
       ],

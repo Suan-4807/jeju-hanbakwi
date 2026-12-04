@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart' hide Path; // 그림용 Path(dart:ui)와 이름이 겹침
 
+import '../../controllers/lang_controller.dart';
 import '../../brand.dart';
 import '../../controllers/visitor_controller.dart';
 import '../../models/visitor.dart';
@@ -111,7 +112,7 @@ class _PlaceChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ActionChip(
         avatar: FlagMark(color: flagColorOf(place.showKind), size: 14),
-        label: Text('${place.ko} ${place.en}', style: const TextStyle(fontSize: 12)),
+        label: Text(bi(context, place.ko, place.en), style: const TextStyle(fontSize: 12)),
         onPressed: onTap,
       );
 }

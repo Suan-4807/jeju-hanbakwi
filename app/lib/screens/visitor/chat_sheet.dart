@@ -3,6 +3,7 @@
 // 서버(POST /visitor/chat)만 부르고, Gemini 키는 서버에만 있습니다.
 import 'package:flutter/material.dart';
 
+import '../../controllers/lang_controller.dart';
 import '../../brand.dart';
 import '../../chat.dart';
 import '../../controllers/chat_controller.dart';
@@ -38,7 +39,7 @@ class AskGyuliButton extends StatelessWidget {
                 children: [
                   Text(ChatCopy.open.$1,
                       style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.nightText)),
-                  Text(ChatCopy.open.$2, style: const TextStyle(fontSize: 11, color: AppColors.nightMuted)),
+                  Text(tr(context, ChatCopy.open.$2), style: const TextStyle(fontSize: 11, color: AppColors.nightMuted)),
                 ],
               ),
             ],
@@ -144,8 +145,8 @@ class _Header extends StatelessWidget {
       child: Row(children: [
         const Tangerine(size: 40),
         const SizedBox(width: 8),
-        const Expanded(
-          child: Text(ChatCopy.name, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: Colors.white)),
+        Expanded(
+          child: Text(bi(context, '귤이', 'Gyul-i'), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: Colors.white)),
         ),
         IconButton(onPressed: onClose, tooltip: ChatCopy.close, icon: const Icon(Icons.close, color: Colors.white)),
       ]),
@@ -179,7 +180,7 @@ class _QuickQuestions extends StatelessWidget {
                   shape: const StadiumBorder(),
                   textStyle: const TextStyle(fontSize: 12),
                 ),
-                child: Text('${q.$1} ${q.$2}'),
+                child: Text(bi(context, q.$1, q.$2)),
               ),
             ),
         ],
@@ -208,7 +209,7 @@ class _InputBar extends StatelessWidget {
             onSubmitted: sending ? null : onSubmit,
             style: const TextStyle(color: AppColors.nightText, fontSize: 14),
             decoration: InputDecoration(
-              hintText: ChatCopy.placeholder,
+              hintText: trJoined(context, ChatCopy.placeholder),
               hintStyle: const TextStyle(color: AppColors.nightMuted),
               counterText: '',
               isDense: true,
@@ -374,10 +375,10 @@ class _PhraseCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(8),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Text(ChatCopy.phrase, style: TextStyle(fontSize: 11, color: AppColors.nightMuted)),
+        Text(trJoined(context, ChatCopy.phrase), style: const TextStyle(fontSize: 11, color: AppColors.nightMuted)),
         const SizedBox(height: 4),
         Text(phrase.ko, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.nightText)),
-        Text(phrase.en, style: const TextStyle(fontSize: 12, color: AppColors.nightMuted)),
+        Text(tr(context, phrase.en), style: const TextStyle(fontSize: 12, color: AppColors.nightMuted)),
       ]),
     );
   }

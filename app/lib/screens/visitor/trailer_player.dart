@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
+import '../../controllers/lang_controller.dart';
 import '../../theme.dart';
 import '../../visitor.dart';
 import 'visitor_widgets.dart';
@@ -49,7 +50,7 @@ class _TrailerPlayerState extends State<TrailerPlayer> {
         ),
       ),
       const SizedBox(height: 8),
-      LinkButton(url: youtubeWatchUrl(widget.youtubeId), icon: Icons.open_in_new, label: '유튜브에서 보기 Watch on YouTube'),
+      LinkButton(url: youtubeWatchUrl(widget.youtubeId), icon: Icons.open_in_new, label: bi(context, '유튜브에서 보기', 'Watch on YouTube')),
     ]);
   }
 }

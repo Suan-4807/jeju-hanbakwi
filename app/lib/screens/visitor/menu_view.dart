@@ -1,6 +1,8 @@
 // 메뉴 읽기: 체크리스트(할랄 · 비건 · 맵기 · 알레르기 · 취향)로 음식을 거르고, 누르면 음식 설명과 먹을 곳이 올라옵니다.
 import 'package:flutter/material.dart';
 
+import '../../controllers/lang_controller.dart';
+import '../../i18n.dart';
 import '../../brand.dart';
 import '../../controllers/visitor_controller.dart';
 import '../../models/visitor.dart';
@@ -84,20 +86,20 @@ class _Checklist extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            group('식사 조건 · Diet', [
-              NightChip(label: '할랄 친화 Halal-friendly', selected: p.halal, onTap: c.toggleHalal),
-              NightChip(label: '비건 Vegan', selected: p.vegan, onTap: c.toggleVegan),
-              NightChip(label: '안 매운 것 Not spicy', icon: Icons.local_fire_department, selected: p.noSpicy, onTap: c.toggleNoSpicy),
+            group(bi(context, '식사 조건 ·', 'Diet'), [
+              NightChip(label: bi(context, '할랄 친화', 'Halal-friendly'), selected: p.halal, onTap: c.toggleHalal),
+              NightChip(label: bi(context, '비건', 'Vegan'), selected: p.vegan, onTap: c.toggleVegan),
+              NightChip(label: bi(context, '안 매운 것', 'Not spicy'), icon: Icons.local_fire_department, selected: p.noSpicy, onTap: c.toggleNoSpicy),
             ]),
-            group('빼고 싶은 재료 · Avoid (allergy)', [
+            group(bi(context, '빼고 싶은 재료 ·', 'Avoid (allergy)'), [
               for (final e in allergenLabels.entries)
-                NightChip(label: '${e.value.ko} ${e.value.en}', selected: p.avoid.contains(e.key), onTap: () => c.toggleAllergen(e.key)),
+                NightChip(label: bi(context, e.value.ko, e.value.en), selected: p.avoid.contains(e.key), onTap: () => c.toggleAllergen(e.key)),
             ]),
-            group('먹고 싶은 것 · I feel like', [
+            group(bi(context, '먹고 싶은 것 ·', 'I feel like'), [
               for (final e in tasteLabels.entries)
-                NightChip(label: '${e.value.ko} ${e.value.en}', selected: p.tastes.contains(e.key), onTap: () => c.toggleTaste(e.key)),
+                NightChip(label: bi(context, e.value.ko, e.value.en), selected: p.tastes.contains(e.key), onTap: () => c.toggleTaste(e.key)),
             ]),
-            TextButton.icon(onPressed: c.resetPrefs, icon: const Icon(Icons.refresh, size: 18), label: const Text('모두 풀기 Reset')),
+            TextButton.icon(onPressed: c.resetPrefs, icon: const Icon(Icons.refresh, size: 18), label: Text(bi(context, '모두 풀기', 'Reset'))),
           ],
         ),
       ),
@@ -139,12 +141,12 @@ class DishDetail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cautions = <String>[
-      if (dish.pork) '돼지고기 Pork',
-      if (dish.otherMeat) '고기 Meat',
-      if (dish.cookingWine) '맛술 Cooking wine',
-      if (dish.spicy == 1) '조금 매움 A little spicy',
-      if (dish.spicy == 2) '매움 Spicy',
-      for (final a in dish.allergens) '${allergenLabels[a]?.ko ?? a} ${allergenLabels[a]?.en ?? ''}',
+      if (dish.pork) bi(context, '돼지고기', 'Pork'),
+      if (dish.otherMeat) bi(context, '고기', 'Meat'),
+      if (dish.cookingWine) bi(context, '맛술', 'Cooking wine'),
+      if (dish.spicy == 1) bi(context, '조금 매움', 'Mild'),
+      if (dish.spicy == 2) bi(context, '매움', 'Spicy'),
+      for (final a in dish.allergens) bi(context, allergenLabels[a]?.ko ?? a, allergenLabels[a]?.en ?? ''),
     ];
     return DraggableScrollableSheet(
       expand: false,
@@ -156,7 +158,7 @@ class DishDetail extends StatelessWidget {
         children: [
           Align(
             alignment: Alignment.topRight,
-            child: IconButton(tooltip: '닫기 Close', onPressed: () => Navigator.of(context).pop(), icon: const Icon(Icons.close)),
+            child: IconButton(tooltip: bi(context, '닫기', 'Close'), onPressed: () => Navigator.of(context).pop(), icon: const Icon(Icons.close)),
           ),
           ClipRRect(
             borderRadius: BorderRadius.circular(AppRadius.card),
@@ -166,7 +168,8 @@ class DishDetail extends StatelessWidget {
           PhotoCredit(dish.imageCredit),
           const SizedBox(height: 12),
           Text(dish.ko, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800)),
-          Text('${dish.roman} · ${dish.en}${dish.zh.isEmpty ? '' : ' · ${dish.zh}'}', style: const TextStyle(color: AppColors.nightMuted)),
+          // 영어를 고른 사람에게는 DB 의 중국어 이름도 함께 (중국어 · 일본어를 고르면 그 언어 이름만)
+          Text('${dish.roman} · ${tr(context, dish.en)}${dish.zh.isEmpty || LangScope.langOf(context) != AppLang.en ? '' : ' · ${dish.zh}'}', style: const TextStyle(color: AppColors.nightMuted)),
           if (dish.wrong != null)
             Text('메뉴판에 "${dish.wrong}" 로 적혀 있기도 해요 · Sometimes mistranslated as "${dish.wrong}"',
                 style: const TextStyle(fontSize: 12, color: AppColors.primary)),
@@ -174,8 +177,8 @@ class DishDetail extends StatelessWidget {
           BiText(dish.about, dish.aboutEn),
           const SizedBox(height: 12),
           Wrap(spacing: 6, runSpacing: 6, children: [
-            if (dish.vegan) const Chip(label: Text('비건 Vegan')),
-            if (isHalalFriendly(dish)) const Chip(label: Text('할랄 친화 Halal-friendly')),
+            if (dish.vegan) Chip(label: Text(bi(context, '비건', 'Vegan'))),
+            if (isHalalFriendly(dish)) Chip(label: Text(bi(context, '할랄 친화', 'Halal-friendly'))),
             for (final c in cautions) Chip(label: Text(c), avatar: const Icon(Icons.warning_amber, size: 16, color: AppColors.primary)),
           ]),
           const SizedBox(height: 20),
@@ -187,8 +190,8 @@ class DishDetail extends StatelessWidget {
             for (final e in eateries) _EateryCard(eatery: e, dishId: dish.id),
           const SizedBox(height: 8),
           Wrap(spacing: 8, runSpacing: 8, children: [
-            LinkButton(url: googleSearchUrl('${dish.en} Jeju'), icon: Icons.public, label: '구글 지도 Google Maps (English)'),
-            LinkButton(url: naverSearchUrl('제주 ${dish.ko}'), icon: Icons.place_outlined, label: '네이버 지도 Naver Map (한국어)'),
+            LinkButton(url: googleSearchUrl('${dish.en} Jeju'), icon: Icons.public, label: bi(context, '구글 지도', 'Google Maps (English)')),
+            LinkButton(url: naverSearchUrl('제주 ${dish.ko}'), icon: Icons.place_outlined, label: bi(context, '네이버 지도', 'Naver Map (Korean)')),
           ]),
         ],
       ),
@@ -212,17 +215,17 @@ class _EateryCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             BiText(eatery.ko, eatery.en, style: const TextStyle(fontWeight: FontWeight.w700)),
-            Text('${kind?.ko ?? eatery.kind} ${kind?.en ?? ''} · ${eatery.area} ${eatery.areaEn}',
+            Text('${kind?.ko ?? eatery.kind} ${tr(context, kind?.en ?? '')} · ${eatery.area} ${eatery.areaEn}',
                 style: const TextStyle(fontSize: 12, color: AppColors.nightMuted)),
             if (needsMenuCheck(eatery, dishId))
-              const Text('메뉴 확인 필요 · Check the menu first', style: TextStyle(fontSize: 12, color: AppColors.primary)),
+              Text(bi(context, '메뉴 확인 필요 ·', 'Check the menu first'), style: TextStyle(fontSize: 12, color: AppColors.primary)),
             if (eatery.note.isNotEmpty) ...[
               const SizedBox(height: 6),
               BiText(eatery.note, eatery.noteEn, style: const TextStyle(fontSize: 13)),
             ],
             const SizedBox(height: 8),
             Wrap(spacing: 8, runSpacing: 8, children: [
-              LinkButton(url: googleSearchUrl('${eatery.en} Jeju'), icon: Icons.public, label: 'Google Maps'),
+              LinkButton(url: googleSearchUrl('${eatery.en} Jeju'), icon: Icons.public, label: tr(context, 'Google Maps')),
               LinkButton(url: naverSearchUrl(eatery.ko), icon: Icons.place_outlined, label: '네이버 지도'),
             ]),
           ],

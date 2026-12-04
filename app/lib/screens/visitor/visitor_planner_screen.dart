@@ -2,6 +2,9 @@
 // 촬영지 · 음식 카드는 /visitor 데이터로 그리고, 촬영지를 누르면 상세 창(예고편 바로 재생)이 열립니다.
 import 'package:flutter/material.dart';
 
+import '../../controllers/lang_controller.dart';
+import '../../i18n.dart';
+import '../../widgets/lang_button.dart';
 import '../../app_scope.dart';
 import '../../brand.dart';
 import '../../controllers/visitor_controller.dart';
@@ -56,6 +59,7 @@ class _VisitorPlannerScreenState extends State<VisitorPlannerScreen> {
             foregroundColor: AppColors.nightText,
             title: const Text(PlannerCopy.navLabel),
             actions: [
+              const LangButton(), // 오른쪽 위 언어 단추
               // 내 AI 키 · 사용량을 넣고 보는 설정 화면 (하루 무료 3번을 다 쓴 뒤 내 키로 AI 일정)
               IconButton(
                 tooltip: '설정',
@@ -68,14 +72,14 @@ class _VisitorPlannerScreenState extends State<VisitorPlannerScreen> {
             child: ListenableBuilder(
               listenable: Listenable.merge([_data, _planner]),
               builder: (context, _) {
-                if (_data.loading) return const LoadingView(message: '불러오는 중 · Loading…');
+                if (_data.loading) return LoadingView(message: bi(context, '불러오는 중 ·', 'Loading…'));
                 if (_data.error != null) return ErrorView(message: _data.error!, onRetry: _data.load);
                 return CenteredBody(
                   maxWidth: 960,
                   child: ListView(
                     padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
                     children: [
-                      const Text(VisitorCopy.badge, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                      Text(bi(context, '${VisitorCopy.badge.$1} ·', VisitorCopy.badge.$2), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary)),
                       const SizedBox(height: 10),
                       const BiTitle(PlannerCopy.title),
                       const SizedBox(height: 6),
@@ -105,7 +109,7 @@ class _VisitorPlannerScreenState extends State<VisitorPlannerScreen> {
           const SizedBox(height: 8),
           Wrap(spacing: 8, children: [
             for (final d in planDays)
-              NightChip(label: '$d일 · $d day${d > 1 ? 's' : ''}', selected: p.days == d, onTap: () => p.setDays(d)),
+              NightChip(label: '$d일 · ${dayText(d, LangScope.langOf(context))}', selected: p.days == d, onTap: () => p.setDays(d)),
           ]),
           const SizedBox(height: 14),
           BiText(PlannerCopy.wish.$1, PlannerCopy.wish.$2, style: const TextStyle(fontWeight: FontWeight.w700)),
@@ -116,18 +120,18 @@ class _VisitorPlannerScreenState extends State<VisitorPlannerScreen> {
             maxLines: 2,
             onChanged: p.setMessage,
             style: const TextStyle(fontSize: 14, color: AppColors.nightText),
-            decoration: const InputDecoration(
-              hintText: PlannerCopy.wishHint,
-              hintStyle: TextStyle(fontSize: 13, color: AppColors.nightMuted),
+            decoration: InputDecoration(
+              hintText: trJoined(context, PlannerCopy.wishHint),
+              hintStyle: const TextStyle(fontSize: 13, color: AppColors.nightMuted),
               filled: true,
               fillColor: AppColors.night, // 어두운 화면에 맞게(기본 입력 칸은 흰색)
-              border: OutlineInputBorder(),
+              border: const OutlineInputBorder(),
             ),
           ),
           Wrap(spacing: 6, runSpacing: 6, children: [
             for (final ex in planExamples)
               ActionChip(
-                label: Text('${ex.$1} ${ex.$2}', style: const TextStyle(fontSize: 12)),
+                label: Text(bi(context, ex.$1, ex.$2), style: const TextStyle(fontSize: 12)),
                 onPressed: () {
                   p.addExample(ex.$1);
                   _message.text = p.message;
@@ -140,7 +144,7 @@ class _VisitorPlannerScreenState extends State<VisitorPlannerScreen> {
             icon: p.loading
                 ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
                 : const Icon(Icons.auto_awesome),
-            label: Text(p.loading ? PlannerCopy.planning : PlannerCopy.submit),
+            label: Text(p.loading ? trJoined(context, PlannerCopy.planning) : trJoined(context, PlannerCopy.submit)),
           ),
         ]),
       ),
@@ -160,7 +164,7 @@ class _VisitorPlannerScreenState extends State<VisitorPlannerScreen> {
       if (plan.isRule)
         Align(
           alignment: Alignment.centerLeft,
-          child: Chip(label: Text(PlannerCopy.rule), backgroundColor: AppColors.secondary),
+          child: Chip(label: Text(trJoined(context, PlannerCopy.rule)), backgroundColor: AppColors.secondary),
         ),
       if (plan.summaryKo.isNotEmpty || plan.summaryEn.isNotEmpty) BiText(plan.summaryKo, plan.summaryEn),
       if (plan.isRule) ...[
@@ -191,15 +195,15 @@ class _DayCard extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('${day.day}일째 · Day ${day.day}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+          Text('${day.day}일째 · ${dayLabel(day.day, LangScope.langOf(context))}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
           const SizedBox(height: 8),
-          for (final row in rows) _row(row),
+          for (final row in rows) _row(context, row),
         ]),
       ),
     );
   }
 
-  Widget _row(PlanRow row) {
+  Widget _row(BuildContext context, PlanRow row) {
     final time = planTimeLabels[row.item.time] ?? (row.item.time, row.item.time);
     final place = row.place;
     final dish = row.dish;
@@ -208,7 +212,7 @@ class _DayCard extends StatelessWidget {
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         SizedBox(
           width: 64,
-          child: Text('${time.$1}\n${time.$2}', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary)),
+          child: Text('${time.$1}\n${tr(context, time.$2)}', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary)),
         ),
         ClipRRect(
           borderRadius: BorderRadius.circular(8),
@@ -220,9 +224,9 @@ class _DayCard extends StatelessWidget {
         const SizedBox(width: 10),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('${place?.ko ?? dish?.ko} ${place?.en ?? dish?.en}', style: const TextStyle(fontWeight: FontWeight.w700)),
+            Text(bi(context, place?.ko ?? dish?.ko ?? '', place?.en ?? dish?.en ?? ''), style: const TextStyle(fontWeight: FontWeight.w700)),
             if (place != null)
-              Text('${place.showKo} · ${place.showEn}', style: const TextStyle(fontSize: 12, color: AppColors.primary)),
+              Text('${place.showKo} · ${tr(context, place.showEn)}', style: const TextStyle(fontSize: 12, color: AppColors.primary)),
             if (row.item.noteKo.isNotEmpty || row.item.noteEn.isNotEmpty)
               BiText(row.item.noteKo, row.item.noteEn, style: const TextStyle(fontSize: 12, color: AppColors.nightMuted)),
           ]),

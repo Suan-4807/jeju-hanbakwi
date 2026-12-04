@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../controllers/lang_controller.dart';
 import '../../models/visitor.dart';
 import '../../theme.dart';
 
@@ -20,7 +21,7 @@ class BiText extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(ko, style: s),
-        Text(en, style: s.copyWith(fontSize: (s.fontSize ?? 14) * 0.8, color: AppColors.nightMuted, fontWeight: FontWeight.w400)),
+        Text(tr(context, en), style: s.copyWith(fontSize: (s.fontSize ?? 14) * 0.8, color: AppColors.nightMuted, fontWeight: FontWeight.w400)),
       ],
     );
   }
@@ -74,7 +75,7 @@ class PhotoCredit extends StatelessWidget {
     final c = splitCredit(credit);
     if (c.author.isEmpty) return const SizedBox.shrink();
     return Text(
-      '사진 Photo: ${c.author}${c.license.isEmpty ? '' : ' · ${c.license}'} (Wikimedia Commons)',
+      '${bi(context, '사진', 'Photo')}: ${c.author}${c.license.isEmpty ? '' : ' · ${c.license}'} (Wikimedia Commons)',
       style: const TextStyle(fontSize: 11, color: AppColors.nightMuted),
     );
   }
@@ -94,7 +95,7 @@ class LinkButton extends StatelessWidget {
       final ok = await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication).catchError((_) => false);
       if (!ok && context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('열 수 없어요. 앱이 설치돼 있는지 확인해 주세요. · Could not open. Check the app is installed.')),
+          SnackBar(content: Text(bi(context, '열 수 없어요. 앱이 설치돼 있는지 확인해 주세요. ·', 'Could not open. Check that the app is installed.'))),
         );
       }
     }

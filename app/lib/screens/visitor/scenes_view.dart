@@ -1,6 +1,8 @@
 // 드라마·영화 속 제주: 넷플릭스 · K-드라마 · 영화 줄을 가로로 넘기고, 누르면 아래에서 상세가 올라옵니다.
 import 'package:flutter/material.dart';
 
+import '../../controllers/lang_controller.dart';
+import '../../i18n.dart';
 import '../../brand.dart';
 import '../../controllers/visitor_controller.dart';
 import '../../models/visitor.dart';
@@ -140,7 +142,7 @@ class PlaceDetail extends StatelessWidget {
           Align(
             alignment: Alignment.topRight,
             child: IconButton(
-              tooltip: '닫기 Close',
+              tooltip: bi(context, '닫기', 'Close'),
               onPressed: () => Navigator.of(context).pop(),
               icon: const Icon(Icons.close),
             ),
@@ -157,10 +159,10 @@ class PlaceDetail extends StatelessWidget {
           const SizedBox(height: 4),
           PhotoCredit(place.imageCredit),
           const SizedBox(height: 12),
-          Text('${place.showKo} · ${place.showEn}', style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.w700)),
+          Text('${place.showKo} · ${tr(context, place.showEn)}', style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.w700)),
           const SizedBox(height: 4),
           BiText(place.ko, place.en, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
-          if (place.zh != null) Text(place.zh!, style: const TextStyle(color: AppColors.nightMuted)),
+          if (place.zh != null && LangScope.langOf(context) == AppLang.en) Text(place.zh!, style: const TextStyle(color: AppColors.nightMuted)),
           const SizedBox(height: 4),
           Text('${place.area} · ${place.areaEn}', style: const TextStyle(color: AppColors.nightMuted, fontSize: 13)),
           const SizedBox(height: 12),
@@ -171,19 +173,19 @@ class PlaceDetail extends StatelessWidget {
               const Icon(Icons.directions_boat_outlined, size: 18),
               const SizedBox(width: 6),
               Expanded(
-                child: BiText('섬이라 ${place.ferryKo}에서 배를 타요.', 'An island — take the ferry from ${place.ferryEn ?? place.ferryKo}.'),
+                child: BiText('섬이라 ${place.ferryKo}에서 배를 타요.', ferryText(tr(context, place.en), tr(context, place.ferryEn ?? place.ferryKo ?? ''), LangScope.langOf(context))),
               ),
             ]),
           ],
           const SizedBox(height: 16),
           Wrap(spacing: 8, runSpacing: 8, children: [
-            FilledButton.icon(onPressed: onRoute, icon: const Icon(Icons.directions), label: const Text('여기로 길찾기 Directions')),
-            LinkButton(url: googleSearchUrl('${target.en} Jeju'), icon: Icons.public, label: '구글 지도 Google Maps (English)'),
-            LinkButton(url: naverSearchUrl(place.ko), icon: Icons.place_outlined, label: '네이버 지도 Naver Map (한국어)'),
+            FilledButton.icon(onPressed: onRoute, icon: const Icon(Icons.directions), label: Text(bi(context, '여기로 길찾기', 'Directions'))),
+            LinkButton(url: googleSearchUrl('${target.en} Jeju'), icon: Icons.public, label: bi(context, '구글 지도', 'Google Maps (English)')),
+            LinkButton(url: naverSearchUrl(place.ko), icon: Icons.place_outlined, label: bi(context, '네이버 지도', 'Naver Map (Korean)')),
           ]),
           if (place.sourceUrl.isNotEmpty) ...[
             const SizedBox(height: 12),
-            Text('촬영지 출처 Source: ${place.sourceLabel}', style: const TextStyle(fontSize: 11, color: AppColors.nightMuted)),
+            Text('${bi(context, '촬영지 출처', 'Source')}: ${place.sourceLabel}', style: const TextStyle(fontSize: 11, color: AppColors.nightMuted)),
           ],
         ],
       ),

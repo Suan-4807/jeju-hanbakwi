@@ -5,6 +5,7 @@ import 'api/api_client.dart';
 import 'app.dart';
 import 'auth/ai_key_store.dart';
 import 'auth/auth_service.dart';
+import 'controllers/lang_controller.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -20,10 +21,14 @@ Future<void> main() async {
   final aiKey = AiKeyStore(SecureKeyVault());
   await aiKey.load();
 
+  // 2-1) 고른 언어(영어 · 중국어 · 일본어)를 기기 저장소에서 꺼냅니다(없으면 영어).
+  final lang = LangController(const SecureKeyVault(name: 'jeju_hanbakwi_lang'));
+  await lang.load();
+
   // 3) API 클라이언트. 요청마다 로그인 토큰을, 일정 요청에는 내 AI 키를 꺼내 붙입니다.
   final api = ApiClient(tokenProvider: () => auth.accessToken, aiKeyProvider: () => aiKey.key);
 
-  runApp(JejuApp(api: api, auth: auth, aiKey: aiKey));
+  runApp(JejuApp(api: api, auth: auth, aiKey: aiKey, lang: lang));
 }
 
 Future<void> _loadFonts() async {

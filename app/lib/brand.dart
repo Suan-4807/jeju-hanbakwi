@@ -36,7 +36,7 @@ class ChatCopy {
 class VisitorCopy {
   static const navLabel = '여행 준비';
   static const navLabelEn = 'Plan Your Jeju Trip';
-  static const badge = '기업 과제 · 학습용 샘플 · Company project · Learning sample';
+  static const badge = ('기업 과제 · 학습용 샘플', 'Company project · Learning sample');
   static const mapTitle = ('K-드라마 촬영지 지도', 'K-Drama Filming Map');
   static const mapHint = ('깃발을 누르면 장소와 예고편이 열려요.', 'Tap a flag to see the place and its trailer.');
   static const scenesTitle = ('드라마·영화 속 제주, 골라 보세요', 'Pick a Jeju spot from K-dramas and films');

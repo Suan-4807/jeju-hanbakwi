@@ -205,3 +205,15 @@ body:has([data-page-theme="night"]) > nav a:not([aria-current="page"]) {
 .jeju-popup__credit { margin: 8px 0 0; font-size: 10px; color: #777; }
 .jeju-popup__credit a { color: var(--color-secondary); text-decoration: underline; }
 
+
+/* 큰 배너: 보이는 사진이 아주 천천히 커집니다(움직임 줄이기 설정이면 멈춤) */
+@keyframes hero-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+.hero-zoom {
+  animation: hero-zoom 8s ease-out forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-zoom { animation: none; }
+}

@@ -6,6 +6,7 @@
 import { Bi } from "@/components/Bi";
 import { ChatBot } from "@/components/visitor/ChatBot";
 import { FeatureTabs } from "@/components/visitor/FeatureTabs";
+import { HeroBillboard } from "@/components/visitor/HeroBillboard";
 import { Intro } from "@/components/visitor/Intro";
 import { MenuSection } from "@/components/visitor/MenuSection";
 import { DataStatusNote } from "@/components/visitor/DataStatusNote";
@@ -63,6 +64,8 @@ function VisitorGuide({ data, initialFeature }: { data: VisitorData; initialFeat
 
       {g.feature === "scenes" && (
         <>
+          {/* 맨 위 큰 배너: 바로 아래 줄들과 이어짐 */}
+          <HeroBillboard places={g.data.places} onOpen={g.openPlace} onRoute={g.routeTo} />
           <div className={`${WIDE} space-y-6`}>
             <header className="space-y-2 pt-2">
               <h1 className="text-3xl font-extrabold md:text-4xl">

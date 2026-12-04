@@ -52,3 +52,8 @@ export function trailerFrames(items: { id: string; youtubeId?: string }[]) {
   }
   return frames;
 }
+
+/** 큰 배너용 고해상도 장면(1280x720). 없는 영상도 있으니 화면에서는 실패하면 작은 사진으로 바꿉니다. */
+export function youtubeHeroUrl(id: string) {
+  return `https://i.ytimg.com/vi/${encodeURIComponent(id)}/maxresdefault.jpg`;
+}

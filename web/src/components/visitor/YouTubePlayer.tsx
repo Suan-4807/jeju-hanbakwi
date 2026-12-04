@@ -6,17 +6,19 @@
 import { Bi } from "@/components/Bi";
 import { useState } from "react";
 import { Play } from "lucide-react";
-import { youtubeEmbedUrl, youtubeThumbUrl, youtubeWatchUrl, type Video } from "@/lib/youtube";
+import { isSafariLike, youtubeEmbedUrl, youtubeThumbUrl, youtubeWatchUrl, type Video } from "@/lib/youtube";
 
 export function YouTubePlayer({ video, autoPlay = false }: { video: Video; autoPlay?: boolean }) {
   const [playing, setPlaying] = useState(autoPlay);
+  // 영상은 누른 뒤에 그려지므로(서버에서 미리 그리지 않음) 브라우저 정보를 바로 읽어도 됩니다.
+  const [muted] = useState(() => typeof navigator !== "undefined" && isSafariLike(navigator.userAgent));
 
   return (
     <figure className="space-y-1">
       <div className="relative aspect-video overflow-hidden bg-black">
         {playing ? (
           <iframe
-            src={youtubeEmbedUrl(video.youtubeId)}
+            src={youtubeEmbedUrl(video.youtubeId, muted)}
             title={video.title}
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
             allowFullScreen
@@ -39,6 +41,11 @@ export function YouTubePlayer({ video, autoPlay = false }: { video: Video; autoP
           </button>
         )}
       </div>
+      {playing && muted && (
+        <p className="px-6 text-[11px] text-night-muted">
+          <Bi ko="사파리는 소리를 끈 채 시작해요 — 영상의 스피커 단추를 누르면 소리가 나요" en="Safari starts muted — tap the speaker on the video for sound" />
+        </p>
+      )}
       <figcaption className="px-6 text-[11px] text-night-muted">
         {video.channel ? `영상 Video: ${video.channel} 공식 채널 official channel` : <Bi ko="공식 예고편" en="Official trailer" />} ·{" "}
         <a href={youtubeWatchUrl(video.youtubeId)} target="_blank" rel="noopener noreferrer" className="underline">

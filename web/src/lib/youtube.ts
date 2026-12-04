@@ -9,8 +9,16 @@
 
 export type Video = { youtubeId: string; title: string; channel: string };
 
-export function youtubeEmbedUrl(id: string) {
-  return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&playsinline=1`;
+// muted: 사파리(아이폰 · 맥)는 소리 있는 자동재생을 막고 "소리 끈 자동재생"만 허용하므로, 그때는 소리를 끈 채 시작합니다.
+export function youtubeEmbedUrl(id: string, muted = false) {
+  return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&playsinline=1${muted ? "&mute=1" : ""}`;
+}
+
+/** 사파리(아이폰 · 아이패드 · 맥)인지. 크롬 · 파이어폭스 · 엣지는 아이폰에서도 사파리 엔진이라 따로 구분하지 않습니다. */
+export function isSafariLike(ua: string) {
+  const iOS = /iPhone|iPad|iPod/.test(ua);
+  const macSafari = /Safari/.test(ua) && !/Chrome|Chromium|Android|Edg|OPR/.test(ua);
+  return iOS || macSafari;
 }
 
 export function youtubeThumbUrl(id: string) {

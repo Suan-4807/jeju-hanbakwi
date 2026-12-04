@@ -163,16 +163,16 @@ class _DriverCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(AppRadius.card)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(bi(context, VisitorCopy.showToDriver.$1, VisitorCopy.showToDriver.$2),
               style: const TextStyle(fontSize: 12, color: AppColors.primary, fontWeight: FontWeight.w700)),
-          const SizedBox(height: 10),
-          Text(koBig, style: const TextStyle(fontSize: 34, fontWeight: FontWeight.w800, color: AppColors.ink)),
-          Text('$koBig까지 가 주세요.', style: const TextStyle(fontSize: 20, color: AppColors.ink)),
+          const SizedBox(height: 6),
+          Text(koBig, style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w800, color: AppColors.ink)),
+          Text('$koBig까지 가 주세요.', style: const TextStyle(fontSize: 17, color: AppColors.ink)),
           Text(koLine, style: const TextStyle(color: AppColors.ink)),
           const SizedBox(height: 8),
           for (final l in enLines) Text(l, style: const TextStyle(color: AppColors.muted)),

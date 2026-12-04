@@ -2,7 +2,7 @@
 
 // 첫 화면 맨 위 큰 배너(넷플릭스식): 대표 촬영지를 화면 가득 사진으로 보여 주고 몇 초마다 다음 장면으로 바꿉니다.
 // 사진은 공식 예고편의 장면(유튜브가 주는 이미지). 마우스를 올리거나 키보드로 들어오면 멈추고, "움직임 줄이기" 설정이면 자동으로 넘기지 않습니다.
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Info, Play } from "lucide-react";
 import { Bi, Tr } from "@/components/Bi";
 import { nextIndex, randomHeroPicks } from "@/lib/hero";
@@ -23,6 +23,26 @@ export function HeroBillboard({ places, onOpen, onRoute }: Props) {
   const [picks, setPicks] = useState(() => randomHeroPicks(places));
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const section = useRef<HTMLElement>(null);
+
+  // 패럴랙스: 스크롤을 내릴수록 사진이 글보다 천천히(아래로 조금 처져서) 따라옵니다. 큰 화면에서만, 움직임 줄이기 설정이면 안 함.
+  useEffect(() => {
+    const el = section.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      el.style.setProperty("--hero-shift", `${Math.min(Math.max(window.scrollY, 0) * 0.25, 80)}px`);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
 
   useEffect(() => {
     if (picks.length < 2 || paused) return;
@@ -40,6 +60,7 @@ export function HeroBillboard({ places, onOpen, onRoute }: Props) {
 
   return (
     <section
+      ref={section}
       aria-label="추천 촬영지 Featured filming location"
       className="relative h-[600px] w-full overflow-hidden bg-night md:h-[74vh] md:min-h-[480px] md:max-h-[780px]"
       onMouseEnter={() => setPaused(true)}
@@ -47,7 +68,8 @@ export function HeroBillboard({ places, onOpen, onRoute }: Props) {
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      {/* 장면들을 겹쳐 두고 지금 것만 보이게(서서히 바뀜) */}
+      {/* 장면들을 겹쳐 두고 지금 것만 보이게(서서히 바뀜). 큰 화면에서는 위로 80px 늘려 두고 스크롤에 따라 아래로 밀어 패럴랙스 */}
+      <div className="absolute inset-0 md:-top-20 md:[transform:translate3d(0,var(--hero-shift,0px),0)]">
       {picks.map((p, i) => {
         const id = showOf(p).video!.youtubeId;
         const active = p.id === current.id;
@@ -70,6 +92,7 @@ export function HeroBillboard({ places, onOpen, onRoute }: Props) {
           />
         );
       })}
+      </div>
       {/* 글이 잘 읽히게 왼쪽 · 아래를 어둡게, 맨 아래는 바탕색으로 이어지게 */}
       <div className="absolute inset-0 bg-gradient-to-r from-night/90 via-night/30 to-transparent md:via-night/40" />
       <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-night via-night/70 to-transparent md:h-1/2 md:via-night/60" />

@@ -206,6 +206,20 @@ body:has([data-page-theme="night"]) > nav a:not([aria-current="page"]) {
 .jeju-popup__credit a { color: var(--color-secondary); text-decoration: underline; }
 
 
+/* 스크롤하면 줄이 아래에서 부드럽게 올라오며 나타남(components/visitor/Reveal.tsx) */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
 /* 큰 배너: 보이는 사진이 아주 천천히 커집니다(움직임 줄이기 설정이면 멈춤) */
 @keyframes hero-zoom {
   from { transform: scale(1); }

@@ -11,11 +11,13 @@ import { Intro } from "@/components/visitor/Intro";
 import { MenuSection } from "@/components/visitor/MenuSection";
 import { DataStatusNote } from "@/components/visitor/DataStatusNote";
 import { Modal } from "@/components/visitor/Modal";
+import { Reveal } from "@/components/visitor/Reveal";
 import { PlaceDetail } from "@/components/visitor/PlaceDetail";
 import { PlaceRow } from "@/components/visitor/PlaceRow";
 import { RouteSection } from "@/components/visitor/RouteSection";
 import { SceneMap } from "@/components/visitor/SceneMap";
 import { useSavedPlaces } from "@/hooks/useSaved";
+import { useScrolled } from "@/hooks/useScrolled";
 import { useVisitorData, type VisitorData } from "@/hooks/useVisitorData";
 import { useVisitorGuide } from "@/hooks/useVisitorGuide";
 import { VISITOR_COPY } from "@/lib/brand";
@@ -50,13 +52,14 @@ export function VisitorsScreen({ initialFeature = "scenes" }: { initialFeature?:
 function VisitorGuide({ data, initialFeature }: { data: VisitorData; initialFeature: Feature }) {
   const g = useVisitorGuide(data, initialFeature);
   const saved = useSavedPlaces();
+  const scrolled = useScrolled(); // 내리면 위 메뉴 바탕이 어두워짐
   // 찜한 곳(이 기기에 저장): 받은 데이터에 있는 것만, 찜한 순서대로
   const savedPlaces = saved.ids.map((id) => g.data.places.find((p) => p.id === id)).filter((p) => p !== undefined);
 
   return (
     <>
       {/* 공통 머리글(높이 h-14) 바로 아래에 붙어 따라오는 기능 메뉴 */}
-      <div className="sticky top-14 z-30 bg-night/95 pt-3 backdrop-blur">
+      <div className={`sticky top-14 z-30 pt-3 transition-colors duration-300 ${scrolled ? "border-b border-night-line bg-night/95 backdrop-blur" : "border-b border-transparent bg-transparent"}`}>
         <div className={WIDE}>
           <FeatureTabs value={g.feature} onChange={g.setFeature} />
         </div>
@@ -72,9 +75,15 @@ function VisitorGuide({ data, initialFeature }: { data: VisitorData; initialFeat
                 <Bi {...VISITOR_COPY.scenesTitle} stacked />
               </h1>
             </header>
-            {savedPlaces.length > 0 && <PlaceRow title="내가 찜한 곳" titleEn="My saved places" places={savedPlaces} onOpen={g.openPlace} onRoute={g.routeTo} />}
+            {savedPlaces.length > 0 && (
+              <Reveal>
+                <PlaceRow title="내가 찜한 곳" titleEn="My saved places" places={savedPlaces} onOpen={g.openPlace} onRoute={g.routeTo} />
+              </Reveal>
+            )}
             {SHOW_ROWS.map((row) => (
-              <PlaceRow key={row.kind} title={row.title} titleEn={row.titleEn} places={placesOfKind(row.kind, g.data.places)} onOpen={g.openPlace} onRoute={g.routeTo} />
+              <Reveal key={row.kind}>
+                <PlaceRow title={row.title} titleEn={row.titleEn} places={placesOfKind(row.kind, g.data.places)} onOpen={g.openPlace} onRoute={g.routeTo} />
+              </Reveal>
             ))}
             <p className="text-xs text-night-muted">
               <Bi {...VISITOR_COPY.photoNote} stacked />

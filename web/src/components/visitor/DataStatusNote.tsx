@@ -1,19 +1,16 @@
 // 서버에서 데이터를 받는 중 · 실패(다시 시도) · 빈 데이터 안내. 앱의 LoadingView · ErrorView · EmptyView 와 같은 역할입니다.
 // 다 받았으면(ready) 아무것도 그리지 않습니다.
-import { Loader2, RotateCw, SearchX } from "lucide-react";
+import { RotateCw, SearchX } from "lucide-react";
 import { Bi } from "@/components/Bi";
+import { VisitorSkeleton } from "@/components/visitor/VisitorSkeleton";
 import type { DataStatus } from "@/hooks/useVisitorData";
 
 export function DataStatusNote({ status, onRetry }: { status: DataStatus; onRetry: () => void }) {
   if (status === "ready") return null;
+  // 받는 중에는 빙글빙글 대신 실제 화면 모양의 회색 자리를 보여 줍니다
+  if (status === "loading") return <VisitorSkeleton />;
   return (
     <div role="status" className="mx-auto flex w-full max-w-6xl flex-col items-center gap-3 px-4 py-16 text-center text-night-muted">
-      {status === "loading" && (
-        <p className="flex items-center gap-2">
-          <Loader2 className="animate-spin" size={20} aria-hidden="true" />
-          <Bi ko="불러오는 중" en="Loading…" />
-        </p>
-      )}
       {status === "empty" && (
         <>
           <SearchX size={32} aria-hidden="true" />

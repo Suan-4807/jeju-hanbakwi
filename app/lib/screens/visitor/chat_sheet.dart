@@ -39,7 +39,7 @@ class AskGyuliButton extends StatelessWidget {
               child: InkWell(
                 customBorder: const CircleBorder(),
                 onTap: onTap,
-                child: const Padding(padding: EdgeInsets.all(4), child: Tangerine(size: 48)),
+                child: const Padding(padding: EdgeInsets.all(4), child: Tangerine(size: 56, full: true)),
               ),
             ),
           ),

@@ -7,12 +7,73 @@ import 'package:flutter/material.dart';
 import '../../theme.dart';
 
 class Tangerine extends StatelessWidget {
-  const Tangerine({super.key, this.size = 48});
+  const Tangerine({super.key, this.size = 48, this.full = false});
   final double size;
 
+  /// true 면 돌하르방 전체 모습(모자 · 얼굴 · 몸통 · 두 손 · 받침). 떠 있는 하루 버튼에 씁니다.
+  final bool full;
+
   @override
-  Widget build(BuildContext context) =>
-      SizedBox.square(dimension: size, child: const CustomPaint(painter: _TangerinePainter()));
+  Widget build(BuildContext context) => SizedBox.square(
+        dimension: size,
+        child: CustomPaint(painter: full ? const _FullPainter() : const _TangerinePainter()),
+      );
+}
+
+/// 전체 모습. 웹 Tangerine.tsx 의 TangerineFull 과 같은 모양(64×64 칸).
+class _FullPainter extends CustomPainter {
+  const _FullPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.scale(size.width / 64);
+    final fill = Paint();
+    const face = Color(0xFF2F2F33);
+    final shade = AppColors.stoneDark.withValues(alpha: 0.5);
+
+    fill.color = AppColors.stoneDark; // 받침
+    canvas.drawRRect(RRect.fromLTRBR(16, 56, 48, 62, const Radius.circular(3)), fill);
+    fill.color = AppColors.stone; // 몸통
+    canvas.drawRRect(RRect.fromLTRBR(14, 31, 50, 58, const Radius.circular(12)), fill);
+    fill.color = shade; // 두 손
+    canvas.drawOval(Rect.fromCenter(center: const Offset(23, 42), width: 9, height: 6.4), fill);
+    canvas.drawOval(Rect.fromCenter(center: const Offset(41, 48), width: 9, height: 6.4), fill);
+    fill.color = AppColors.stone; // 귀와 얼굴
+    canvas.drawOval(Rect.fromCenter(center: const Offset(18, 24), width: 5, height: 10), fill);
+    canvas.drawOval(Rect.fromCenter(center: const Offset(46, 24), width: 5, height: 10), fill);
+    canvas.drawRRect(RRect.fromLTRBR(19, 13, 45, 34, const Radius.circular(10)), fill);
+    fill.color = AppColors.stoneDark; // 벙거지
+    canvas.drawPath(
+      Path()
+        ..moveTo(21, 13)
+        ..cubicTo(21, 2, 43, 2, 43, 13)
+        ..close(),
+      fill,
+    );
+    canvas.drawRRect(RRect.fromLTRBR(14, 10, 50, 15, const Radius.circular(2.5)), fill);
+    canvas.drawCircle(const Offset(27.5, 22), 1.9, fill..color = face); // 눈
+    canvas.drawCircle(const Offset(36.5, 22), 1.9, fill);
+    canvas.drawOval(
+      Rect.fromCenter(center: const Offset(32, 27), width: 5.6, height: 6.8),
+      fill..color = AppColors.stoneDark.withValues(alpha: 0.45),
+    );
+    fill.color = const Color(0xB3FF9A9A); // 볼
+    canvas.drawCircle(const Offset(23.5, 27.5), 2, fill);
+    canvas.drawCircle(const Offset(40.5, 27.5), 2, fill);
+    canvas.drawPath(
+      Path()
+        ..moveTo(29, 31)
+        ..quadraticBezierTo(32, 33, 35, 31),
+      Paint()
+        ..color = face
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.4
+        ..strokeCap = StrokeCap.round,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
 class _TangerinePainter extends CustomPainter {

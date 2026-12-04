@@ -44,11 +44,11 @@ export function ChatBot({ dishes, places, onOpenPlace }: Props) {
         onClick={() => chat.setOpen(true)}
         aria-label={`${CHAT_COPY.open.ko} ${CHAT_COPY.open.en}`}
         title={t(CHAT_COPY.open.en)}
-        className={`fixed bottom-20 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-night-raised shadow-lg ring-2 ring-primary transition-all duration-200 hover:scale-105 md:bottom-6 ${
+        className={`fixed bottom-20 right-4 z-40 flex h-16 w-16 items-center justify-center rounded-full bg-night-raised shadow-lg ring-2 ring-primary transition-all duration-200 hover:scale-105 md:bottom-6 ${
           scrolling ? "pointer-events-none translate-y-6 opacity-0" : ""
         }`}
       >
-        <Tangerine size={48} />
+        <Tangerine size={54} full />
       </button>
     );
   }

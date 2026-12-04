@@ -4,10 +4,12 @@
 // 어떤 안내를 보일지는 lib/chat.ts 의 quotaNotice(순수 함수)가 정합니다.
 import { useState } from "react";
 import { Bi } from "@/components/Bi";
+import { useConsent } from "@/hooks/useConsent";
 import { useT } from "@/hooks/useLang";
 import { maskKey } from "@/lib/aiKey";
 import { CHAT_COPY } from "@/lib/brand";
 import type { QuotaNotice } from "@/lib/chat";
+import { ConsentCheck } from "./ConsentCheck";
 
 type Props = {
   notice: QuotaNotice;
@@ -27,6 +29,7 @@ export function ChatAccountBar({ notice, email, aiKey, onSendLink, onSignOut, on
   const [text, setText] = useState("");
   const { t } = useT();
   const [busy, setBusy] = useState(false);
+  const consent = useConsent();
   const [message, setMessage] = useState<{ ko: string; en: string } | null>(null);
 
   function openPanel(p: "login" | "key") {
@@ -113,10 +116,11 @@ export function ChatAccountBar({ notice, email, aiKey, onSendLink, onSignOut, on
               aria-label={panel === "login" ? CHAT_COPY.emailPlaceholder.en : CHAT_COPY.keyPlaceholder.en}
               className={INPUT}
             />
-            <button type="submit" disabled={busy || !text.trim()} className="shrink-0 rounded-full bg-primary px-3 text-xs font-bold text-white disabled:opacity-50">
+            <button type="submit" disabled={busy || !text.trim() || (panel === "login" && !consent.agreed)} className="shrink-0 rounded-full bg-primary px-3 text-xs font-bold text-white disabled:opacity-50">
               {panel === "login" ? CHAT_COPY.sendLink.ko : CHAT_COPY.saveKey.ko}
             </button>
           </div>
+          {panel === "login" && <ConsentCheck agreed={consent.agreed} onChange={consent.setAgreed} />}
           {panel === "key" && (
             <p className="text-[11px] text-night-muted">
               <Bi {...CHAT_COPY.keyNote} />{" "}

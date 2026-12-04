@@ -90,7 +90,7 @@ export async function fetchReviews(kind: ReviewKind, target: string, signal?: Ab
 
 /** 리뷰 남기기(로그인 없음). 429 는 "너무 많이 남김", 422 는 "코멘트가 비었음". */
 export async function postReview(body: {
-  kind: ReviewKind; target: string; nickname: string; rating: number; comment: string;
+  kind: ReviewKind; target: string; nickname: string; rating: number; comment: string; agreed: boolean;
 }): Promise<Review> {
   const res = await fetch(`${API_URL}/visitor/reviews`, {
     method: "POST",

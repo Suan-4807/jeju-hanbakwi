@@ -9,7 +9,8 @@ import { canSubmitReview, type ReviewKind, type ReviewList } from "@/lib/reviews
 
 export type ReviewStatus = "loading" | "ready" | "error";
 
-export function useReviews(kind: ReviewKind, target: string) {
+/** agreed: 개인정보 수집·이용 동의 체크 여부(동의해야 보낼 수 있음). */
+export function useReviews(kind: ReviewKind, target: string, agreed: boolean) {
   const [list, setList] = useState<ReviewList>({ count: 0, average: null, items: [] });
   const [status, setStatus] = useState<ReviewStatus>("loading");
   const [attempt, setAttempt] = useState(0); // 늘리면 다시 받습니다
@@ -38,14 +39,14 @@ export function useReviews(kind: ReviewKind, target: string) {
     setAttempt((n) => n + 1);
   }, []);
 
-  const canSend = canSubmitReview(rating, comment) && !sending;
+  const canSend = canSubmitReview(rating, comment, agreed) && !sending;
 
   async function submit() {
     if (!canSend) return;
     setSending(true);
     setNotice(null);
     try {
-      await postReview({ kind, target, nickname: nickname.trim(), rating, comment });
+      await postReview({ kind, target, nickname: nickname.trim(), rating, comment, agreed });
       setRating(0);
       setComment("");
       setNotice({ tone: "good", text: { ko: "리뷰를 남겼어요. 고마워요!", en: "Thanks for your review!" } });

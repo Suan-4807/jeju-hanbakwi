@@ -4,12 +4,15 @@
 // 로그인 없이 씁니다. 도배 막기(링크 지움 · 10분 3개)는 서버가 합니다.
 import { Star } from "lucide-react";
 import { Bi } from "@/components/Bi";
+import { useConsent } from "@/hooks/useConsent";
 import { useT } from "@/hooks/useLang";
 import { useReviews } from "@/hooks/useReviews";
+import { ConsentCheck } from "./ConsentCheck";
 import { MAX_COMMENT, MAX_NICKNAME, reviewDate, starText, type ReviewKind } from "@/lib/reviews";
 
 export function ReviewSection({ kind, target }: { kind: ReviewKind; target: string }) {
-  const r = useReviews(kind, target);
+  const consent = useConsent();
+  const r = useReviews(kind, target, consent.agreed);
   const { t } = useT();
 
   return (
@@ -67,6 +70,7 @@ export function ReviewSection({ kind, target }: { kind: ReviewKind; target: stri
           aria-label="코멘트 Comment"
           className="w-full rounded-md bg-night-raised px-3 py-2 text-sm text-night-text outline-none ring-1 ring-night-line focus:ring-primary"
         />
+        <ConsentCheck agreed={consent.agreed} onChange={consent.setAgreed} />
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-xs text-night-muted">
             {r.comment.length}/{MAX_COMMENT}

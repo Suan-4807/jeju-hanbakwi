@@ -8,10 +8,10 @@ export type ReviewList = { count: number; average: number | null; items: Review[
 export const MAX_COMMENT = 500;
 export const MAX_NICKNAME = 20;
 
-/** 별점(1~5)을 고르고 코멘트를 적었을 때만 보낼 수 있습니다. */
-export function canSubmitReview(rating: number, comment: string): boolean {
+/** 별점(1~5)을 고르고 코멘트를 적고 개인정보 동의를 했을 때만 보낼 수 있습니다. */
+export function canSubmitReview(rating: number, comment: string, agreed: boolean): boolean {
   const text = comment.trim();
-  return rating >= 1 && rating <= 5 && text.length > 0 && comment.length <= MAX_COMMENT;
+  return agreed && rating >= 1 && rating <= 5 && text.length > 0 && comment.length <= MAX_COMMENT;
 }
 
 /** 4 → "★★★★☆" */

@@ -12,7 +12,7 @@ import { useSavedPlaces } from "@/hooks/useSaved";
 import type { ScenePlace } from "@/lib/screen-places";
 import { showOf } from "@/lib/screen-places";
 import { trailerFrames, youtubePreviewUrl } from "@/lib/youtube";
-import { MediaImage, PhotoCredit } from "./Media";
+import { MediaImage } from "./Media";
 
 type Props = {
   title: string;
@@ -94,7 +94,7 @@ export function PlaceRow({ title, titleEn, places, onOpen, onRoute }: Props) {
         )}
       </div>
       <div className="relative">
-        {/* 아래 여백(pb-64)은 카드 밑에 펼쳐지는 사진 · 버튼 칸이 잘리지 않게 한 것이고, -mb-60 으로 다음 줄과의 간격은 그대로 둡니다 */}
+        {/* 아래 여백(pb-40)은 카드 밑에 펼쳐지는 버튼 칸이 잘리지 않게 한 것이고, -mb-36 으로 다음 줄과의 간격은 그대로 둡니다 */}
         <ul
           ref={list}
           onScroll={measure}
@@ -109,7 +109,7 @@ export function PlaceRow({ title, titleEn, places, onOpen, onRoute }: Props) {
               drag.current.moved = false;
             }
           }}
-          className={`no-scrollbar -mx-4 -mb-60 flex gap-2 overflow-x-auto px-4 pb-64 pt-6 ${dragging ? "cursor-grabbing select-none" : "cursor-grab"}`}
+          className={`no-scrollbar -mx-4 -mb-36 flex gap-2 overflow-x-auto px-4 pb-40 pt-6 ${dragging ? "cursor-grabbing select-none" : "cursor-grab"}`}
         >
           {places.map((place) => (
             <PlaceCard key={place.id} place={place} frame={frames.get(place.id)} onOpen={onOpen} onRoute={onRoute} />
@@ -196,15 +196,6 @@ function PlaceCard({
 
         {/* 마우스를 올리면 아래로 펼쳐지는 칸: 버튼 + 짧은 정보 (터치 화면에서는 나오지 않음) */}
         <div className="pointer-events-none absolute left-0 right-0 top-full z-10 space-y-2 rounded-b-md bg-night-raised p-3 opacity-0 shadow-2xl transition-opacity duration-200 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100">
-          {/* 실제 관광지 사진(위키미디어 자유 이용 사진, 있을 때만) — 사진 출처도 함께 */}
-          {place.photo && (
-            <div className="space-y-1">
-              <div className="h-24 overflow-hidden rounded">
-                <MediaImage photo={place.photo} alt={`${place.ko} ${place.en}`} fallbackTitle={show.ko} quiet />
-              </div>
-              <PhotoCredit photo={place.photo} />
-            </div>
-          )}
           <div className="flex items-center gap-2">
             <RoundButton label="자세히 · 예고편 Details & trailer" onClick={() => onOpen(place.id)} primary>
               <Play size={16} fill="currentColor" aria-hidden="true" />

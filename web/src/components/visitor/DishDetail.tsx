@@ -7,6 +7,7 @@ import { googleSearchUrl, naverFoodSearchUrl, naverWebSearchUrl } from "@/lib/ma
 import { isHalalFriendly } from "@/lib/menu-filter";
 import { ActionButton } from "./LinkButton";
 import { PhotoCredit } from "./Media";
+import { ReviewSection } from "./ReviewSection";
 
 const SPICY = [
   { ko: "안 매움", en: "Not spicy" },
@@ -134,6 +135,7 @@ export function DishDetail({ dish, eateries }: { dish: JejuDish; eateries: Eater
           </p>
         )}
       </section>
+      <ReviewSection key={dish.id} kind="dish" target={dish.id} />
     </article>
   );
 }

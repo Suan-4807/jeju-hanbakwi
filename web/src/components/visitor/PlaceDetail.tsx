@@ -7,6 +7,7 @@ import { googleSearchUrl, naverWebSearchUrl } from "@/lib/map-links";
 import { showOf, type ScenePlace } from "@/lib/screen-places";
 import { ActionButton } from "./LinkButton";
 import { MediaImage, PhotoCredit } from "./Media";
+import { ReviewSection } from "./ReviewSection";
 import { YouTubePlayer } from "./YouTubePlayer";
 
 function Row({ ko, en, children }: { ko: string; en: string; children: React.ReactNode }) {
@@ -114,6 +115,8 @@ export function PlaceDetail({ place, onRoute }: { place: ScenePlace; onRoute?: (
           <PhotoCredit photo={place.photo} />
         </div>
       )}
+      {/* key: 다른 장소를 열면 쓰던 별점 · 글을 비웁니다 */}
+      <ReviewSection key={place.id} kind="place" target={place.id} />
     </article>
   );
 }

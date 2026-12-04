@@ -2,6 +2,7 @@
 // 주소는 web/.env.local 의 NEXT_PUBLIC_API_URL (없으면 로컬 서버 http://localhost:8000).
 import type { ChatAnswer, ChatQuota, ChatTurn } from "./chat";
 import type { PlanAnswer } from "./plan";
+import type { Review, ReviewKind, ReviewList } from "./reviews";
 import { toDish, toEatery, toScenePlace, type ApiDish, type ApiEateryRow, type ApiScenePlace } from "./visitor-api";
 
 const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
@@ -80,4 +81,22 @@ export async function fetchVisitorData(signal?: AbortSignal) {
     dishes: dishes.items.map(toDish),
     eateries: eateries.items.map(toEatery),
   };
+}
+
+/** 촬영지 · 음식의 리뷰(개수 · 평균 · 최근 20개). docs/api.md 참고 */
+export async function fetchReviews(kind: ReviewKind, target: string, signal?: AbortSignal): Promise<ReviewList> {
+  return getJson<ReviewList>(`/visitor/reviews?kind=${kind}&target=${encodeURIComponent(target)}`, signal);
+}
+
+/** 리뷰 남기기(로그인 없음). 429 는 "너무 많이 남김", 422 는 "코멘트가 비었음". */
+export async function postReview(body: {
+  kind: ReviewKind; target: string; nickname: string; rating: number; comment: string;
+}): Promise<Review> {
+  const res = await fetch(`${API_URL}/visitor/reviews`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) throw new ApiError(res.status, `/visitor/reviews → ${res.status}`);
+  return (await res.json()) as Review;
 }

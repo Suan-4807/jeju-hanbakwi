@@ -85,6 +85,56 @@ def _has(text: str, words: list[str]) -> bool:
     return any(w in text for w in words)
 
 
+# 자주 묻는 상황별 답. 로그인 전(AI 없이)에도 "잘 모르겠어요" 대신 쓸모 있는 답을 주려고 둡니다.
+# 카드 id 는 DB 에 있는 것만 남기므로(_keep_known) 여기 적은 id 가 DB 에서 빠져도 안전합니다.
+# 상황을 더하려면 이 표에 한 덩어리를 더하면 됩니다.
+TOPICS = [
+    {
+        "words": ["비오", "비 오", "비가", "비올", "비 올", "rain", "下雨", "雨"],
+        "reply": "비 오는 날엔 실내 명소와 따뜻한 국물을 추천해요. 해녀박물관에서 해녀 이야기를 보고, "
+                 "카페 서연의집에서 바다를 보며 쉬어 가세요. 몸은 고기국수 · 전복죽으로 녹이면 좋아요. "
+                 "· On rainy days, try indoor spots and warm soups: the Haenyeo Museum, a sea-view café, "
+                 "then gogi-guksu or abalone porridge.",
+        "places": ["haenyeo-museum", "seoyeon-house", "mokgwana"],
+        "dishes": ["gogi-guksu", "jeonbok-juk", "bomal-kalguksu", "momguk"],
+    },
+    {
+        "words": ["아이", "아기", "가족", "kid", "child", "family", "孩子", "家庭", "子ども", "子供", "家族"],
+        "reply": "아이와 함께라면 물이 얕은 함덕해수욕장, 옛집을 볼 수 있는 제주민속촌 · 돌문화공원이 좋아요. "
+                 "음식은 안 매운 전복죽 · 갈치구이, 간식은 감귤 · 빙떡을 추천해요. "
+                 "· With kids: shallow Hamdeok Beach, the folk village and stone park; "
+                 "mild abalone porridge, grilled hairtail, tangerines and bingtteok.",
+        "places": ["hamdeok", "folk-village", "stone-park", "haenyeo-museum"],
+        "dishes": ["jeonbok-juk", "galchi-gui", "gamgyul", "bingtteok"],
+    },
+    {
+        "words": ["야경", "노을", "일몰", "저녁", "밤", "night", "sunset", "evening", "夜景", "日落", "晚上", "夕日", "夜"],
+        "reply": "노을과 저녁엔 공항 옆 도두봉, 풍차가 늘어선 신창풍차해안도로, 송악산이 좋아요. "
+                 "저녁 식사는 흑돼지구이나 돔베고기를 드셔 보세요. "
+                 "· For sunset and evening: Dodubong, the Sinchang windmill coast road and Songaksan; "
+                 "then Jeju black pork or dombe-gogi for dinner.",
+        "places": ["dodubong", "sinchang-windmill", "songaksan", "woljeongri"],
+        "dishes": ["heukdwaeji", "dombe-gogi"],
+    },
+    {
+        "words": ["부모님", "어르신", "걷기 쉬", "산책", "parents", "elderly", "easy walk", "父母", "老人", "両親", "散歩"],
+        "reply": "부모님과 함께라면 평평한 길이 많은 비밀의숲, 섭지코지 산책로, 월정리 바닷가 카페 거리가 편해요. "
+                 "음식은 부드러운 전복죽 · 옥돔구이를 추천해요. "
+                 "· With parents: the flat Secret Forest path, Seopjikoji walk and Woljeongri café street; "
+                 "soft abalone porridge and grilled tilefish.",
+        "places": ["secret-forest", "seopjikoji", "woljeongri", "folk-village"],
+        "dishes": ["jeonbok-juk", "okdom-gui", "galchi-gui"],
+    },
+]
+
+FALLBACK = (
+    "음… 그 질문은 아직 잘 몰라요. 이렇게 물어봐 주세요: '비 오는 날', '아이와 함께', '노을 보기 좋은 곳', "
+    "'부모님과 산책', '할랄 메뉴', '넷플릭스 촬영지'. "
+    "· Hmm, I don't know that one yet. Try: 'rainy day', 'with kids', 'sunset spots', "
+    "'walk with parents', 'halal food' or 'Netflix filming spots'."
+)
+
+
 def rule_answer(message: str, repo) -> dict:
     """낱말을 보고 고릅니다. 화면이 멈추지 않게 하는 최소한의 답입니다."""
     text = message.lower()
@@ -111,15 +161,22 @@ def rule_answer(message: str, repo) -> dict:
         if _has(text, words):
             picked_places += [p for p in places if p["show_kind"] == kind]
 
+    # 상황별 답: 맞는 상황이 있으면 그 설명과 카드를 앞에 둡니다(첫 번째 상황의 글을 씁니다).
+    topic = next((t for t in TOPICS if _has(text, t["words"])), None)
+    if topic:
+        by_id = {d["source_id"]: d for d in dishes}
+        picked_dishes = [by_id[i] for i in topic["dishes"] if i in by_id] + picked_dishes
+        place_by_id = {p["source_id"]: p for p in places}
+        picked_places = [place_by_id[i] for i in topic["places"] if i in place_by_id] + picked_places
+
     dish_ids = _keep_known([d["source_id"] for d in picked_dishes], {d["source_id"] for d in dishes})
     place_ids = _keep_known([p["source_id"] for p in picked_places], {p["source_id"] for p in places})
-    if dish_ids or place_ids:
+    if topic:
+        reply = topic["reply"]
+    elif dish_ids or place_ids:
         reply = "이런 걸 찾았어요! 카드를 눌러 자세히 보세요. · Here's what I found! Tap a card for details."
     else:
-        reply = (
-            "음… 잘 모르겠어요. '할랄 메뉴', '넷플릭스 촬영지'처럼 물어봐 주세요. "
-            "· Hmm, I'm not sure. Try asking like 'halal food' or 'Netflix filming spots'."
-        )
+        reply = FALLBACK
     return {"reply": reply, "dish_ids": dish_ids, "place_ids": place_ids, "phrase": None, "source": "rule"}
 
 

@@ -102,7 +102,26 @@ def test_rule_answer_halal_and_unknown():
     assert halal["dish_ids"] == ["hoedeopbap"]
     unknown = rule_answer("hello", repo)
     assert unknown["dish_ids"] == [] and unknown["place_ids"] == []
-    assert "not sure" in unknown["reply"]
+    assert "don't know" in unknown["reply"] and "비 오는 날" in unknown["reply"]  # 물어볼 예를 알려 줌
+
+
+def test_rule_answer_rainy_day_in_korean():
+    """'비오는 날에 제주에서 뭐할까요?' → 실내 명소 · 따뜻한 국물 카드와 설명"""
+    from tests.fakes import make_dish, make_place
+    repo = FakeRepo()
+    repo.places.append(make_place("haenyeo-museum", "해녀박물관", "netflix"))
+    repo.dishes.append(make_dish("gogi-guksu", "고기국수"))
+    rainy = rule_answer("비오는 날에 제주에서 뭐할까요?", repo)
+    assert "실내" in rainy["reply"]
+    assert rainy["place_ids"] == ["haenyeo-museum"]  # 표의 다른 id 는 DB 에 없으니 빠짐
+    assert rainy["dish_ids"] == ["gogi-guksu", "momguk"]  # 표의 순서대로
+
+
+def test_rule_answer_topics_in_other_languages():
+    repo = FakeRepo()
+    assert "kids" in rule_answer("What to do with my kids?", repo)["reply"]
+    assert "sunset" in rule_answer("夕日がきれいな場所は?", repo)["reply"]
+    assert "parents" in rule_answer("和父母一起去哪里?", repo)["reply"]
 
 
 def test_parse_ai_answer_rejects_empty_reply():

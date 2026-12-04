@@ -1,14 +1,17 @@
 "use client";
 
-// 가로로 넘기는 사진 줄 하나 (예: "K-드라마 속 제주"). 사진에 마우스를 올리면 살짝 커집니다.
+// 가로로 넘기는 사진 줄 하나 (예: "K-드라마 속 제주").
+// 넘기는 법: 터치는 손가락으로, 마우스는 끌어서(드래그) · 트랙패드는 옆으로 밀어서 · 양옆 ◀ ▶ 버튼(넘길 것이 남았을 때만).
+// 카드에 마우스를 올리면(넷플릭스처럼) 카드가 커지며 떠오르고, 아래에 버튼(상세 · 찜 · 길찾기)과 짧은 정보가 펼쳐지고,
+// 잠깐 머물면 사진 위에서 예고편이 소리 없이 미리 재생됩니다. 터치 화면에서는 이 효과 없이 눌러서 상세 창을 엽니다.
 // 썸네일은 그 장소 작품의 공식 예고편 장면입니다(lib/youtube.ts 의 trailerFrames). 예고편이 없으면 원래 사진.
-// 스크롤 막대를 숨겨 마우스로는 옆으로 넘길 수 없어서, 양옆에 ◀ ▶ 버튼을 둡니다(넘길 것이 남았을 때만).
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Play } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { ChevronLeft, ChevronRight, Heart, Navigation, Play } from "lucide-react";
 import { Bi, Tr } from "@/components/Bi";
+import { useSavedPlaces } from "@/hooks/useSaved";
 import type { ScenePlace } from "@/lib/screen-places";
 import { showOf } from "@/lib/screen-places";
-import { trailerFrames } from "@/lib/youtube";
+import { trailerFrames, youtubePreviewUrl } from "@/lib/youtube";
 import { MediaImage } from "./Media";
 
 type Props = {
@@ -16,11 +19,17 @@ type Props = {
   titleEn: string;
   places: ScenePlace[];
   onOpen: (id: string) => void;
+  onRoute: (id: string) => void;
 };
 
-export function PlaceRow({ title, titleEn, places, onOpen }: Props) {
+const PREVIEW_DELAY_MS = 800;
+const DRAG_THRESHOLD_PX = 6;
+
+export function PlaceRow({ title, titleEn, places, onOpen, onRoute }: Props) {
   const list = useRef<HTMLUListElement>(null);
   const [edge, setEdge] = useState({ left: false, right: false });
+  const drag = useRef({ down: false, moved: false, startX: 0, startLeft: 0 });
+  const [dragging, setDragging] = useState(false);
   const frames = useMemo(
     () => trailerFrames(places.map((p) => ({ id: p.id, youtubeId: showOf(p).video?.youtubeId }))),
     [places],
@@ -45,11 +54,29 @@ export function PlaceRow({ title, titleEn, places, onOpen }: Props) {
   // 한 번에 보이는 폭의 80% 만큼 넘겨서, 앞 사진이 조금 겹쳐 보이게 합니다.
   function slide(direction: 1 | -1) {
     const el = list.current;
-    if (el)
-      el.scrollBy({
-        left: direction * el.clientWidth * 0.8,
-        behavior: "smooth",
-      });
+    if (el) el.scrollBy({ left: direction * el.clientWidth * 0.8, behavior: "smooth" });
+  }
+
+  // 마우스로 끌어서 넘기기(터치는 브라우저가 알아서 넘깁니다). 끌었다면 그 뒤의 클릭은 카드 열기로 치지 않습니다.
+  function onPointerDown(e: ReactPointerEvent<HTMLUListElement>) {
+    if (e.pointerType !== "mouse" || e.button !== 0 || !list.current) return;
+    drag.current = { down: true, moved: false, startX: e.clientX, startLeft: list.current.scrollLeft };
+  }
+  function onPointerMove(e: ReactPointerEvent<HTMLUListElement>) {
+    const d = drag.current;
+    const el = list.current;
+    if (!d.down || !el) return;
+    const dx = e.clientX - d.startX;
+    if (!d.moved && Math.abs(dx) > DRAG_THRESHOLD_PX) {
+      d.moved = true;
+      setDragging(true);
+      el.setPointerCapture(e.pointerId);
+    }
+    if (d.moved) el.scrollLeft = d.startLeft - dx;
+  }
+  function endDrag() {
+    drag.current.down = false;
+    setDragging(false);
   }
 
   return (
@@ -58,45 +85,26 @@ export function PlaceRow({ title, titleEn, places, onOpen }: Props) {
         <Bi ko={title} en={titleEn} />
       </h2>
       <div className="relative">
+        {/* 아래 여백(pb-40)은 카드 밑에 펼쳐지는 버튼 칸이 잘리지 않게 한 것이고, -mb-36 으로 다음 줄과의 간격은 그대로 둡니다 */}
         <ul
           ref={list}
           onScroll={measure}
-          className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 py-3"
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+          onClickCapture={(e) => {
+            if (drag.current.moved) {
+              e.preventDefault();
+              e.stopPropagation();
+              drag.current.moved = false;
+            }
+          }}
+          className={`no-scrollbar -mx-4 -mb-36 flex gap-2 overflow-x-auto px-4 pb-40 pt-6 ${dragging ? "cursor-grabbing select-none" : "cursor-grab"}`}
         >
-          {places.map((place) => {
-            const show = showOf(place);
-            const frame = frames.get(place.id);
-            return (
-              <li key={place.id} className="w-60 shrink-0 md:w-72">
-                <button
-                  type="button"
-                  onClick={() => onOpen(place.id)}
-                  className="group relative block aspect-video w-full overflow-hidden rounded-md text-left transition-transform duration-200 hover:z-10 hover:scale-105 focus-visible:scale-105"
-                >
-                  <MediaImage
-                    photo={frame ? { src: frame, author: "", license: "", page: "" } : place.photo}
-                    alt={`${place.ko} ${place.en}`}
-                    fallbackTitle={show.ko}
-                    quiet
-                  />
-                  <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
-                  {show.video && (
-                    <span className="absolute right-2 top-2 flex items-center gap-1 rounded-sm bg-black/70 px-1.5 py-0.5 text-[10px] font-bold">
-                      <Play size={10} fill="currentColor" aria-hidden="true" />
-                      <Bi ko="공식 예고편" en="Official trailer" />
-                    </span>
-                  )}
-                  <span className="absolute inset-x-0 bottom-0 p-3">
-                    <Tr en={place.en} className="block text-base font-bold leading-tight" />
-                    <span className="block text-xs text-night-text/80">{place.ko}</span>
-                    <span className="block text-[11px] text-night-muted">
-                      <Tr en={show.en} /> · {show.ko}
-                    </span>
-                  </span>
-                </button>
-              </li>
-            );
-          })}
+          {places.map((place) => (
+            <PlaceCard key={place.id} place={place} frame={frames.get(place.id)} onOpen={onOpen} onRoute={onRoute} />
+          ))}
         </ul>
         {edge.left && <SlideButton side="left" onClick={() => slide(-1)} />}
         {edge.right && <SlideButton side="right" onClick={() => slide(1)} />}
@@ -105,20 +113,149 @@ export function PlaceRow({ title, titleEn, places, onOpen }: Props) {
   );
 }
 
-function SlideButton({
-  side,
-  onClick,
+function PlaceCard({
+  place,
+  frame,
+  onOpen,
+  onRoute,
 }: {
-  side: "left" | "right";
-  onClick: () => void;
+  place: ScenePlace;
+  frame: string | undefined;
+  onOpen: (id: string) => void;
+  onRoute: (id: string) => void;
 }) {
+  const show = showOf(place);
+  const saved = useSavedPlaces();
+  const isSaved = saved.isSaved(place.id);
+  const [preview, setPreview] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+
+  // 마우스가 올라와 있을 때만(터치 화면 제외) 잠깐 뒤에 예고편 미리보기를 시작합니다
+  function startPreview() {
+    if (!show.video || !window.matchMedia("(hover: hover)").matches) return;
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setPreview(true), PREVIEW_DELAY_MS);
+  }
+  function stopPreview() {
+    window.clearTimeout(timer.current);
+    setPreview(false);
+  }
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  return (
+    <li className="w-60 shrink-0 md:w-72">
+      <div
+        onMouseEnter={startPreview}
+        onMouseLeave={stopPreview}
+        onBlur={stopPreview}
+        className="group relative transition-transform duration-200 hover:z-30 hover:-translate-y-1 hover:scale-110 focus-within:z-30 focus-within:-translate-y-1 focus-within:scale-110"
+      >
+        <button
+          type="button"
+          onClick={() => onOpen(place.id)}
+          className="relative block aspect-video w-full overflow-hidden rounded-md text-left group-hover:rounded-b-none group-focus-within:rounded-b-none"
+        >
+          <MediaImage
+            photo={frame ? { src: frame, author: "", license: "", page: "" } : place.photo}
+            alt={`${place.ko} ${place.en}`}
+            fallbackTitle={show.ko}
+            quiet
+          />
+          {preview && show.video && (
+            <iframe
+              src={youtubePreviewUrl(show.video.youtubeId)}
+              title={`${place.en} preview`}
+              allow="autoplay; encrypted-media"
+              tabIndex={-1}
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 top-1/2 h-[135%] w-[135%] -translate-x-1/2 -translate-y-1/2 border-0"
+            />
+          )}
+          <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
+          {show.video && (
+            <span className="absolute right-2 top-2 flex items-center gap-1 rounded-sm bg-black/70 px-1.5 py-0.5 text-[10px] font-bold">
+              <Play size={10} fill="currentColor" aria-hidden="true" />
+              <Bi ko="공식 예고편" en="Official trailer" />
+            </span>
+          )}
+          <span className="absolute inset-x-0 bottom-0 p-3">
+            <Tr en={place.en} className="block text-base font-bold leading-tight" />
+            <span className="block text-xs text-night-text/80">{place.ko}</span>
+            <span className="block text-[11px] text-night-muted">
+              <Tr en={show.en} /> · {show.ko}
+            </span>
+          </span>
+        </button>
+
+        {/* 마우스를 올리면 아래로 펼쳐지는 칸: 버튼 + 짧은 정보 (터치 화면에서는 나오지 않음) */}
+        <div className="pointer-events-none absolute left-0 right-0 top-full z-10 space-y-2 rounded-b-md bg-night-raised p-3 opacity-0 shadow-2xl transition-opacity duration-200 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100">
+          <div className="flex items-center gap-2">
+            <RoundButton label="자세히 · 예고편 Details & trailer" onClick={() => onOpen(place.id)} primary>
+              <Play size={16} fill="currentColor" aria-hidden="true" />
+            </RoundButton>
+            <RoundButton
+              label={isSaved ? "찜 취소 Remove from saved" : "찜하기 Save"}
+              onClick={() => saved.toggle(place.id)}
+              pressed={isSaved}
+            >
+              <Heart size={16} fill={isSaved ? "currentColor" : "none"} aria-hidden="true" />
+            </RoundButton>
+            <RoundButton label="길찾기 Get directions" onClick={() => onRoute(place.id)}>
+              <Navigation size={16} aria-hidden="true" />
+            </RoundButton>
+          </div>
+          <p className="line-clamp-2 text-xs text-night-text/85">
+            <Tr en={place.sceneEn} />
+          </p>
+          <p className="text-[11px] font-semibold text-primary">
+            <Tr en={place.areaEn} /> · {place.area}
+          </p>
+        </div>
+      </div>
+    </li>
+  );
+}
+
+function RoundButton({
+  label,
+  onClick,
+  primary = false,
+  pressed,
+  children,
+}: {
+  label: string;
+  onClick: () => void;
+  primary?: boolean;
+  pressed?: boolean;
+  children: ReactNode;
+}) {
+  const tone = primary
+    ? "bg-white text-black hover:bg-white/80"
+    : pressed
+      ? "bg-primary text-white"
+      : "bg-white/15 text-white ring-1 ring-white/40 hover:bg-white/30";
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      title={label}
+      aria-pressed={pressed}
+      className={`flex h-8 w-8 items-center justify-center rounded-full ${tone}`}
+    >
+      {children}
+    </button>
+  );
+}
+
+function SlideButton({ side, onClick }: { side: "left" | "right"; onClick: () => void }) {
   const Icon = side === "left" ? ChevronLeft : ChevronRight;
   return (
     <button
       type="button"
       onClick={onClick}
       aria-label={side === "left" ? "이전 사진 Previous" : "다음 사진 Next"}
-      className={`absolute top-1/2 z-20 -translate-y-1/2 rounded-full bg-black/70 p-2 text-white shadow-lg ring-1 ring-white/30 hover:bg-primary ${side === "left" ? "left-0" : "right-0"}`}
+      className={`absolute top-[calc(50%-4.5rem)] z-20 -translate-y-1/2 rounded-full bg-black/70 p-2 text-white shadow-lg ring-1 ring-white/30 hover:bg-primary ${side === "left" ? "left-0" : "right-0"}`}
     >
       <Icon size={24} aria-hidden="true" />
     </button>

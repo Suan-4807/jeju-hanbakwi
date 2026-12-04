@@ -1,7 +1,17 @@
 import { describe, expect, it } from "vitest";
 import { heroPicks, nextIndex, randomHeroPicks } from "./hero";
 import { SCENE_PLACES, showOf } from "./screen-places";
-import { youtubeHeroUrl } from "./youtube";
+import { youtubeHeroUrl, youtubePreviewUrl } from "./youtube";
+
+describe("카드 미리보기 주소", () => {
+  it("소리를 끄고 자동 재생하며 조작 막대가 없다", () => {
+    const url = youtubePreviewUrl("abc");
+    expect(url).toContain("/embed/abc?");
+    expect(url).toContain("autoplay=1");
+    expect(url).toContain("mute=1");
+    expect(url).toContain("controls=0");
+  });
+});
 
 describe("배너에 보여 줄 촬영지", () => {
   const picks = heroPicks(SCENE_PLACES);

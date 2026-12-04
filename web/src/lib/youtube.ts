@@ -14,6 +14,12 @@ export function youtubeEmbedUrl(id: string, muted = false) {
   return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&playsinline=1${muted ? "&mute=1" : ""}`;
 }
 
+/** 카드에 마우스를 올렸을 때 사진 위에서 소리 없이 짧게 돌리는 미리보기 주소(조작 막대 · 관련 영상 없음) */
+export function youtubePreviewUrl(id: string) {
+  const v = encodeURIComponent(id);
+  return `https://www.youtube-nocookie.com/embed/${v}?autoplay=1&mute=1&controls=0&rel=0&playsinline=1&modestbranding=1&disablekb=1&loop=1&playlist=${v}`;
+}
+
 /** 사파리(아이폰 · 아이패드 · 맥)인지. 크롬 · 파이어폭스 · 엣지는 아이폰에서도 사파리 엔진이라 따로 구분하지 않습니다. */
 export function isSafariLike(ua: string) {
   const iOS = /iPhone|iPad|iPod/.test(ua);

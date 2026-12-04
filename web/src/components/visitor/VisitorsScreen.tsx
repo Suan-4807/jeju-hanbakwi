@@ -72,9 +72,9 @@ function VisitorGuide({ data, initialFeature }: { data: VisitorData; initialFeat
                 <Bi {...VISITOR_COPY.scenesTitle} stacked />
               </h1>
             </header>
-            {savedPlaces.length > 0 && <PlaceRow title="내가 찜한 곳" titleEn="My saved places" places={savedPlaces} onOpen={g.openPlace} />}
+            {savedPlaces.length > 0 && <PlaceRow title="내가 찜한 곳" titleEn="My saved places" places={savedPlaces} onOpen={g.openPlace} onRoute={g.routeTo} />}
             {SHOW_ROWS.map((row) => (
-              <PlaceRow key={row.kind} title={row.title} titleEn={row.titleEn} places={placesOfKind(row.kind, g.data.places)} onOpen={g.openPlace} />
+              <PlaceRow key={row.kind} title={row.title} titleEn={row.titleEn} places={placesOfKind(row.kind, g.data.places)} onOpen={g.openPlace} onRoute={g.routeTo} />
             ))}
             <p className="text-xs text-night-muted">
               <Bi {...VISITOR_COPY.photoNote} stacked />

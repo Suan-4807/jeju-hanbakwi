@@ -24,9 +24,9 @@
 | 번호 | 무엇 | 어디 |
 |---|---|---|
 | 1 | 기능 구현 · 소개 영상 | ⏳ 준비 중 — 영상을 만들면 이 칸에 링크를 넣습니다 (예: `[portfolio/jeju_intro.mp4](portfolio/jeju_intro.mp4)`) |
-| 2 | 포트폴리오 (PDF 18쪽) | [portfolio/jeju_portfolio.pdf](portfolio/jeju_portfolio.pdf) |
+| 2 | 포트폴리오 (PDF 19쪽) | [portfolio/jeju_portfolio.pdf](portfolio/jeju_portfolio.pdf) |
 | 3 | Vercel 배포 주소와 QR 코드 | 웹 <https://jeju-hanbakwi-git-my-jeju-suan-han.vercel.app/visitors> · 서버 <https://jeju-hanbakwi-api-topaz.vercel.app/docs> · [QR 그림](portfolio/qr_web.png) |
-| 4 | 포트폴리오 pptx (16:9, 25장) | [portfolio/jeju_portfolio.pptx](portfolio/jeju_portfolio.pptx) |
+| 4 | 포트폴리오 pptx (16:9, 26장) | [portfolio/jeju_portfolio.pptx](portfolio/jeju_portfolio.pptx) |
 | 5 | GitHub 코드 | <https://github.com/Suan-4807/jeju-hanbakwi> (브랜치 `my-jeju`) |
 
 <img src="portfolio/qr_web.png" alt="배포한 웹(외국인 여행 준비 화면)으로 가는 QR 코드" width="180">

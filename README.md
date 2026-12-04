@@ -23,7 +23,7 @@
 
 | 번호 | 무엇 | 어디 |
 |---|---|---|
-| 1 | 포트폴리오 PPT | [portfolio/jeju_portfolio.pptx](portfolio/jeju_portfolio.pptx) ⏳ 준비 중 (파일을 이 이름으로 넣으면 링크가 살아납니다) |
+| 1 | 포트폴리오 PPT · PDF | [portfolio/jeju_portfolio.pptx](portfolio/jeju_portfolio.pptx) · [portfolio/jeju_portfolio.pdf](portfolio/jeju_portfolio.pdf) |
 | 2 | 기능 소개 영상 | [portfolio/jeju_intro.mp4](portfolio/jeju_intro.mp4) ⏳ 준비 중 |
 | 3 | Vercel 배포 — 웹 | <https://jeju-hanbakwi-git-my-jeju-suan-han.vercel.app/visitors> |
 | 4 | Vercel 배포 — 서버 (API 문서) | <https://jeju-hanbakwi-api-topaz.vercel.app/docs> |

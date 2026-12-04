@@ -74,7 +74,17 @@ class _VisitorScreenState extends State<VisitorScreen> {
       dishes: () => _controller.data?.dishes ?? const [],
       places: () => _controller.data?.places ?? const [],
     );
-    showChatSheet(context, chat: _chat!, onOpenPlace: (p) => showPlaceDetail(context, p, _controller));
+    showChatSheet(
+      context,
+      chat: _chat!,
+      onOpenPlace: (p) => showPlaceDetail(context, p, _controller),
+      // 음식 카드: 챗봇 창을 닫고 맛집 지도 탭으로 옮긴 뒤 그 음식의 상세를 엽니다.
+      onOpenDish: (d) {
+        Navigator.of(context).pop();
+        _controller.setFeature(VisitorFeature.menu);
+        showDishDetail(context, _controller, d);
+      },
+    );
   }
 
   @override

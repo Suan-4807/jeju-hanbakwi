@@ -88,7 +88,7 @@ class _AskGyuliButtonState extends State<AskGyuliButton> with SingleTickerProvid
 
 /// 챗봇 창을 엽니다. 대화는 [chat] 에 남아 있어 닫았다 열어도 이어집니다.
 Future<void> showChatSheet(BuildContext context,
-    {required ChatController chat, required ValueChanged<ScenePlace> onOpenPlace}) {
+    {required ChatController chat, required ValueChanged<ScenePlace> onOpenPlace, required ValueChanged<Dish> onOpenDish}) {
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
@@ -97,15 +97,18 @@ Future<void> showChatSheet(BuildContext context,
     clipBehavior: Clip.antiAlias,
     builder: (_) => Theme(
       data: Theme.of(context),
-      child: FractionallySizedBox(heightFactor: 0.85, child: ChatPanel(chat: chat, onOpenPlace: onOpenPlace)),
+      child: FractionallySizedBox(heightFactor: 0.85, child: ChatPanel(chat: chat, onOpenPlace: onOpenPlace, onOpenDish: onOpenDish)),
     ),
   );
 }
 
 class ChatPanel extends StatefulWidget {
-  const ChatPanel({super.key, required this.chat, required this.onOpenPlace});
+  const ChatPanel({super.key, required this.chat, required this.onOpenPlace, required this.onOpenDish});
   final ChatController chat;
   final ValueChanged<ScenePlace> onOpenPlace;
+
+  /// 답에 나온 음식 카드를 눌렀을 때(맛집 지도의 그 음식 카드로 이동)
+  final ValueChanged<Dish> onOpenDish;
 
   @override
   State<ChatPanel> createState() => _ChatPanelState();
@@ -155,7 +158,7 @@ class _ChatPanelState extends State<ChatPanel> {
                   for (final m in chat.messages.reversed)
                     Padding(
                       padding: const EdgeInsets.only(top: 12),
-                      child: _Bubble(message: m, onOpenPlace: widget.onOpenPlace),
+                      child: _Bubble(message: m, onOpenPlace: widget.onOpenPlace, onOpenDish: widget.onOpenDish),
                     ),
                 ],
               ),
@@ -271,9 +274,10 @@ class _InputBar extends StatelessWidget {
 }
 
 class _Bubble extends StatelessWidget {
-  const _Bubble({required this.message, required this.onOpenPlace});
+  const _Bubble({required this.message, required this.onOpenPlace, required this.onOpenDish});
   final ChatMessage message;
   final ValueChanged<ScenePlace> onOpenPlace;
+  final ValueChanged<Dish> onOpenDish;
 
   @override
   Widget build(BuildContext context) {
@@ -319,7 +323,7 @@ class _Bubble extends StatelessWidget {
                 ),
                 child: Text(m.text, style: const TextStyle(color: AppColors.nightText, fontSize: 14)),
               ),
-              if (m.dishes.isNotEmpty) ...[const SizedBox(height: 8), _DishCards(dishes: m.dishes)],
+              if (m.dishes.isNotEmpty) ...[const SizedBox(height: 8), _DishCards(dishes: m.dishes, onOpen: onOpenDish)],
               for (final p in m.places) _PlaceCard(place: p, onTap: () => onOpenPlace(p)),
               if (m.phrase != null) _PhraseCard(phrase: m.phrase!),
             ],
@@ -331,8 +335,9 @@ class _Bubble extends StatelessWidget {
 }
 
 class _DishCards extends StatelessWidget {
-  const _DishCards({required this.dishes});
+  const _DishCards({required this.dishes, required this.onOpen});
   final List<Dish> dishes;
+  final ValueChanged<Dish> onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -349,7 +354,9 @@ class _DishCards extends StatelessWidget {
                 borderRadius: BorderRadius.circular(8),
                 child: ColoredBox(
                   color: AppColors.night,
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  child: InkWell(
+                    onTap: () => onOpen(d),
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     NetPhoto(d.imageUrl, height: w * 0.75, icon: Icons.restaurant),
                     Padding(
                       padding: const EdgeInsets.fromLTRB(8, 4, 8, 6),
@@ -357,6 +364,7 @@ class _DishCards extends StatelessWidget {
                           style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.nightText)),
                     ),
                   ]),
+                  ),
                 ),
               ),
             ),

@@ -16,9 +16,9 @@ import type { JejuDish } from "@/lib/jeju-menu";
 import type { ScenePlace } from "@/lib/screen-places";
 import { Tangerine } from "./Tangerine";
 
-type Props = { dishes: JejuDish[]; places: ScenePlace[]; onOpenPlace: (id: string) => void };
+type Props = { dishes: JejuDish[]; places: ScenePlace[]; onOpenPlace: (id: string) => void; onOpenDish: (id: string) => void };
 
-export function ChatBot({ dishes, places, onOpenPlace }: Props) {
+export function ChatBot({ dishes, places, onOpenPlace, onOpenDish }: Props) {
   const auth = useAuth();
   const chat = useChat(dishes, places, auth.token);
   const [text, setText] = useState("");
@@ -85,7 +85,7 @@ export function ChatBot({ dishes, places, onOpenPlace }: Props) {
 
       <div className="flex-1 space-y-3 overflow-y-auto p-3" aria-live="polite">
         {chat.messages.map((m) => (
-          <Bubble key={m.id} message={m} onOpenPlace={onOpenPlace} />
+          <Bubble key={m.id} message={m} onOpenPlace={onOpenPlace} onOpenDish={(id) => { chat.setOpen(false); onOpenDish(id); }} />
         ))}
         {chat.sending && (
           <p className="flex items-center gap-2 text-sm text-night-muted">
@@ -137,7 +137,7 @@ export function ChatBot({ dishes, places, onOpenPlace }: Props) {
   );
 }
 
-function Bubble({ message: m, onOpenPlace }: { message: ChatMessage; onOpenPlace: (id: string) => void }) {
+function Bubble({ message: m, onOpenPlace, onOpenDish }: { message: ChatMessage; onOpenPlace: (id: string) => void; onOpenDish: (id: string) => void }) {
   if (m.role === "user") {
     return <p className="ml-auto w-fit max-w-[85%] whitespace-pre-line rounded-2xl rounded-br-sm bg-primary px-3 py-2 text-sm text-white">{m.text}</p>;
   }
@@ -152,12 +152,15 @@ function Bubble({ message: m, onOpenPlace }: { message: ChatMessage; onOpenPlace
         {m.dishes && m.dishes.length > 0 && (
           <ul className="grid grid-cols-2 gap-2">
             {m.dishes.map((d) => (
-              <li key={d.id} className="overflow-hidden rounded-md bg-night">
-                <img src={d.photo.src} alt={`${d.ko} ${d.en}`} loading="lazy" className="aspect-[4/3] w-full object-cover" />
-                <p className="px-2 py-1 text-xs">
-                  <Tr en={d.en} className="block font-bold" />
-                  <span className="block text-night-muted">{d.ko}</span>
-                </p>
+              <li key={d.id} className="overflow-hidden rounded-md bg-night hover:ring-1 hover:ring-primary">
+                {/* 누르면 맛집 지도의 그 음식 카드(먹을 수 있는 곳)로 이동 */}
+                <button type="button" onClick={() => onOpenDish(d.id)} className="block w-full text-left">
+                  <img src={d.photo.src} alt={`${d.ko} ${d.en}`} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                  <p className="px-2 py-1 text-xs">
+                    <Tr en={d.en} className="block font-bold" />
+                    <span className="block text-night-muted">{d.ko}</span>
+                  </p>
+                </button>
               </li>
             ))}
           </ul>

@@ -12,8 +12,8 @@ import { DishTile } from "./DishTile";
 import { MenuChecklist } from "./MenuChecklist";
 import { Modal } from "./Modal";
 
-export function MenuSection({ dishes, eateries }: { dishes: JejuDish[]; eateries: Eatery[] }) {
-  const m = useMenuPicker(dishes, eateries);
+export function MenuSection({ dishes, eateries, initialOpenId = null }: { dishes: JejuDish[]; eateries: Eatery[]; initialOpenId?: string | null }) {
+  const m = useMenuPicker(dishes, eateries, initialOpenId);
   const openedId = m.opened?.id;
 
   return (

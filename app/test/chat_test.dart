@@ -6,6 +6,7 @@ import 'package:jeju_hanbakwi/chat.dart';
 import 'package:jeju_hanbakwi/controllers/chat_controller.dart';
 import 'package:jeju_hanbakwi/screens/visitor/tangerine.dart';
 import 'package:jeju_hanbakwi/screens/visitor/chat_sheet.dart';
+import 'package:jeju_hanbakwi/screens/visitor/menu_view.dart';
 
 import 'visitor_support.dart';
 
@@ -131,6 +132,20 @@ void main() {
       expect(api.sent.single.$1, 'vegan food?');
       expect(find.text('vegan food?'), findsOneWidget);
       expect(find.textContaining('서버에 연결할 수 없어요'), findsOneWidget);
+    });
+
+    testWidgets('답에 나온 음식 카드를 누르면 챗봇이 닫히고 맛집 지도의 음식 상세가 열린다', (tester) async {
+      await pumpVisitor(tester, ChatFakeApi());
+      await tester.tap(find.byType(AskGyuliButton));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Halal food 할랄 메뉴'));
+      await tester.pumpAndSettle();
+      expect(find.byType(DishDetail), findsNothing);
+
+      await tester.tap(find.text('몸국').first); // 답 속 음식 카드
+      await tester.pumpAndSettle();
+      expect(find.byType(ChatPanel), findsNothing); // 챗봇 창은 닫힘
+      expect(find.byType(DishDetail), findsOneWidget); // 그 음식의 상세(먹을 수 있는 곳)
     });
   });
 }

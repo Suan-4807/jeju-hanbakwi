@@ -51,17 +51,20 @@ class MenuView extends StatelessWidget {
     );
   }
 
-  void _openDetail(BuildContext context, Dish dish) {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (_) => Theme(
-        data: Theme.of(context),
-        child: DishDetail(dish: dish, eateries: controller.eateriesOf(dish.id)),
-      ),
-    );
-  }
+  void _openDetail(BuildContext context, Dish dish) => showDishDetail(context, controller, dish);
+}
+
+/// 음식 상세 창(풀이 · 먹을 수 있는 곳). 맛집 지도 타일과 챗봇의 음식 카드가 함께 씁니다.
+void showDishDetail(BuildContext context, VisitorController controller, Dish dish) {
+  showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    builder: (_) => Theme(
+      data: Theme.of(context),
+      child: DishDetail(dish: dish, eateries: controller.eateriesOf(dish.id)),
+    ),
+  );
 }
 
 class _Checklist extends StatelessWidget {

@@ -11,6 +11,8 @@ import type { VisitorData } from "./useVisitorData";
 export function useVisitorGuide(data: VisitorData, initialFeature: Feature = "scenes") {
   const [feature, setFeature] = useState<Feature>(initialFeature);
   const [openedPlaceId, setOpenedPlaceId] = useState<string | null>(null);
+  // 챗봇의 음식 카드에서 온 요청: 맛집 지도를 새로 그리면서(key=n) 그 음식 상세를 바로 엽니다.
+  const [dishRequest, setDishRequest] = useState<{ id: string; n: number } | null>(null);
   const route = useRoute(data.places);
 
   return {
@@ -21,6 +23,14 @@ export function useVisitorGuide(data: VisitorData, initialFeature: Feature = "sc
     openPlace: setOpenedPlaceId,
     closePlace: () => setOpenedPlaceId(null),
     route,
+    dishRequest,
+    /** 음식 id 로 맛집 지도 탭의 그 음식 카드(상세 창)를 엽니다 */
+    openDish: (dishId: string) => {
+      setOpenedPlaceId(null);
+      setDishRequest((r) => ({ id: dishId, n: (r?.n ?? 0) + 1 }));
+      setFeature("menu");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    },
     /** 촬영지에서 바로 길찾기 탭으로 */
     routeTo: (placeId: string) => {
       route.setGoalId(placeId);

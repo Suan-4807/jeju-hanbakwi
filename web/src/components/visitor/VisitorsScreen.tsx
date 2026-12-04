@@ -93,7 +93,7 @@ function VisitorGuide({ data, initialFeature }: { data: VisitorData; initialFeat
             )}
           </header>
           {g.feature === "map" && <SceneMap places={g.data.places} eateries={g.data.eateries} onOpen={g.openPlace} />}
-          {g.feature === "menu" && <MenuSection dishes={g.data.dishes} eateries={g.data.eateries} />}
+          {g.feature === "menu" && <MenuSection key={g.dishRequest?.n ?? 0} dishes={g.data.dishes} eateries={g.data.eateries} initialOpenId={g.dishRequest?.id ?? null} />}
           {g.feature === "route" && <RouteSection route={g.route} />}
         </div>
       )}
@@ -102,7 +102,7 @@ function VisitorGuide({ data, initialFeature }: { data: VisitorData; initialFeat
         {g.openedPlace && <PlaceDetail place={g.openedPlace} onRoute={() => g.routeTo(g.openedPlace!.id)} />}
       </Modal>
 
-      <ChatBot dishes={g.data.dishes} places={g.data.places} onOpenPlace={g.openPlace} />
+      <ChatBot dishes={g.data.dishes} places={g.data.places} onOpenPlace={g.openPlace} onOpenDish={g.openDish} />
     </>
   );
 }

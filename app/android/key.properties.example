@@ -1,0 +1,6 @@
+# 이 파일을 key.properties 로 복사한 뒤 값을 채웁니다. key.properties 와 .jks 는 git 에 올라가지 않습니다.
+# 열쇠 만들기: docs/store-release.md 의 "2. 서명 열쇠 만들기"
+storePassword=
+keyPassword=
+keyAlias=upload
+storeFile=../upload-keystore.jks

@@ -245,6 +245,8 @@ VS Code 에서 저장소 폴더를 열고 `Ctrl+Shift+P` → `Tasks: Run Task`:
 | [화면 · 디자인 기준](docs/design.md) | 디자인 토큰, 화면 구성 |
 | [배포 안내](docs/deploy.md) | Supabase + Vercel 무료 등급에 올리는 순서 |
 | [운영과 수정](docs/operations.md) | "이걸 바꾸려면 어디를", 사고 대응 |
+| [개인정보 처리방침 · 동의서](docs/privacy.md) | 수집 항목 · 목적 · 보관 · 위탁 · 권리와 동의 받는 곳 (웹 `/privacy`, 앱 설정에도 있음) |
+| [스토어 올리기](docs/store-release.md) | 구글 플레이 · 앱 스토어 가입 조건 · 비용 · 업로드 조건과 단계별 튜토리얼 |
 | [체크리스트](docs/CHECKLIST.md) | 무엇을 확인했고 무엇이 남았는지 |
 | [일차별 브랜치](docs/steps.md) | 강사 원본의 `step-1` ~ `step-6` |
 | [사진 출처](docs/photo-credits.md) | 사진의 저작자와 라이선스 |

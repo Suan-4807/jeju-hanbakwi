@@ -1,5 +1,5 @@
 name: jeju_hanbakwi
-description: "A new Flutter project."
+description: "제주 한 바퀴 — 외국인 여행 준비 (촬영지 · 맛집 지도 · 챗봇 하루 · 리뷰)."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev

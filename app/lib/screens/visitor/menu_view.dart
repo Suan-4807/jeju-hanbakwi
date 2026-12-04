@@ -8,6 +8,7 @@ import '../../controllers/visitor_controller.dart';
 import '../../models/visitor.dart';
 import '../../theme.dart';
 import '../../visitor.dart';
+import 'review_section.dart';
 import 'visitor_widgets.dart';
 
 class MenuView extends StatelessWidget {
@@ -193,6 +194,7 @@ class DishDetail extends StatelessWidget {
             LinkButton(url: googleSearchUrl('${dish.en} Jeju'), icon: Icons.public, label: bi(context, '구글 지도', 'Google Maps (English)')),
             LinkButton(url: naverSearchUrl('제주 ${dish.ko}'), icon: Icons.place_outlined, label: bi(context, '네이버 지도', 'Naver Map (Korean)')),
           ]),
+          ReviewSection(kind: 'dish', target: dish.id),
         ],
       ),
     );

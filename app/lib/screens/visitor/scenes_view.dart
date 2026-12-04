@@ -9,6 +9,7 @@ import '../../models/visitor.dart';
 import '../../theme.dart';
 import '../../visitor.dart';
 import 'trailer_player.dart';
+import 'review_section.dart';
 import 'visitor_widgets.dart';
 
 class ScenesView extends StatelessWidget {
@@ -187,6 +188,7 @@ class PlaceDetail extends StatelessWidget {
             const SizedBox(height: 12),
             Text('${bi(context, '촬영지 출처', 'Source')}: ${place.sourceLabel}', style: const TextStyle(fontSize: 11, color: AppColors.nightMuted)),
           ],
+          ReviewSection(kind: 'place', target: place.id),
         ],
       ),
     );

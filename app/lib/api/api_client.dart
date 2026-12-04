@@ -15,6 +15,7 @@ import '../models/trip.dart';
 import '../models/usage.dart';
 import '../models/visitor.dart';
 import '../models/weather.dart';
+import '../reviews.dart';
 import '../visitor_plan.dart';
 
 /// 서버가 돌려준 오류(또는 서버에 닿지 못한 상황)를 한국어 메시지로 담습니다.
@@ -153,6 +154,26 @@ class ApiClient {
     return VisitorPlan.fromJson(await _send('POST', '/visitor/plan', body: {'days': days, 'message': message}, headers: headers)
         as Map<String, dynamic>);
   }
+
+  /// 촬영지 · 음식의 리뷰(개수 · 평균 · 최근 20개). kind 는 'place' 또는 'dish'.
+  Future<ReviewList> getReviews(String kind, String target) async =>
+      ReviewList.fromJson(await _get('/visitor/reviews', query: {'kind': kind, 'target': target}) as Map<String, dynamic>);
+
+  /// 리뷰 남기기(로그인 없음). 429 는 "너무 많이 남김", 422 는 "코멘트가 비었음".
+  Future<Review> postReview({
+    required String kind,
+    required String target,
+    required String nickname,
+    required int rating,
+    required String comment,
+  }) async =>
+      Review.fromJson(await _send('POST', '/visitor/reviews', body: {
+        'kind': kind,
+        'target': target,
+        'nickname': nickname,
+        'rating': rating,
+        'comment': comment,
+      }) as Map<String, dynamic>);
 
   // ---- 로그인이 필요한 주소 ----
 

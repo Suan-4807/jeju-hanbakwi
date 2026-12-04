@@ -7,6 +7,7 @@
 """
 
 import json
+import re
 
 from services.gemini import AIError
 from services.weather import fetch_jeju_weather
@@ -174,6 +175,40 @@ TOPICS += [
     },
 ]
 
+# 교통 · 길찾기 질문은 카드 대신 길찾기 탭으로 안내합니다(택시 · 버스 · 지도 앱 연결은 그 탭이 해 줍니다).
+TOPICS.append({
+    "words": ["택시", "버스", "공항", "교통", "길찾기", "가는 법", "가는법", "어떻게 가", "어떻게 타",
+              "taxi", "bus", "airport", "transport", "how do i get", "how to get", "出租车", "公交", "机场", "怎么去", "タクシー", "バス", "空港", "行き方"],
+    "reply": "이동은 위쪽 '길찾기' 탭이 도와줘요. 가고 싶은 촬영지를 고르면 택시 · 버스 · 걷기 안내와 네이버 · 카카오 · 구글 지도 연결이 나와요. "
+             "택시는 공항 · 항구 · 터미널 승강장에서 맨 앞 차를 타고, 한글 장소 이름을 보여 주세요. "
+             "· For getting around, open the 'Directions' tab: pick a filming spot to see taxi, bus and walking guides plus Naver, Kakao and Google Maps links. "
+             "Taxis wait at stands at the airport, ports and terminals — take the first car and show the driver the Korean place name.",
+    "places": [],
+    "dishes": [],
+})
+
+# 인사: 무엇을 물어볼 수 있는지 알려 줍니다(맨 앞 낱말이 인사일 때만).
+GREETING_RE = re.compile(r"\s*((hello|hi|hey)\b|안녕|하이|你好|こんにちは)")  # 영어는 낱말 단위로(history 는 제외)
+GREETING = {
+    "reply": "안녕하세요! 저는 하루예요. 음식 · 촬영지 · 날씨에 맞는 추천을 도와드려요. '오늘 날씨', '비 오는 날', '아이와 함께', '할랄 메뉴'처럼 물어보세요. "
+             "· Hi, I'm Haru! Ask me about food, filming spots or what suits today's weather — try 'today's weather', 'rainy day', 'with kids' or 'halal food'.",
+    "places": [],
+    "dishes": [],
+}
+
+# "어디서 먹어요?" 처럼 음식 이름과 함께 식당을 묻는 낱말
+WHERE_TO_EAT = ["어디서 먹", "어디에서 먹", "어디 가서 먹", "어디서 팔", "식당", "맛집", "where to eat", "where can i eat", "where can i find",
+                "where to find", "restaurant", "哪里吃", "在哪吃", "食堂", "どこで食べ", "レストラン"]
+
+# 식단 질문 뒤에 붙이는 설명(왜 이 카드를 골랐는지). 확인은 꼭 직원에게 하라고 안내합니다.
+FILTER_NOTES = {
+    "halal": "돼지고기 · 다른 고기 · 요리술이 든 음식은 뺐어요. 그래도 주문할 때 직원에게 꼭 확인하세요. "
+             "· I left out dishes with pork, other meat or cooking wine. Still, please confirm with the staff when you order.",
+    "vegan": "채식 음식만 골랐어요. 육수에 해산물이 들었는지는 직원에게 확인하세요. "
+             "· These are vegan-friendly dishes. Please ask the staff whether any broth contains seafood.",
+    "mild": "맵지 않은 음식만 골랐어요. · These dishes are not spicy.",
+}
+
 # "오늘 날씨" 질문(날씨를 알아야 답할 수 있는 질문). 위 상황 낱말이 없을 때만 오늘 제주 날씨를 받아 답합니다.
 WEATHER_WORDS = ["날씨", "weather", "天气", "天氣", "天気"]
 # 날씨 종류별 답 · 카드. {temp} 자리에는 섭씨 온도가 들어갑니다.
@@ -235,6 +270,19 @@ FALLBACK = (
 )
 
 
+def _where_to_eat(dish: dict, repo) -> str | None:
+    """그 음식을 파는 식당 이름 몇 곳을 글로 알려 줍니다(자세한 위치 · 메뉴 확인은 카드 상세 창). 없으면 None."""
+    sure, _maybe = repo.list_eateries_for(dish["source_id"])
+    if not sure:
+        return None
+    names_ko = " · ".join(e["name_ko"] for e in sure[:3])
+    names_en = ", ".join(e["name_en"] for e in sure[:3])
+    last = dish["name_ko"][-1]
+    topic_particle = "은" if "가" <= last <= "힣" and (ord(last) - 0xAC00) % 28 else "는"  # 받침이 있으면 은, 없으면 는
+    return (f"{dish['name_ko']}{topic_particle} {names_ko} 등에서 먹을 수 있어요. 카드를 눌러 식당 위치와 지도를 보세요. "
+            f"· You can eat {dish['name_en']} at {names_en} and more. Tap the card to see restaurants and maps.")
+
+
 def rule_answer(message: str, repo) -> dict:
     """낱말을 보고 고릅니다. 화면이 멈추지 않게 하는 최소한의 답입니다."""
     text = message.lower()
@@ -242,12 +290,17 @@ def rule_answer(message: str, repo) -> dict:
     places = repo.list_scene_places()
 
     picked_dishes = [d for d in dishes if d["name_ko"] in message or d["name_en"].lower() in text]
+    named_dishes = list(picked_dishes)  # 이름을 직접 말한 음식(식당을 물을 때 씁니다)
+    filter_note = None
     if _has(text, ["halal", "할랄", "清真", "ハラール"]):
         picked_dishes += [d for d in dishes if not (d.get("pork") or d.get("other_meat") or d.get("cooking_wine"))]
+        filter_note = FILTER_NOTES["halal"]
     if _has(text, ["vegan", "비건", "채식", "素食", "ヴィーガン"]):
         picked_dishes += [d for d in dishes if d.get("vegan")]
+        filter_note = FILTER_NOTES["vegan"]
     if _has(text, ["not spicy", "안 매운", "안매운", "不辣", "辛くない"]):
         picked_dishes += [d for d in dishes if d.get("spicy", 0) == 0]
+        filter_note = filter_note or FILTER_NOTES["mild"]
 
     picked_places = [
         p for p in places
@@ -263,6 +316,8 @@ def rule_answer(message: str, repo) -> dict:
 
     # 상황별 답: 맞는 상황이 있으면 그 설명과 카드를 앞에 둡니다(첫 번째 상황의 글을 씁니다).
     topic = next((t for t in TOPICS if _has(text, t["words"])), None)
+    if not topic and GREETING_RE.match(text) and len(text) <= 25:
+        topic = GREETING
     if topic:
         by_id = {d["source_id"]: d for d in dishes}
         picked_dishes = [by_id[i] for i in topic["dishes"] if i in by_id] + picked_dishes
@@ -294,10 +349,18 @@ def rule_answer(message: str, repo) -> dict:
 
     dish_ids = _keep_known([d["source_id"] for d in picked_dishes], {d["source_id"] for d in dishes})
     place_ids = _keep_known([p["source_id"] for p in picked_places], {p["source_id"] for p in places})
+    where_reply = None
+    if not topic and named_dishes and _has(text, WHERE_TO_EAT):
+        where_reply = _where_to_eat(named_dishes[0], repo)
+        dish_ids = [named_dishes[0]["source_id"]] + [i for i in dish_ids if i != named_dishes[0]["source_id"]]
     if topic:
         reply = topic["reply"]
+    elif where_reply:
+        reply = where_reply
     elif general:
         reply = (WEATHER_FAILED if weather_failed else "") + general["reply"]
+    elif filter_note and dish_ids:
+        reply = filter_note + " 카드를 눌러 자세히 보세요. · Tap a card for details."
     elif dish_ids or place_ids:
         reply = "이런 걸 찾았어요! 카드를 눌러 자세히 보세요. · Here's what I found! Tap a card for details."
     else:

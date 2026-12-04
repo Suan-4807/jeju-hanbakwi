@@ -100,7 +100,7 @@ def test_rule_answer_halal_and_unknown():
     repo.dishes[0]["pork"] = True  # 몸국은 돼지고기
     halal = rule_answer("halal food please", repo)
     assert halal["dish_ids"] == ["hoedeopbap"]
-    unknown = rule_answer("hello", repo)
+    unknown = rule_answer("asdf qwer", repo)
     assert unknown["dish_ids"] == [] and unknown["place_ids"] == []
     assert unknown["reply"].startswith("Hmm") and "비 오는 날" in unknown["reply"]  # 영어 먼저, 물어볼 예를 알려 줌
 
@@ -244,3 +244,52 @@ def test_fetch_weather_failure_returns_none(monkeypatch):
     assert first == {"temp": 10, "kind": "mild"}
     assert weather.fetch_jeju_weather() == first and len(calls) == 1
     weather._cache.update(at=0.0, value=None)
+
+
+# ---------- 식당 · 교통 · 인사 · 식단 설명 ----------
+
+def test_where_to_eat_names_restaurants():
+    """'고기국수 어디서 먹어요?' → 식당 이름을 글로 알려 주고 그 음식 카드를 맨 앞에"""
+    from tests.fakes import make_dish, make_eatery
+    repo = _repo_with_cards()
+    next(d for d in repo.dishes if d["source_id"] == "gogi-guksu")["name_ko"] = "고기국수"  # 한글 이름으로 물을 수 있게
+    repo.eateries = [make_eatery("woodong-sikdang", ["gogi-guksu"]), make_eatery("other", ["momguk"])]
+    ans = rule_answer("고기국수 어디서 먹어요?", repo)
+    assert "woodong-sikdang" in ans["reply"] and "other" not in ans["reply"]
+    assert ans["dish_ids"][0] == "gogi-guksu"
+    # 식당 자료가 없으면 예전처럼 카드만
+    repo.eateries = []
+    assert "이런 걸 찾았어요" in rule_answer("고기국수 어디서 먹어요?", repo)["reply"]
+
+
+def test_transport_questions_point_to_directions_tab():
+    repo = _repo_with_cards()
+    for q in ["택시 어떻게 타요", "공항에서 숙소까지 가는 법", "How do I get from the airport?"]:
+        reply = rule_answer(q, repo)["reply"]
+        assert "Directions" in reply and "Hmm" not in reply, q
+
+
+def test_greeting_explains_what_to_ask():
+    repo = _repo_with_cards()
+    for q in ["hello", "안녕하세요", "Hi!"]:
+        ans = rule_answer(q, repo)
+        assert "Haru" in ans["reply"] and ans["dish_ids"] == [], q
+    # 'hi' 로 시작하는 다른 낱말은 인사가 아니다
+    assert "Haru" not in rule_answer("history of Jeju", repo)["reply"]
+
+
+def test_diet_answers_explain_the_choice():
+    from tests.fakes import make_dish
+    repo = _repo_with_cards()
+    repo.dishes.append({**make_dish("vegan-dish", "채식"), "vegan": True})
+    assert "pork" in rule_answer("halal food please", repo)["reply"]
+    assert "vegan" in rule_answer("vegan options?", repo)["reply"].lower()
+
+
+def test_where_to_eat_uses_correct_korean_particle():
+    from tests.fakes import make_dish, make_eatery
+    repo = _repo_with_cards()
+    repo.dishes += [make_dish("a", "고기국수"), make_dish("b", "갈치국")]
+    repo.eateries = [make_eatery("x", ["a", "b"])]
+    assert "고기국수는 x" in rule_answer("고기국수 어디서 먹어요", repo)["reply"]  # 받침 없음
+    assert "갈치국은 x" in rule_answer("갈치국 어디서 먹어요", repo)["reply"]          # 받침 있음

@@ -23,3 +23,27 @@ export function heroPicks(places: ScenePlace[], limit = HERO_LIMIT): ScenePlace[
 export function nextIndex(current: number, count: number): number {
   return count <= 0 ? 0 : (current + 1) % count;
 }
+
+/** 0 이상 1 미만의 수를 돌려주는 함수(기본은 Math.random, 테스트에서는 고정된 값을 넣습니다) */
+export type Rand = () => number;
+
+function shuffle<T>(items: T[], rand: Rand): T[] {
+  const a = [...items];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/** 예고편이 있는 작품 중 무작위로 limit 개, 작품마다 그 작품의 촬영지 한 곳을 무작위로. 부를 때마다 달라집니다. */
+export function randomHeroPicks(places: ScenePlace[], limit = HERO_LIMIT, rand: Rand = Math.random): ScenePlace[] {
+  const byShow = new Map<string, ScenePlace[]>();
+  for (const p of places) {
+    const show = showOf(p);
+    if (!show.video) continue;
+    byShow.set(show.id, [...(byShow.get(show.id) ?? []), p]);
+  }
+  const picks = [...byShow.values()].map((list) => list[Math.floor(rand() * list.length)]);
+  return shuffle(picks, rand).slice(0, limit);
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { heroPicks, nextIndex } from "./hero";
+import { heroPicks, nextIndex, randomHeroPicks } from "./hero";
 import { SCENE_PLACES, showOf } from "./screen-places";
 import { youtubeHeroUrl } from "./youtube";
 
@@ -31,5 +31,19 @@ describe("배너에 보여 줄 촬영지", () => {
 
   it("배너 사진 주소는 고해상도 장면", () => {
     expect(youtubeHeroUrl("abc")).toBe("https://i.ytimg.com/vi/abc/maxresdefault.jpg");
+  });
+
+  it("무작위로 뽑아도 조건(예고편 · 작품당 한 곳 · 최대 5곳)은 같고, 값에 따라 달라진다", () => {
+    let seed = 1;
+    const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const results = Array.from({ length: 6 }, () => randomHeroPicks(SCENE_PLACES, 5, rand));
+    for (const r of results) {
+      expect(r.length).toBeLessThanOrEqual(5);
+      expect(r.every((p) => showOf(p).video)).toBe(true);
+      const shows = r.map((p) => showOf(p).id);
+      expect(new Set(shows).size).toBe(shows.length);
+    }
+    expect(new Set(results.map((r) => r.map((p) => p.id).join())).size).toBeGreaterThan(1);
+    expect(randomHeroPicks([])).toEqual([]);
   });
 });

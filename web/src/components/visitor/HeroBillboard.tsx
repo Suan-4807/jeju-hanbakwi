@@ -2,10 +2,10 @@
 
 // 첫 화면 맨 위 큰 배너(넷플릭스식): 대표 촬영지를 화면 가득 사진으로 보여 주고 몇 초마다 다음 장면으로 바꿉니다.
 // 사진은 공식 예고편의 장면(유튜브가 주는 이미지). 마우스를 올리거나 키보드로 들어오면 멈추고, "움직임 줄이기" 설정이면 자동으로 넘기지 않습니다.
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { Info, Play } from "lucide-react";
 import { Bi, Tr } from "@/components/Bi";
-import { heroPicks, nextIndex } from "@/lib/hero";
+import { nextIndex, randomHeroPicks } from "@/lib/hero";
 import { showOf, type ScenePlace, type ShowKind } from "@/lib/screen-places";
 import { youtubeFrameUrl, youtubeHeroUrl } from "@/lib/youtube";
 
@@ -19,16 +19,20 @@ const INTERVAL_MS = 7000;
 type Props = { places: ScenePlace[]; onOpen: (id: string) => void; onRoute: (id: string) => void };
 
 export function HeroBillboard({ places, onOpen, onRoute }: Props) {
-  const picks = useMemo(() => heroPicks(places), [places]);
+  // 열 때마다 다른 5곳(작품)을 무작위로 뽑고, 한 바퀴를 다 돌면 다시 새로 뽑습니다
+  const [picks, setPicks] = useState(() => randomHeroPicks(places));
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     if (picks.length < 2 || paused) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(() => setIndex((i) => nextIndex(i, picks.length)), INTERVAL_MS);
+    const timer = window.setInterval(() => {
+      if (index + 1 >= picks.length) setPicks(randomHeroPicks(places));
+      setIndex(nextIndex(index, picks.length));
+    }, INTERVAL_MS);
     return () => window.clearInterval(timer);
-  }, [picks.length, paused, index]);
+  }, [picks.length, paused, index, places]);
 
   if (picks.length === 0) return null;
   const current = picks[Math.min(index, picks.length - 1)];

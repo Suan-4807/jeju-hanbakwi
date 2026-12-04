@@ -36,7 +36,9 @@ class ChatCopy {
 class VisitorCopy {
   static const navLabel = '여행 준비';
   static const navLabelEn = 'Plan Your Jeju Trip';
-  static const badge = ('기업 과제 · 학습용 샘플', 'Company project · Learning sample');
+  // 좁은 화면의 아래 탭에 쓰는 짧은 이름(웹 brand.ts 의 short 와 같음)
+  static const navShortKo = '여행 준비';
+  static const navShortEn = 'Plan Trip';
   static const mapTitle = ('K-드라마 촬영지 지도', 'K-Drama Filming Map');
   static const mapHint = ('깃발을 누르면 장소와 예고편이 열려요.', 'Tap a flag to see the place and its trailer.');
   static const scenesTitle = ('드라마·영화 속 제주, 골라 보세요', 'Pick a Jeju spot from K-dramas and films');
@@ -60,6 +62,8 @@ class VisitorCopy {
 class PlannerCopy {
   static const navLabel = 'AI 여행 플래너';
   static const navLabelEn = 'AI Trip Planner';
+  static const navShortKo = 'AI 플래너';
+  static const navShortEn = 'AI Planner';
   static const title = ('드라마 촬영지로 짜는 제주 여행', 'Plan a Jeju trip around K-drama spots');
   static const lead = (
     '며칠 머무는지와 바라는 것을 적으면, 촬영지와 제주 음식으로 일정을 짜 드려요.',

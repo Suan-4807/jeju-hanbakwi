@@ -23,7 +23,7 @@ Future<void> main() async {
   await aiKey.load();
 
   // 2-1) 고른 언어(영어 · 중국어 · 일본어)를 기기 저장소에서 꺼냅니다(없으면 영어).
-  final lang = LangController(const SecureKeyVault(name: 'jeju_hanbakwi_lang'));
+  final lang = LangController(const SecureKeyVault(name: 'jeju_hanbakwi_lang'), const SecureKeyVault(name: 'jeju_hanbakwi_show_ko'));
   await lang.load();
 
   // 2-2) 개인정보 동의 여부를 기기 저장소에서 꺼냅니다(없으면 동의 안 함).

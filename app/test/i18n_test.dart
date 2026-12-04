@@ -33,7 +33,8 @@ void main() {
       VisitorCopy.scenesTitle.$2,
       VisitorCopy.menuTitle.$2,
       VisitorCopy.mapTitle.$2,
-      VisitorCopy.badge.$2,
+      VisitorCopy.navShortEn,
+      PlannerCopy.navShortEn,
       PlannerCopy.title.$2,
       PlannerCopy.days.$2,
       PlannerCopy.wish.$2,
@@ -76,7 +77,27 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.textContaining('ドラマ・映画の中の済州'), findsWidgets);
-    expect(find.textContaining('드라마·영화 속 제주'), findsWidgets); // 한국어는 그대로
     expect(find.textContaining('Jeju on Screen'), findsNothing);
+  });
+
+  test('한국어 함께 보기: 기본은 꺼짐, 켜면 저장되고 다시 켜도 유지된다', () async {
+    final lang = MemoryKeyVault();
+    final ko = MemoryKeyVault();
+    final c = LangController(lang, ko);
+    expect(c.showKo, false);
+    await c.setShowKo(true);
+    final again = LangController(lang, ko);
+    await again.load();
+    expect(again.showKo, true);
+  });
+
+  testWidgets('화면: 한국어 함께 보기를 켜면 한국어 줄이 나타난다', (tester) async {
+    await pumpVisitor(tester, VisitorFakeApi());
+    expect(find.textContaining('드라마·영화 속 제주'), findsWidgets); // pumpVisitor 는 켠 채로 띄움
+    await tester.tap(find.byIcon(Icons.translate).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.textContaining('Show Korean'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('드라마·영화 속 제주'), findsNothing);
   });
 }

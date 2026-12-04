@@ -79,8 +79,6 @@ class _VisitorPlannerScreenState extends State<VisitorPlannerScreen> {
                   child: ListView(
                     padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
                     children: [
-                      Text(bi(context, VisitorCopy.badge.$1, VisitorCopy.badge.$2), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary)),
-                      const SizedBox(height: 10),
                       const BiTitle(PlannerCopy.title),
                       const SizedBox(height: 6),
                       BiText(PlannerCopy.lead.$1, PlannerCopy.lead.$2, style: const TextStyle(fontSize: 13, color: AppColors.nightMuted)),

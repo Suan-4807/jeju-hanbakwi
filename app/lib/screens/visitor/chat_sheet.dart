@@ -12,37 +12,36 @@ import '../../theme.dart';
 import 'tangerine.dart';
 import 'visitor_widgets.dart';
 
-/// 오른쪽 아래에 떠 있는 "하루에게 묻기" 버튼
+/// 오른쪽 아래에 떠 있는 "하루에게 묻기" 버튼. 작은 동그라미라 내용을 덜 가리고,
+/// [hidden] 이면(아래로 스크롤하는 동안) 아래로 내려가며 사라집니다.
 class AskGyuliButton extends StatelessWidget {
-  const AskGyuliButton({super.key, required this.onTap});
+  const AskGyuliButton({super.key, required this.onTap, this.hidden = false});
   final VoidCallback onTap;
+  final bool hidden;
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: AppColors.nightRaised,
-      shape: const StadiumBorder(side: BorderSide(color: AppColors.primary, width: 2)),
-      elevation: 6,
-      child: InkWell(
-        customBorder: const StadiumBorder(),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(5, 5, 16, 5),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Tangerine(size: 48),
-              const SizedBox(width: 6),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(tr(context, ChatCopy.open.$2),
-                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.nightText)),
-                  Text(ChatCopy.open.$1, style: const TextStyle(fontSize: 11, color: AppColors.nightMuted)),
-                ],
+    return IgnorePointer(
+      ignoring: hidden,
+      child: AnimatedSlide(
+        duration: const Duration(milliseconds: 200),
+        offset: hidden ? const Offset(0, 1.5) : Offset.zero,
+        child: AnimatedOpacity(
+          duration: const Duration(milliseconds: 200),
+          opacity: hidden ? 0 : 1,
+          child: Semantics(
+            button: true,
+            label: bi(context, ChatCopy.open.$1, ChatCopy.open.$2),
+            child: Material(
+              color: AppColors.nightRaised,
+              shape: const CircleBorder(side: BorderSide(color: AppColors.primary, width: 2)),
+              elevation: 6,
+              child: InkWell(
+                customBorder: const CircleBorder(),
+                onTap: onTap,
+                child: const Padding(padding: EdgeInsets.all(4), child: Tangerine(size: 48)),
               ),
-            ],
+            ),
           ),
         ),
       ),

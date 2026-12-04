@@ -14,14 +14,14 @@ class HomeShell extends StatelessWidget {
   const HomeShell({super.key});
 
   static const _tabs = [
-    (icon: Icons.movie_outlined, selected: Icons.movie, ko: VisitorCopy.navLabel, en: VisitorCopy.navLabelEn),
-    (icon: Icons.auto_awesome_outlined, selected: Icons.auto_awesome, ko: PlannerCopy.navLabel, en: PlannerCopy.navLabelEn),
+    (icon: Icons.movie_outlined, selected: Icons.movie, ko: VisitorCopy.navShortKo, en: VisitorCopy.navShortEn),
+    (icon: Icons.auto_awesome_outlined, selected: Icons.auto_awesome, ko: PlannerCopy.navShortKo, en: PlannerCopy.navShortEn),
     (icon: Icons.luggage_outlined, selected: Icons.luggage, ko: '내 여행', en: 'My Trips'),
   ];
 
-  // 외국인 대상이라 고른 언어를 윗줄, 한국어를 아랫줄에 둡니다(웹 아래 탭과 같은 모양).
+  // 외국인 대상이라 고른 언어만(한국어 함께 보기를 켜면 아랫줄에 한국어)(웹 아래 탭과 같은 모양).
   static String _label(BuildContext context, ({IconData icon, IconData selected, String ko, String en}) t) =>
-      '${tr(context, t.en)}\n${t.ko}';
+      showKoOf(context) ? '${tr(context, t.en)}\n${t.ko}' : tr(context, t.en);
 
   @override
   Widget build(BuildContext context) {
@@ -66,7 +66,7 @@ class HomeShell extends StatelessWidget {
         return Scaffold(
           body: body,
           bottomNavigationBar: NavigationBar(
-            height: 88, // 두 줄 이름이 들어가게
+            height: 72, // 한국어 함께 보기를 켜면 두 줄
             selectedIndex: shell.tab,
             onDestinationSelected: shell.goTab,
             destinations: [

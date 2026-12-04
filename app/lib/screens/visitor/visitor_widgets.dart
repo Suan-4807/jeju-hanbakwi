@@ -23,7 +23,8 @@ class BiText extends StatelessWidget {
       children: [
         // 외국인 대상이라 고른 언어를 위(크게), 한국어를 아래(작고 옅게)에 둡니다.
         Text(tr(context, en), style: s, maxLines: maxLines, overflow: maxLines == null ? null : TextOverflow.ellipsis),
-        Text(ko, maxLines: maxLines, overflow: maxLines == null ? null : TextOverflow.ellipsis, style: s.copyWith(fontSize: (s.fontSize ?? 14) * 0.8, color: AppColors.nightMuted, fontWeight: FontWeight.w400)),
+        if (showKoOf(context))
+          Text(ko, maxLines: maxLines, overflow: maxLines == null ? null : TextOverflow.ellipsis, style: s.copyWith(fontSize: (s.fontSize ?? 14) * 0.8, color: AppColors.nightMuted, fontWeight: FontWeight.w400)),
       ],
     );
   }

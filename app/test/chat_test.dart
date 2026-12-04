@@ -5,6 +5,7 @@ import 'package:jeju_hanbakwi/api/api_client.dart';
 import 'package:jeju_hanbakwi/chat.dart';
 import 'package:jeju_hanbakwi/controllers/chat_controller.dart';
 import 'package:jeju_hanbakwi/screens/visitor/tangerine.dart';
+import 'package:jeju_hanbakwi/screens/visitor/chat_sheet.dart';
 
 import 'visitor_support.dart';
 
@@ -103,9 +104,9 @@ void main() {
   group('화면', () {
     testWidgets('하루 버튼 → 빠른 질문 → 답 · 카드 · 문장이 보인다', (tester) async {
       await pumpVisitor(tester, ChatFakeApi());
-      expect(find.text('하루에게 묻기'), findsOneWidget);
+      expect(find.byType(AskGyuliButton), findsOneWidget);
 
-      await tester.tap(find.text('하루에게 묻기'));
+      await tester.tap(find.byType(AskGyuliButton));
       await tester.pumpAndSettle();
       expect(find.textContaining('하루'), findsWidgets);
       expect(find.byType(Tangerine), findsWidgets);
@@ -120,7 +121,7 @@ void main() {
     testWidgets('글을 써서 보내고, 서버가 꺼져 있으면 안내를 보여 준다', (tester) async {
       final api = ChatFakeApi(chatFail: true);
       await pumpVisitor(tester, api);
-      await tester.tap(find.text('하루에게 묻기'));
+      await tester.tap(find.byType(AskGyuliButton));
       await tester.pumpAndSettle();
 
       await tester.enterText(find.byType(TextField), 'vegan food?');

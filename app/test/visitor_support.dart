@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:jeju_hanbakwi/api/api_client.dart';
 import 'package:jeju_hanbakwi/app.dart';
 import 'package:jeju_hanbakwi/auth/auth_service.dart';
+import 'package:jeju_hanbakwi/controllers/lang_controller.dart';
 import 'package:jeju_hanbakwi/models/visitor.dart';
 
 import 'support.dart';
@@ -95,8 +96,9 @@ Future<void> pumpVisitor(WidgetTester tester, FakeApi api) async {
   tester.view.physicalSize = const Size(400, 900);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  await tester.pumpWidget(JejuApp(api: api, auth: AuthService.disabled()));
+  // 한국어 함께 보기를 켠 모양으로 띄웁니다(기본은 꺼짐: 아래 i18n_test 에서 따로 확인)
+  await tester.pumpWidget(JejuApp(api: api, auth: AuthService.disabled(), lang: LangController()..showKo = true));
   await tester.pumpAndSettle();
-  await tester.tap(find.text('Plan Your Jeju Trip\n여행 준비'));
+  await tester.tap(find.textContaining('Plan Trip'));
   await tester.pumpAndSettle();
 }

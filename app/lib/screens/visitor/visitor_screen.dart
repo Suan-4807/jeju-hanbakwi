@@ -9,6 +9,7 @@ import '../../app_scope.dart';
 import '../../brand.dart';
 import '../../controllers/chat_controller.dart';
 import '../../controllers/visitor_controller.dart';
+import '../../scroll_hide.dart';
 import '../../theme.dart';
 import '../../widgets/state_views.dart';
 import 'chat_sheet.dart';
@@ -32,7 +33,15 @@ class _VisitorScreenState extends State<VisitorScreen> {
   late final VisitorController _controller;
   ChatController? _chat; // 하루 챗봇. 처음 열 때 만들고, 닫았다 열어도 대화가 이어집니다.
   final _scroll = ScrollController();
+  final _fabHidden = ValueNotifier<bool>(false); // 아래로 스크롤하는 동안 하루 버튼 숨김
+  ScrollHideState _hide = const ScrollHideState();
   bool _started = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _scroll.addListener(_onScroll);
+  }
 
   @override
   void didChangeDependencies() {
@@ -47,8 +56,16 @@ class _VisitorScreenState extends State<VisitorScreen> {
   void dispose() {
     _controller.dispose();
     _chat?.dispose();
+    _scroll.removeListener(_onScroll);
     _scroll.dispose();
+    _fabHidden.dispose();
     super.dispose();
+  }
+
+  void _onScroll() {
+    if (!_scroll.hasClients) return;
+    _hide = nextScroll(_hide, _scroll.offset);
+    if (_fabHidden.value != _hide.hidden) _fabHidden.value = _hide.hidden;
   }
 
   void _openChat(BuildContext context) {
@@ -70,7 +87,10 @@ class _VisitorScreenState extends State<VisitorScreen> {
           floatingActionButton: ListenableBuilder(
             listenable: _controller,
             builder: (context, _) =>
-                _controller.data == null ? const SizedBox.shrink() : AskGyuliButton(onTap: () => _openChat(context)),
+                _controller.data == null ? const SizedBox.shrink() : ValueListenableBuilder<bool>(
+                    valueListenable: _fabHidden,
+                    builder: (context, hidden, _) => AskGyuliButton(hidden: hidden, onTap: () => _openChat(context)),
+                  ),
           ),
           body: SafeArea(
             child: ListenableBuilder(
@@ -88,13 +108,11 @@ class _VisitorScreenState extends State<VisitorScreen> {
                     maxWidth: 960,
                     child: ListView(
                       controller: _scroll,
-                      padding: const EdgeInsets.fromLTRB(16, 16, 16, 112), // 아래 하루 버튼에 가리지 않게
+                      padding: const EdgeInsets.fromLTRB(16, 16, 16, 88), // 아래 하루 버튼에 가리지 않게
                       children: [
                         // 맨 위 줄: 과제 표시와 오른쪽 위 언어 단추
                         Row(children: [
-                          Expanded(
-                            child: Text(bi(context, VisitorCopy.badge.$1, VisitorCopy.badge.$2), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary)),
-                          ),
+                          const Spacer(),
                           const LangButton(color: AppColors.nightText),
                         ]),
                         const SizedBox(height: 4),

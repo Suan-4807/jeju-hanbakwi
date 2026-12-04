@@ -1,5 +1,5 @@
 // 길찾기: 도착지(촬영지)와 출발지를 고르면 거리 · 걷는 시간을 어림하고,
-// 구글 지도(영어) · 네이버 지도(한국어) · 네이버 지도 앱과 기사님께 보여 줄 한글 카드로 이어 줍니다.
+// 구글 지도(영어) · 네이버 지도 · 카카오맵, 택시 안내와 기사님께 보여 줄 한글 카드로 이어 줍니다.
 import 'package:flutter/material.dart';
 
 import '../../controllers/lang_controller.dart';
@@ -91,7 +91,11 @@ class RouteView extends StatelessWidget {
                   LinkButton(url: googleTransitUrl(target, start), icon: Icons.public, label: bi(context, '구글 지도 대중교통', 'Google Maps transit'), primary: true),
                   LinkButton(url: naverSearchUrl(goal.ko), icon: Icons.place_outlined, label: bi(context, '네이버 지도', 'Naver Map (Korean)')),
                   LinkButton(url: naverAppRouteUrl(target, start), icon: Icons.smartphone, label: bi(context, '네이버 지도 앱', 'Naver Map app')),
+                  LinkButton(url: kakaoWebRouteUrl(target, start), icon: Icons.place_outlined, label: bi(context, '카카오맵', 'KakaoMap (Korean)')),
+                  LinkButton(url: kakaoAppRouteUrl(target, start), icon: Icons.smartphone, label: bi(context, '카카오맵 앱', 'KakaoMap app')),
                 ]),
+                const SizedBox(height: 14),
+                const _TaxiGuide(),
               ],
             ),
           ),
@@ -107,6 +111,43 @@ class RouteView extends StatelessWidget {
           ],
         ),
       ],
+    );
+  }
+}
+
+/// 택시 타는 법(외국인용 짧은 안내). 한글 카드는 아래에 따로 있습니다.
+class _TaxiGuide extends StatelessWidget {
+  const _TaxiGuide();
+
+  static const _tips = [
+    ('아래 카드의 한글 문장을 운전기사에게 보여 주세요.', 'Show the Korean card below to the driver.'),
+    ('공항 · 항구 · 터미널에는 택시 승강장이 있어요. 줄 서 있는 택시를 타면 됩니다.', 'Airports, ports and terminals have taxi stands. Just take the next taxi in line.'),
+    ('도시 밖에서는 택시가 드물어요. 카카오 T 앱으로 부르거나 숙소에 호출을 부탁하세요.', 'Taxis are scarce outside towns. Call one with the Kakao T app, or ask your hotel to call.'),
+    ('미터기로 요금이 나와요. 내릴 때 운전기사에게 직접 내면 됩니다(카드 · 현금).', 'The fare runs on the meter. Pay the driver when you get off (card or cash).'),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(color: AppColors.night, borderRadius: BorderRadius.circular(8)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          const Icon(Icons.local_taxi, size: 18),
+          const SizedBox(width: 6),
+          Flexible(child: Text(bi(context, '택시 타는 법', 'How to take a taxi'), style: const TextStyle(fontWeight: FontWeight.w700))),
+        ]),
+        const SizedBox(height: 6),
+        for (final t in _tips)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 4),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const Text('•  ', style: TextStyle(color: AppColors.nightMuted)),
+              Expanded(child: BiText(t.$1, t.$2, style: const TextStyle(fontSize: 13, color: AppColors.nightMuted))),
+            ]),
+          ),
+      ]),
     );
   }
 }

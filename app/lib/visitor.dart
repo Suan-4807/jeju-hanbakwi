@@ -201,6 +201,20 @@ String naverAppRouteUrl(Point goal, Point? start) => Uri(scheme: 'nmap', host: '
       'appname': 'jeju-hanbakwi',
     }).toString();
 
+// 카카오맵: 웹 링크는 앱이 없어도 열리고, kakaomap:// 은 앱이 있을 때만 열립니다.
+// 웹 링크는 "이름,위도,경도" 를 쉼표로 이어 붙이므로 이름 안의 쉼표 · 슬래시는 뺍니다.
+String _kakaoPoint(Point p) => '${p.ko.replaceAll(RegExp(r'[,/]'), ' ')},${p.lat},${p.lng}';
+
+String kakaoWebRouteUrl(Point goal, Point? start) => start == null
+    ? 'https://map.kakao.com/link/to/${Uri.encodeComponent(_kakaoPoint(goal))}'
+    : 'https://map.kakao.com/link/by/traffic/${Uri.encodeComponent(_kakaoPoint(start))}/${Uri.encodeComponent(_kakaoPoint(goal))}';
+
+String kakaoAppRouteUrl(Point goal, Point? start) => Uri(scheme: 'kakaomap', host: 'route', queryParameters: {
+      'ep': '${goal.lat},${goal.lng}',
+      'by': 'PUBLICTRANSIT',
+      if (start != null) 'sp': '${start.lat},${start.lng}',
+    }).toString();
+
 String googleSearchUrl(String query) =>
     Uri.https('www.google.com', '/maps/search/', {'api': '1', 'query': query, 'hl': 'en'}).toString();
 

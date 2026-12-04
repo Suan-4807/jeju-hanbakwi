@@ -101,6 +101,17 @@ void main() {
       expect(naverAppRouteUrl(goal, startPoints.first), startsWith('nmap://route/public?'));
       expect(naverSearchUrl('성산일출봉'), contains('map.naver.com'));
     });
+
+    test('카카오맵 주소: 웹은 도착지/대중교통 링크, 앱은 kakaomap://route', () {
+      const goal = (ko: '성산일출봉', en: 'Seongsan', lat: 33.45, lng: 126.94);
+      expect(Uri.decodeComponent(kakaoWebRouteUrl(goal, null)), 'https://map.kakao.com/link/to/성산일출봉,33.45,126.94');
+      expect(Uri.decodeComponent(kakaoWebRouteUrl(goal, startPoints.first)), contains('/link/by/traffic/${startPoints.first.ko},'));
+      final app = Uri.parse(kakaoAppRouteUrl(goal, startPoints.first));
+      expect(app.scheme, 'kakaomap');
+      expect(app.queryParameters['ep'], '33.45,126.94');
+      expect(app.queryParameters['by'], 'PUBLICTRANSIT');
+      expect(Uri.parse(kakaoAppRouteUrl(goal, null)).queryParameters.containsKey('sp'), isFalse);
+    });
   });
 
   group('VisitorController', () {

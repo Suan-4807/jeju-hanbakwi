@@ -293,3 +293,74 @@ def test_where_to_eat_uses_correct_korean_particle():
     repo.eateries = [make_eatery("x", ["a", "b"])]
     assert "고기국수는 x" in rule_answer("고기국수 어디서 먹어요", repo)["reply"]  # 받침 없음
     assert "갈치국은 x" in rule_answer("갈치국 어디서 먹어요", repo)["reply"]          # 받침 있음
+
+
+# ---------- 이전 대화 기억 (규칙 답) ----------
+
+def _memory_repo():
+    from tests.fakes import make_dish, make_eatery, make_place
+    repo = FakeRepo()
+    repo.places = [make_place(f"p{i}", f"장소{i}", "netflix") for i in range(10)]
+    repo.dishes = [make_dish(f"d{i}", f"음식{i}") for i in range(10)]
+    repo.eateries = [make_eatery("sikdang", ["d0"])]
+    return repo
+
+
+def _turn(user, bot="답"):
+    return [{"role": "user", "text": user}, {"role": "bot", "text": bot}]
+
+
+def test_more_gives_next_batch_without_repeating():
+    """'음식0 알려줘' → '더 보여 줘' → '또 더 보여 줘': 보여 준 카드를 빼고 새 묶음, 계속 겹치지 않는다"""
+    repo = _memory_repo()
+    first = rule_answer("음식0 알려줘", repo)
+    assert first["dish_ids"] == ["d0"]
+    h1 = _turn("음식0 알려줘")
+    second = rule_answer("더 보여 줘", repo, h1)
+    assert second["dish_ids"] == ["d1", "d2", "d3", "d4"] and "more" in second["reply"]
+    h2 = h1 + _turn("더 보여 줘")
+    third = rule_answer("another one please", repo, h2)
+    assert third["dish_ids"] == ["d5", "d6", "d7", "d8"]  # 같은 묶음이 되풀이되지 않음
+    h3 = h2 + _turn("another one please")
+    fourth = rule_answer("more", repo, h3)
+    assert fourth["dish_ids"] == ["d9"]
+    fifth = rule_answer("더 보여 줘", repo, h3 + _turn("more"))
+    assert fifth["dish_ids"] == [] and "That's all" in fifth["reply"]  # 다 보여 줬으면 솔직히 알림
+
+
+def test_more_with_no_previous_cards_is_not_special():
+    repo = _memory_repo()
+    ans = rule_answer("더 보여 줘", repo, _turn("hello"))  # 앞 답에 카드가 없으면 후속 질문이 아님
+    assert ans["dish_ids"] == [] and ans["place_ids"] == []
+
+
+def test_where_to_eat_follow_up_uses_previous_dish():
+    """'음식0 알려줘' → '그 식당은 어디?': 앞에 나온 음식의 식당 이름"""
+    repo = _memory_repo()
+    first = rule_answer("음식0 알려줘", repo)
+    assert first["dish_ids"] == ["d0"]
+    ans = rule_answer("그 식당은 어디야?", repo, _turn("음식0 알려줘"))
+    assert "sikdang" in ans["reply"] and ans["dish_ids"] == ["d0"]
+
+
+def test_transport_follow_up_attaches_previous_place():
+    """'장소3 보여줘' → '거기 어떻게 가요?': 길찾기 안내 + 그 장소 카드"""
+    repo = _memory_repo()
+    ans = rule_answer("거기 어떻게 가요?", repo, _turn("장소3 보여줘"))
+    assert "Directions" in ans["reply"] and ans["place_ids"] == ["p3"]
+
+
+def test_new_topic_wins_over_memory_and_long_text_is_new_question():
+    repo = _memory_repo()
+    h = _turn("장소3 보여줘")
+    assert "실내" in rule_answer("비오는 날은?", repo, h)["reply"]  # 새 상황이 있으면 그대로
+    long_msg = "더 보여 줘 " + "아주 긴 새 질문입니다 " * 5
+    assert "다른 추천" not in rule_answer(long_msg, repo, h)["reply"]
+
+
+def test_there_refers_to_the_latest_shown_cards():
+    """'장소0 알려줘' → '더 보여 줘' → '거기 어떻게 가요?': 처음 카드가 아니라 방금 본 묶음의 첫 장소"""
+    repo = _memory_repo()
+    h = _turn("장소0 알려줘") + _turn("더 보여 줘")
+    ans = rule_answer("거기 어떻게 가요?", repo, h)
+    assert "Directions" in ans["reply"] and ans["place_ids"] == ["p1"]  # 첫 묶음(p1~p4)의 첫 장소

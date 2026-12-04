@@ -283,8 +283,86 @@ def _where_to_eat(dish: dict, repo) -> str | None:
             f"· You can eat {dish['name_en']} at {names_en} and more. Tap the card to see restaurants and maps.")
 
 
-def rule_answer(message: str, repo) -> dict:
-    """낱말을 보고 고릅니다. 화면이 멈추지 않게 하는 최소한의 답입니다."""
+# ---------- 이전 대화 기억 (규칙 답) ----------
+# AI 답은 history 를 통째로 Gemini 에게 주니 이미 기억합니다. 규칙 답은 낱말만 보므로, 바로 앞 질문의 카드를 이어받아야 하는
+# 짧은 후속 질문("더 보여 줘", "거기 어떻게 가요?", "식당은 어디?")만 따로 처리합니다.
+
+MORE_WORDS = ["더 보여", "더 추천", "다른", "또 추천", "more", "another", "something else", "更多", "其他", "もっと", "他の"]
+FOLLOW_UP_MAX_CHARS = 40  # 후속 질문은 짧다: 긴 글은 새 질문으로 봅니다
+
+
+def _cards_of(answer_: dict) -> bool:
+    return bool(answer_["dish_ids"] or answer_["place_ids"])
+
+
+def _with_memory(message: str, core: dict, repo, history: list[dict]) -> dict:
+    """core: 이 질문만 보고 만든 답. history 는 이 질문 앞의 대화. 이 질문이 짧은 후속 질문이면 앞 질문의 카드를 이어받아 바꿉니다."""
+    text = message.lower()
+    users = [h["text"] for h in history if h["role"] == "user"]
+    # 앞에서 이미 "더 보여 줘"를 몇 번 했는지(같은 추천이 되풀이되지 않게 다음 묶음을 고릅니다). 그 말들은 건너뛰고 원래 질문을 찾습니다.
+    more_before = 0
+    while users and _has(users[-1].lower(), MORE_WORDS):
+        users.pop()
+        more_before += 1
+    if not users or len(message) > FOLLOW_UP_MAX_CHARS:
+        return core
+    prev = _rule_core(users[-1], repo)  # 원래 질문의 답(같은 규칙이라 같은 카드가 나옵니다)
+    if not _cards_of(prev):
+        return core
+
+    # 1) "더 보여 줘 / 다른 거": 앞에 보여 준 것을 빼고 다음 묶음
+    if _has(text, MORE_WORDS) and not _cards_of(core):
+        dishes_, places_ = _more_batch(prev, repo, more_before)
+        out = {**core, "dish_ids": dishes_, "place_ids": places_}
+        out["reply"] = (
+            "다른 추천이에요! 카드를 눌러 자세히 보세요. · Here are some more picks! Tap a card for details."
+            if _cards_of(out)
+            else "더 보여 드릴 게 없어요. 다른 상황으로 물어봐 주세요. · That's all I have for this — try asking about a different situation."
+        )
+        return out
+
+    # 방금 화면에 보인 카드: 처음 답, 또는 "더 보여 줘"로 본 마지막 묶음
+    shown_dishes, shown_places = (prev["dish_ids"], prev["place_ids"]) if more_before == 0 else _more_batch(prev, repo, more_before - 1)
+
+    # 2) "그 식당은?": 방금 본 음식을 파는 식당 이름
+    if not core["dish_ids"] and shown_dishes and _has(text, WHERE_TO_EAT):
+        dish = next((d for d in repo.list_dishes() if d["source_id"] == shown_dishes[0]), None)
+        reply = _where_to_eat(dish, repo) if dish else None
+        if reply:
+            return {**core, "reply": reply, "dish_ids": [shown_dishes[0]]}
+
+    # 3) "거기 어떻게 가요?": 길찾기 안내에 방금 본 장소 카드를 붙임
+    if not core["place_ids"] and shown_places and core["reply"] == _transport_reply():
+        return {**core, "place_ids": shown_places[:1]}
+    return core
+
+
+def _more_batch(prev: dict, repo, k: int) -> tuple[list[str], list[str]]:
+    """첫 답(prev)에 나온 것을 뺀 나머지에서 k 번째 묶음(MAX_CARDS 개씩). 음식 · 장소는 첫 답에 있던 종류만 줍니다."""
+    skip = k * MAX_CARDS
+    dishes_: list[str] = []
+    places_: list[str] = []
+    if prev["dish_ids"]:
+        pool = [d["source_id"] for d in repo.list_dishes() if d["source_id"] not in prev["dish_ids"]]
+        dishes_ = pool[skip : skip + MAX_CARDS]
+    if prev["place_ids"]:
+        pool = [p["source_id"] for p in repo.list_scene_places() if p["source_id"] not in prev["place_ids"]]
+        places_ = pool[skip : skip + MAX_CARDS]
+    return dishes_, places_
+
+
+def _transport_reply() -> str:
+    return next(t for t in TOPICS if "택시" in t["words"])["reply"]
+
+
+def rule_answer(message: str, repo, history: list[dict] | None = None) -> dict:
+    """낱말을 보고 고릅니다. history 가 있으면 짧은 후속 질문은 바로 앞 질문의 카드를 이어받습니다."""
+    core = _rule_core(message, repo)
+    return _with_memory(message, core, repo, history) if history else core
+
+
+def _rule_core(message: str, repo) -> dict:
+    """이 질문 하나만 보고 고릅니다. 화면이 멈추지 않게 하는 최소한의 답입니다."""
     text = message.lower()
     dishes = repo.list_dishes()
     places = repo.list_scene_places()
@@ -373,7 +451,7 @@ def rule_answer(message: str, repo) -> dict:
 def answer(message: str, history: list[dict], repo, ai) -> dict:
     """history: [{"role": "user"|"bot", "text": "..."}] (최근 몇 개만). ai 가 None 이면 규칙 답변."""
     if ai is None:
-        return rule_answer(message, repo)
+        return rule_answer(message, repo, history)
     cat = catalog(repo)
     turns = [{"role": "user" if h["role"] == "user" else "model", "text": h["text"]} for h in history]
     while turns and turns[0]["role"] == "model":  # Gemini 대화는 사용자 말로 시작해야 합니다(첫 인사 빼기)
@@ -385,4 +463,4 @@ def answer(message: str, history: list[dict], repo, ai) -> dict:
             text, {d["id"] for d in cat["dishes"]}, {p["id"] for p in cat["places"]}
         )
     except AIError:
-        return rule_answer(message, repo)
+        return rule_answer(message, repo, history)

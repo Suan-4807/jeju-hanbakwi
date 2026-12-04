@@ -3,9 +3,10 @@
 // 하루 챗봇: 오른쪽 아래 하루 버튼 → 대화 창. 답에 나온 음식 · 촬영지는 카드로 보여 줍니다.
 // 서버(POST /visitor/chat)만 부르고, Gemini 키는 서버에만 있습니다.
 import { useEffect, useRef, useState } from "react";
-import { X } from "lucide-react";
+import { Heart, X } from "lucide-react";
 import { Bi, Tr } from "@/components/Bi";
 import { useAuth } from "@/hooks/useAuth";
+import { useSavedPlaces } from "@/hooks/useSaved";
 import { useT } from "@/hooks/useLang";
 import { useChat } from "@/hooks/useChat";
 import { useScrollHide } from "@/hooks/useScrollHide";
@@ -138,6 +139,7 @@ export function ChatBot({ dishes, places, onOpenPlace, onOpenDish }: Props) {
 }
 
 function Bubble({ message: m, onOpenPlace, onOpenDish }: { message: ChatMessage; onOpenPlace: (id: string) => void; onOpenDish: (id: string) => void }) {
+  const saved = useSavedPlaces(); // 챗봇이 추천한 장소도 바로 찜(이 기기에 저장, 로그인 없이)
   if (m.role === "user") {
     return <p className="ml-auto w-fit max-w-[85%] whitespace-pre-line rounded-2xl rounded-br-sm bg-primary px-3 py-2 text-sm text-white">{m.text}</p>;
   }
@@ -169,17 +171,23 @@ function Bubble({ message: m, onOpenPlace, onOpenDish }: { message: ChatMessage;
         {m.places && m.places.length > 0 && (
           <ul className="space-y-1">
             {m.places.map((p) => (
-              <li key={p.id}>
-                <button
-                  type="button"
-                  onClick={() => onOpenPlace(p.id)}
-                  className="flex w-full items-center gap-2 rounded-md bg-night p-1 text-left text-xs hover:ring-1 hover:ring-primary"
-                >
+              <li key={p.id} className="flex items-center gap-1 rounded-md bg-night hover:ring-1 hover:ring-primary">
+                <button type="button" onClick={() => onOpenPlace(p.id)} className="flex min-w-0 flex-1 items-center gap-2 p-1 text-left text-xs">
                   {p.photo && <img src={p.photo.src} alt="" loading="lazy" className="h-10 w-14 shrink-0 rounded object-cover" />}
                   <span className="min-w-0">
                     <Tr en={p.en} className="block truncate font-bold" />
                     <span className="block truncate text-night-muted">{p.ko}</span>
                   </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => saved.toggle(p.id)}
+                  aria-pressed={saved.isSaved(p.id)}
+                  aria-label={saved.isSaved(p.id) ? "찜 취소 Remove from saved" : "찜하기 Save"}
+                  title={saved.isSaved(p.id) ? "찜 취소 Remove from saved" : "찜하기 Save"}
+                  className={`mr-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${saved.isSaved(p.id) ? "bg-primary text-white" : "bg-white/10 text-night-text hover:bg-white/20"}`}
+                >
+                  <Heart size={14} fill={saved.isSaved(p.id) ? "currentColor" : "none"} aria-hidden="true" />
                 </button>
               </li>
             ))}

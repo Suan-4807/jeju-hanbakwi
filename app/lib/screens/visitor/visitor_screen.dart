@@ -108,7 +108,7 @@ class _VisitorScreenState extends State<VisitorScreen> {
                     maxWidth: 960,
                     child: ListView(
                       controller: _scroll,
-                      padding: const EdgeInsets.fromLTRB(16, 16, 16, 128), // 아래 하루 버튼에 가리지 않게
+                      padding: const EdgeInsets.fromLTRB(16, 16, 16, 112), // 아래 하루 버튼에 가리지 않게
                       children: [
                         // 맨 위 줄: 과제 표시와 오른쪽 위 언어 단추
                         Row(children: [

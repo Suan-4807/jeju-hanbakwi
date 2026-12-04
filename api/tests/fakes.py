@@ -80,6 +80,7 @@ class FakeRepo:
         self.dishes = [dict(d) for d in DISHES]
         self.eateries = [dict(e) for e in EATERIES]
         self.chat_usage: list[dict] = []  # {"user_id", "key_source", "created_at"}
+        self.reviews: list[dict] = []  # DB 의 reviews 줄과 같은 모양
 
     def list_scene_places(self, kind=None):
         return [p for p in self.places if kind is None or p["show_kind"] == kind]
@@ -121,3 +122,20 @@ class FakeRepo:
         self.chat_usage.append(
             {"user_id": user_id, "key_source": key_source, "created_at": datetime.now(timezone.utc).isoformat()}
         )
+
+    def list_reviews(self, kind, target):
+        rows = [r for r in self.reviews if r["kind"] == kind and r["target"] == target]
+        return sorted(rows, key=lambda r: r["created_at"], reverse=True)
+
+    def count_reviews_by_ip(self, ip_hash, since):
+        from datetime import datetime
+
+        start = datetime.fromisoformat(since)
+        return sum(1 for r in self.reviews if r["ip_hash"] == ip_hash and datetime.fromisoformat(r["created_at"]) >= start)
+
+    def add_review(self, row):
+        from datetime import datetime, timezone
+
+        saved = {**row, "id": len(self.reviews) + 1, "created_at": datetime.now(timezone.utc).isoformat()}
+        self.reviews.append(saved)
+        return {k: saved[k] for k in ("id", "nickname", "rating", "comment", "created_at")}

@@ -210,3 +210,26 @@ class PlanResponse(BaseModel):
     summary_en: str = ""
     days: list[PlanDay]
     quota: ChatQuota | None = None
+
+
+# ---------- 리뷰 (/visitor/reviews) ----------
+class ReviewIn(BaseModel):
+    kind: Literal["place", "dish"]
+    target: str = Field(min_length=1, max_length=80)
+    nickname: str = Field(default="", max_length=20)
+    rating: int = Field(ge=1, le=5)
+    comment: str = Field(min_length=1, max_length=500)
+
+
+class Review(BaseModel):
+    id: int
+    nickname: str
+    rating: int
+    comment: str
+    created_at: str
+
+
+class ReviewList(BaseModel):
+    count: int
+    average: float | None  # 리뷰가 없으면 null
+    items: list[Review]

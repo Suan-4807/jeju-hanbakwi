@@ -79,6 +79,8 @@
 | POST | `/visitor/plan` | 선택 | 촬영지 여행 플래너 — 촬영지 · 제주 음식으로 1~3일 일정 (무료 횟수는 하루와 함께 셈) |
 | GET | `/visitor/chat/quota` | 선택 | 오늘 남은 무료 횟수 |
 | POST | `/visitor/chat/key-check` | 필요 | 내 Gemini 키가 쓸 수 있는 키인지 확인 |
+| GET | `/visitor/reviews` | - | 촬영지 · 음식의 리뷰와 평균 별점 (`?kind=place\|dish&target=<id>`) |
+| POST | `/visitor/reviews` | - | 리뷰 남기기 — 로그인 없이 닉네임 · 별점 1~5 · 코멘트 |
 
 ### GET /status
 
@@ -224,3 +226,12 @@ DB 표는 `supabase/migrations/003_visitor_topic.sql`, 데이터는 `supabase/se
   - 로그인 전 · 무료를 다 씀 · AI 실패 때는 규칙 일정(`source: "rule"`)을 줍니다.
 - `GET /visitor/chat/quota` → `quota` 와 같은 모양. 채팅 창을 열 때 남은 횟수를 보여 주는 데 씁니다.
 - `POST /visitor/chat/key-check` (로그인 필요, 머리글 `X-Gemini-Key`) → `{ "ok": true|false }`. 내 키를 저장하기 전에 확인합니다. 로그인 안 했으면 `401`, 키가 없으면 `400`. 1분 10번 제한을 함께 셉니다.
+- `GET /visitor/reviews?kind=place|dish&target=gapado` → `{ "count": 3, "average": 4.3|null, "items": [Review] }`
+  - Review: `{ "id": 12, "nickname": "Mina", "rating": 5, "comment": "...", "created_at": "2026-12-04T..." }` — 새것이 먼저, 최대 20개. `count` · `average` 는 전체 기준.
+  - `target` 이 DB 의 촬영지 · 음식 id 가 아니면 `404`.
+- `POST /visitor/reviews` — 리뷰 남기기 (로그인 없음, `supabase/migrations/005_reviews.sql` 의 `reviews` 표)
+  - 요청: `{ "kind": "place"|"dish", "target": "gapado", "nickname": "Mina"(선택, 0~20자, 비우면 "Traveler"), "rating": 1~5, "comment": "..."(1~500자) }`
+  - 응답 `201`: 만든 Review 하나.
+  - 서버가 코멘트 · 닉네임의 링크(`http…`, `www.…`)를 지우고 앞뒤 빈칸을 다듬습니다. 다듬은 코멘트가 비면 `422`.
+  - 같은 IP 가 10분에 3개를 넘게 쓰면 `429`. IP 는 그대로 적지 않고 해시값만 적습니다(이 제한에만 씀, 응답에 안 나옴).
+  - 쓴 사람이 고치거나 지우는 기능은 없습니다(로그인이 없어서). 지울 리뷰는 관리자가 Supabase 대시보드에서 지웁니다.

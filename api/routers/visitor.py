@@ -1,21 +1,22 @@
-"""내 주제(외국인 여행 준비) 주소: 촬영지 · 제주 음식 · 음식별 식당 · 하루 챗봇 · 촬영지 플래너.
+"""내 주제(외국인 여행 준비) 주소: 촬영지 · 제주 음식 · 음식별 식당 · 하루 챗봇 · 촬영지 플래너 · 리뷰.
 
 주소 파일은 받아서 넘기고 돌려주기만 합니다. 계산은 services/visitor.py, DB 는 repo.py 가 맡습니다.
 """
 
 from typing import Literal
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Query
+from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request
 
 from auth import get_optional_user
 from repo import get_repo
 from schemas import (
     ChatQuota, ChatRequest, ChatResponse, DishList, EateryList, EateryRowList, KeyCheck, PlanRequest, PlanResponse,
-    ScenePlaceList,
+    Review, ReviewIn, ReviewList, ScenePlaceList,
 )
 from services.chat_quota import chat_with_quota, check_key, quota_of, run_with_quota
 from services.gemini import get_ai, get_user_ai_factory
-from services.rate_limit import chat_rate_limit
+from services import reviews
+from services.rate_limit import chat_rate_limit, client_ip
 from services.visitor import eateries_for
 from services.visitor_plan import make_plan
 
@@ -92,3 +93,16 @@ def plan(
 ):
     """촬영지 여행 플래너. AI 를 쓸 수 있는지는 하루와 같은 규칙이고, 하루 무료 횟수도 함께 셉니다."""
     return run_with_quota(lambda a: make_plan(body.days, body.message, repo, a), repo, user, user_key, ai, make_user_ai)
+
+
+# ---------- 리뷰: 로그인 없이 닉네임 · 별점 · 코멘트 (도배 막기는 services/reviews.py) ----------
+@router.get("/reviews", response_model=ReviewList)
+def list_reviews(kind: Literal["place", "dish"], target: str = Query(min_length=1, max_length=80), repo=Depends(get_repo)):
+    if not reviews.target_exists(repo, kind, target):
+        raise HTTPException(status_code=404, detail="장소나 음식을 찾을 수 없어요. Not found.")
+    return reviews.summary(repo, kind, target)
+
+
+@router.post("/reviews", response_model=Review, status_code=201)
+def add_review(body: ReviewIn, request: Request, repo=Depends(get_repo)):
+    return reviews.add(repo, body, client_ip(request))

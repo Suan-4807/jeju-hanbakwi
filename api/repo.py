@@ -13,6 +13,9 @@
   list_eateries() → 식당 전체
   count_chat_usage(user_id, since, key_source) → 그 뒤 AI 답을 받은 횟수   (하루 챗봇)
   add_chat_usage(user_id, key_source) → 한 줄 적기
+  list_reviews(kind, target) → 그 촬영지 · 음식의 리뷰 (새것부터)      (리뷰)
+  count_reviews_by_ip(ip_hash, since) → 그 뒤 이 IP 가 쓴 리뷰 수
+  add_review(row) → 리뷰 한 줄 적고, 적힌 줄을 돌려줌
 """
 
 from functools import lru_cache
@@ -82,6 +85,25 @@ class SupabaseRepo:
 
     def add_chat_usage(self, user_id: str, key_source: str) -> None:
         self.db.table("chat_usage").insert({"user_id": user_id, "key_source": key_source}).execute()
+
+    # ---------- 리뷰 (로그인 없이 닉네임으로. ip_hash 는 화면에 보내지 않습니다) ----------
+    def list_reviews(self, kind: str, target: str):
+        return (
+            self.db.table("reviews").select("id, nickname, rating, comment, created_at")
+            .eq("kind", kind).eq("target", target).order("created_at", desc=True).limit(500)
+            .execute().data
+        )
+
+    def count_reviews_by_ip(self, ip_hash: str, since: str) -> int:
+        result = (
+            self.db.table("reviews").select("id", count="exact")
+            .eq("ip_hash", ip_hash).gte("created_at", since).execute()
+        )
+        return result.count or 0
+
+    def add_review(self, row: dict) -> dict:
+        data = self.db.table("reviews").insert(row).execute().data[0]
+        return {k: data[k] for k in ("id", "nickname", "rating", "comment", "created_at")}
 
 
 def get_repo() -> SupabaseRepo:

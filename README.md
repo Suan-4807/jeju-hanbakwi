@@ -8,7 +8,7 @@
 
 ## 목차
 
-1. [제출물 — PPT · 영상 · 배포 주소 · QR](#제출물--ppt--영상--배포-주소--qr)
+1. [제출물 — 포트폴리오 · 배포 주소 · QR](#제출물--포트폴리오--배포-주소--qr)
 2. [주요 기능](#주요-기능)
 3. [구조](#구조)
 4. [지키는 규칙](#지키는-규칙)
@@ -17,21 +17,23 @@
 7. [막힐 때](#막힐-때)
 8. [문서](#문서)
 
-## 제출물 — PPT · 영상 · 배포 주소 · QR
+## 제출물 — 포트폴리오 · 배포 주소 · QR
 
 파일은 [portfolio/](portfolio) 폴더에 둡니다.
 
 | 번호 | 무엇 | 어디 |
 |---|---|---|
-| 1 | 포트폴리오 PPT · PDF | [portfolio/jeju_portfolio.pptx](portfolio/jeju_portfolio.pptx) · [portfolio/jeju_portfolio.pdf](portfolio/jeju_portfolio.pdf) |
-| 2 | 기능 소개 영상 | [portfolio/jeju_intro.mp4](portfolio/jeju_intro.mp4) ⏳ 준비 중 |
-| 3 | Vercel 배포 — 웹 | <https://jeju-hanbakwi-git-my-jeju-suan-han.vercel.app/visitors> |
-| 4 | Vercel 배포 — 서버 (API 문서) | <https://jeju-hanbakwi-api-topaz.vercel.app/docs> |
-| 5 | 웹 주소 QR 코드 | [portfolio/qr_web.png](portfolio/qr_web.png) |
+| 1 | 포트폴리오 (PDF 18쪽) | [portfolio/jeju_portfolio.pdf](portfolio/jeju_portfolio.pdf) |
+| 2 | Vercel 배포 주소와 QR 코드 | 웹 <https://jeju-hanbakwi-git-my-jeju-suan-han.vercel.app/visitors> · 서버 <https://jeju-hanbakwi-api-topaz.vercel.app/docs> · [QR 그림](portfolio/qr_web.png) |
+| 3 | 포트폴리오 pptx (16:9, 25장) | [portfolio/jeju_portfolio.pptx](portfolio/jeju_portfolio.pptx) |
+| 4 | GitHub 코드 | <https://github.com/Suan-4807/jeju-hanbakwi> (브랜치 `my-jeju`) |
 
 <img src="portfolio/qr_web.png" alt="배포한 웹(외국인 여행 준비 화면)으로 가는 QR 코드" width="180">
 
+QR 을 휴대폰 카메라로 찍으면 웹이 열립니다.
+
 - 웹 주소는 `my-jeju` 브랜치의 배포 주소입니다. 이 브랜치에 푸시하면 Vercel 이 자동으로 다시 배포합니다.
+- 기능 소개 영상은 아직 만들지 않아 제출물에서 뺐습니다.
 - 서버 주소의 리뷰 기능은 Supabase 에 `005_reviews.sql` 을 실행한 뒤부터 동작합니다.
 
 ## 주요 기능

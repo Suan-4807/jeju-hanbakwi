@@ -45,6 +45,8 @@ describe("배너에 보여 줄 촬영지", () => {
     }
     expect(new Set(results.map((r) => r.map((p) => p.id).join())).size).toBeGreaterThan(1);
     expect(randomHeroPicks([])).toEqual([]);
+    // 한국 영화는 배너에 나오지 않는다
+    expect(results.every((r) => r.every((p) => showOf(p).kind !== "film"))).toBe(true);
     // 어떤 값이 나와도 첫 장면은 넷플릭스 작품
     expect(results.every((r) => showOf(r[0]).kind === "netflix")).toBe(true);
   });

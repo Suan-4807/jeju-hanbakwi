@@ -41,7 +41,7 @@ export function randomHeroPicks(places: ScenePlace[], limit = HERO_LIMIT, rand: 
   const byShow = new Map<string, ScenePlace[]>();
   for (const p of places) {
     const show = showOf(p);
-    if (!show.video) continue;
+    if (!show.video || show.kind === "film") continue; // 한국 영화는 배너에서 뺍니다
     byShow.set(show.id, [...(byShow.get(show.id) ?? []), p]);
   }
   const picks = [...byShow.values()].map((list) => list[Math.floor(rand() * list.length)]);

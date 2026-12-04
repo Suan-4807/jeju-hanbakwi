@@ -1,6 +1,6 @@
 "use client";
 
-// 메뉴 읽기: 체크리스트 → 맞는 음식 사진 타일 → 누르면 화면 위에 창이 떠서 풀이 · 먹을 수 있는 곳을 바로 보여 줍니다.
+// 맛집 지도(메뉴 읽기): 체크리스트 → 맞는 음식 사진 타일 → 누르면 화면 위에 창이 떠서 풀이 · 먹을 수 있는 곳을 바로 보여 줍니다.
 import { Bi, Tr } from "@/components/Bi";
 import { useMenuPicker } from "@/hooks/useMenuPicker";
 import { VISITOR_COPY } from "@/lib/brand";

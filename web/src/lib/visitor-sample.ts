@@ -17,8 +17,8 @@ export const FEATURES: { id: Feature; label: string; en: string }[] = [
   },
   {
     id: "menu",
-    label: "메뉴 읽기",
-    en: "Read the Menu",
+    label: "맛집 지도",
+    en: "Food Map",
   },
   {
     id: "route",

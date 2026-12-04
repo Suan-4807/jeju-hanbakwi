@@ -51,7 +51,7 @@ class VisitorCopy {
   static const features = [
     ('드라마·영화 속 제주', 'Jeju on Screen'),
     ('K-드라마 촬영지 지도', 'K-Drama Map'),
-    ('메뉴 읽기', 'Read the Menu'),
+    ('맛집 지도', 'Food Map'),
     ('길찾기', 'Directions'),
   ];
 }

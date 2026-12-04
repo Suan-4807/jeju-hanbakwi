@@ -72,7 +72,7 @@ const Map<String, (String, String)> langDict = {
   'Jeju on Screen': ('影视剧里的济州', 'ドラマ・映画の中の済州'),
   'Filming Map': ('拍摄地地图', 'ロケ地マップ'),
   'K-Drama Filming Map': ('韩剧拍摄地地图', '韓国ドラマ ロケ地マップ'),
-  'Read the Menu': ('看懂菜单', 'メニューを読む'),
+  'Food Map': ('美食地图', 'グルメマップ'),
   'Directions': ('路线', '道案内'),
   'Pick a Jeju spot from K-dramas and films': ('从韩剧和电影里挑一个济州景点', '韓国ドラマ・映画の済州スポットを選んでみよう'),
   'Read Jeju Menus with Photos': ('看图读懂济州菜单', '写真で読む済州メニュー'),

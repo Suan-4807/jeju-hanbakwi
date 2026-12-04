@@ -1,4 +1,4 @@
-// 메뉴 읽기: 체크리스트(할랄 · 비건 · 맵기 · 알레르기 · 취향)로 음식을 거르고, 누르면 음식 설명과 먹을 곳이 올라옵니다.
+// 맛집 지도(메뉴 읽기): 체크리스트(할랄 · 비건 · 맵기 · 알레르기 · 취향)로 음식을 거르고, 누르면 음식 설명과 먹을 곳이 올라옵니다.
 import 'package:flutter/material.dart';
 
 import '../../controllers/lang_controller.dart';

@@ -71,7 +71,7 @@ export const DICT: Record<string, Tr> = {
   "Jeju on Screen": { zh: "影视剧里的济州", ja: "ドラマ・映画の中の済州" },
   "Filming Map": { zh: "拍摄地地图", ja: "ロケ地マップ" },
   "K-Drama Filming Map": { zh: "韩剧拍摄地地图", ja: "韓国ドラマ ロケ地マップ" },
-  "Read the Menu": { zh: "看懂菜单", ja: "メニューを読む" },
+  "Food Map": { zh: "美食地图", ja: "グルメマップ" },
   Directions: { zh: "路线", ja: "道案内" },
   "Pick a Jeju spot from K-dramas and films": { zh: "从韩剧和电影里挑一个济州景点", ja: "韓国ドラマ・映画の済州スポットを選んでみよう" },
   "Read Jeju Menus with Photos": { zh: "看图读懂济州菜单", ja: "写真で読む済州メニュー" },

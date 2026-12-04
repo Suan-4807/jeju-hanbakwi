@@ -1,6 +1,6 @@
 "use client";
 
-// 메뉴 읽기의 상태: 체크리스트(할랄·비건·맵기·알레르기·취향)와 누른 음식.
+// 맛집 지도(메뉴 읽기)의 상태: 체크리스트(할랄·비건·맵기·알레르기·취향)와 누른 음식.
 import { useMemo, useState } from "react";
 import type { Allergen, JejuDish, Taste } from "@/lib/jeju-menu";
 import { assignEateries, type Eatery } from "@/lib/jeju-restaurants";

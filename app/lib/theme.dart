@@ -69,6 +69,7 @@ ThemeData buildNightTheme(ThemeData base) {
       surfaceTintColor: Colors.transparent,
       textStyle: const TextStyle(fontFamily: 'Pretendard', fontSize: 14, color: AppColors.nightText),
     ),
+    listTileTheme: const ListTileThemeData(iconColor: AppColors.nightText), // 팝업 메뉴 체크 표시
     dividerColor: AppColors.nightLine,
   );
 }

@@ -177,6 +177,59 @@ double distanceKm(double lat1, double lng1, double lat2, double lng2) {
   return 2 * 6371 * math.asin(math.sqrt(h));
 }
 
+// ---------- 내 주변 ----------
+
+/// 식당 좌표(웹 lib/eatery-coords.generated.json 과 같은 값: OpenStreetMap 에서 찾은 위치).
+const Map<String, (double, double)> eateryCoords = {
+  'sinseol-oreum': (33.50544, 126.54143),
+  'ollae-guksu': (33.49155, 126.49719),
+  'gasi-abang': (33.43866, 126.91778),
+  'samdae-haenyeo': (33.40663, 126.90671),
+  'negeori-sikdang': (33.24762, 126.55952),
+  'jinju-sikdang': (33.24665, 126.55905),
+  'eojinine': (33.2409, 126.61069),
+  'olle-market': (33.25016, 126.56356),
+  'deokseung-sikdang': (33.21925, 126.25134),
+  'ujin-haejangguk': (33.51151, 126.52004),
+  'mulhang-sikdang': (33.51691, 126.5291),
+  'budu-sikdang': (33.21882, 126.25103),
+  'manseon-sikdang': (33.21785, 126.24993),
+  'wondam': (33.24023, 126.5627),
+  'memilae': (33.23633, 126.49743),
+  'jeju-madang': (33.48592, 126.48463),
+  'jeju-ttukbaegi': (33.46114, 126.93308),
+  'dombedon': (33.51556, 126.52669),
+};
+
+/// "내 주변" 한 줄: 촬영지 또는 식당과 내 위치로부터의 거리.
+class NearItem {
+  const NearItem({required this.id, required this.ko, required this.en, required this.km, this.place});
+  final String id;
+  final String ko;
+  final String en;
+  final double km;
+  final ScenePlace? place; // 촬영지면 값이 있음(누르면 상세), 식당이면 null(누르면 지도)
+  bool get isFilm => place != null;
+}
+
+/// 가까운 순으로 [limit] 곳. 좌표가 없는 식당은 뺍니다. 거리는 소수 첫째 자리까지 어림한 직선거리.
+List<NearItem> nearestPlaces(List<ScenePlace> places, List<Eatery> eateries, double lat, double lng, {int limit = 8}) {
+  final items = <NearItem>[
+    for (final p in places)
+      if (p.lat != null && p.lng != null)
+        NearItem(id: p.id, ko: p.ko, en: p.en, km: distanceKm(lat, lng, p.lat!, p.lng!), place: p),
+    for (final e in eateries)
+      if (eateryCoords[e.id] != null)
+        NearItem(id: e.id, ko: e.ko, en: e.en, km: distanceKm(lat, lng, eateryCoords[e.id]!.$1, eateryCoords[e.id]!.$2)),
+  ]..sort((a, b) => a.km.compareTo(b.km));
+  return [
+    for (final i in items.take(limit)) NearItem(id: i.id, ko: i.ko, en: i.en, km: (i.km * 10).round() / 10, place: i.place),
+  ];
+}
+
+/// 1km 미만은 m(10m 어림), 그 이상은 km.
+String formatKm(double km) => km < 1 ? '${math.max(10, (km * 100).round() * 10)}m' : '${km}km';
+
 typedef TravelAdvice = ({double km, int walkMin, bool walkable});
 
 /// 길은 직선보다 돌아가므로 1.3배, 짐을 든 여행자 걸음으로 시속 4km 로 잡았습니다.

@@ -3,8 +3,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart' hide Path; // 그림용 Path(dart:ui)와 이름이 겹침
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../config.dart';
+import '../../locate.dart';
 import '../../controllers/lang_controller.dart';
 import '../../brand.dart';
 import '../../controllers/visitor_controller.dart';
@@ -26,8 +28,11 @@ Color flagColorOf(String kind) => switch (kind) {
 final jejuBounds = LatLngBounds(const LatLng(33.14, 126.13), const LatLng(33.6, 126.99));
 
 class SceneMapView extends StatelessWidget {
-  const SceneMapView({super.key, required this.controller});
+  const SceneMapView({super.key, required this.controller, this.locator = currentPosition});
   final VisitorController controller;
+
+  /// 현재 위치를 받는 함수(테스트에서 가짜로 바꿈)
+  final Locator locator;
 
   @override
   Widget build(BuildContext context) {
@@ -112,7 +117,89 @@ class SceneMapView extends StatelessWidget {
         Wrap(spacing: 8, runSpacing: 8, children: [
           for (final p in places) _PlaceChip(place: p, onTap: () => showPlaceDetail(context, p, controller)),
         ]),
+        const SizedBox(height: 16),
+        _NearMe(controller: controller, locator: locator),
       ],
+    );
+  }
+}
+
+/// 내 주변: 위치를 허락하면 가까운 촬영지 · 식당 8곳을 거리순으로 보여 줍니다.
+class _NearMe extends StatefulWidget {
+  const _NearMe({required this.controller, required this.locator});
+  final VisitorController controller;
+  final Locator locator;
+
+  @override
+  State<_NearMe> createState() => _NearMeState();
+}
+
+class _NearMeState extends State<_NearMe> {
+  bool _loading = false;
+  bool _failed = false;
+  List<NearItem>? _items;
+
+  Future<void> _locate() async {
+    setState(() {
+      _loading = true;
+      _failed = false;
+    });
+    try {
+      final here = await widget.locator();
+      final d = widget.controller.data;
+      final items = nearestPlaces(d?.places ?? const [], d?.eateries ?? const [], here.lat, here.lng);
+      if (mounted) setState(() => _items = items);
+    } catch (_) {
+      if (mounted) setState(() => _failed = true);
+    }
+    if (mounted) setState(() => _loading = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final items = _items;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Wrap(spacing: 10, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
+            OutlinedButton.icon(
+              onPressed: _loading ? null : (items == null ? _locate : () => setState(() => _items = null)),
+              icon: const Icon(Icons.my_location),
+              label: Text(items == null ? bi(context, '내 주변 보기', 'Near me') : bi(context, '내 주변 닫기', 'Hide near me')),
+            ),
+            if (_loading) Text(bi(context, '현재 위치를 받는 중이에요…', 'Getting your location…'), style: const TextStyle(color: AppColors.nightMuted)),
+            if (_failed)
+              Text(bi(context, '현재 위치를 받지 못했어요. 위치 권한을 확인해 주세요.', "Couldn't get your location. Please check location permission."),
+                  style: const TextStyle(color: AppColors.primary)),
+          ]),
+          if (items != null) ...[
+            const SizedBox(height: 8),
+            for (final i in items)
+              InkWell(
+                onTap: () {
+                  if (i.place != null) {
+                    showPlaceDetail(context, i.place!, widget.controller);
+                  } else {
+                    launchUrl(Uri.parse(naverSearchUrl(i.ko)), mode: LaunchMode.externalApplication).catchError((_) => false);
+                  }
+                },
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  child: Row(children: [
+                    SizedBox(width: 64, child: Text(formatKm(i.km), style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.primary))),
+                    Icon(i.isFilm ? Icons.movie_outlined : Icons.restaurant, size: 16),
+                    const SizedBox(width: 6),
+                    Expanded(child: Text(bi(context, i.ko, i.en), overflow: TextOverflow.ellipsis)),
+                  ]),
+                ),
+              ),
+          ],
+          const SizedBox(height: 4),
+          BiText('직선거리예요. 내 위치는 이 화면에서만 쓰고 저장하지 않아요.', 'Straight-line distance. Your location is used only on this screen and never stored.',
+              style: const TextStyle(fontSize: 12, color: AppColors.nightMuted)),
+        ]),
+      ),
     );
   }
 }

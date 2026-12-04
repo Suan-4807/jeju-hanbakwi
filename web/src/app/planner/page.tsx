@@ -3,13 +3,14 @@
 // 촬영지 여행 플래너: 기간 · 바라는 것 → 서버(POST /visitor/plan)가 촬영지 · 제주 음식으로 짠 일정.
 // 촬영지 · 음식 카드는 이미 받은 /visitor 데이터로 그리고, 촬영지를 누르면 상세 창(예고편 바로 재생)이 열립니다.
 import { useState } from "react";
-import { Loader2, Sparkles } from "lucide-react";
+import { Bookmark, Loader2, Sparkles, Trash2 } from "lucide-react";
 import { Bi } from "@/components/Bi";
 import { DataStatusNote } from "@/components/visitor/DataStatusNote";
 import { Modal } from "@/components/visitor/Modal";
 import { PlaceDetail } from "@/components/visitor/PlaceDetail";
 import { PlanDayCard } from "@/components/visitor/PlanDayCard";
 import { useAuth } from "@/hooks/useAuth";
+import { useSavedPlans } from "@/hooks/useSaved";
 import { useT } from "@/hooks/useLang";
 import { dayText } from "@/lib/i18n";
 import { usePlanner } from "@/hooks/usePlanner";
@@ -25,6 +26,9 @@ export default function PlannerPage() {
   const [openedId, setOpenedId] = useState<string | null>(null);
   const opened = data.places.find((p) => p.id === openedId) ?? null;
   const answer = planner.answer;
+  const savedPlans = useSavedPlans();
+  // 방금 짠 일정이 이미 저장돼 있는지(같은 내용이면 또 저장하지 않게)
+  const alreadySaved = answer !== null && savedPlans.plans.some((p) => JSON.stringify(p.answer.days) === JSON.stringify(answer.days));
 
   return (
     <div data-page-theme="night" className="mx-auto w-full max-w-4xl space-y-6 px-4 pb-10 pt-6">
@@ -134,6 +138,45 @@ export default function PlannerPage() {
           {answer.days.map((day) => (
             <PlanDayCard key={day.day} day={day} places={data.places} dishes={data.dishes} onOpenPlace={setOpenedId} />
           ))}
+          {/* 나만의 일정: 로그인 없이 이 기기에만 저장 */}
+          <button
+            type="button"
+            disabled={alreadySaved}
+            onClick={() => savedPlans.add(answer, answer.days.length)}
+            className="inline-flex items-center gap-2 rounded-full bg-white/20 px-5 py-2 text-sm font-bold hover:bg-white/30 disabled:opacity-60"
+          >
+            <Bookmark size={16} fill={alreadySaved ? "currentColor" : "none"} aria-hidden="true" />
+            {alreadySaved ? <Bi ko="이 기기에 저장됨" en="Saved on this device" /> : <Bi ko="이 일정을 이 기기에 저장" en="Save this plan on this device" />}
+          </button>
+        </section>
+      )}
+
+      {data.status === "ready" && savedPlans.plans.length > 0 && (
+        <section aria-label="저장한 일정 Saved plans" className="space-y-2 rounded-xl border border-night-line bg-night-raised p-4">
+          <h2 className="text-lg font-bold">
+            <Bi ko="내가 저장한 일정" en="My saved plans" />
+          </h2>
+          <ul className="space-y-2">
+            {savedPlans.plans.map((p) => (
+              <li key={p.id} className="flex flex-wrap items-center gap-2 text-sm">
+                <button type="button" onClick={() => planner.setAnswer(p.answer)} className="rounded-md bg-white/20 px-3 py-1.5 font-bold hover:bg-white/30">
+                  {new Date(p.savedAt).toLocaleDateString()} · {p.days}일 · {dayText(p.days, lang)}
+                </button>
+                <span className="text-night-muted">{(lang === "en" ? p.answer.summary_en : p.answer.summary_ko).slice(0, 50)}</span>
+                <button
+                  type="button"
+                  onClick={() => savedPlans.remove(p.id)}
+                  aria-label="삭제 Delete"
+                  className="ml-auto rounded-md p-1.5 text-night-muted hover:text-primary"
+                >
+                  <Trash2 size={16} aria-hidden="true" />
+                </button>
+              </li>
+            ))}
+          </ul>
+          <p className="text-xs text-night-muted">
+            <Bi ko="로그인 없이 이 기기(브라우저)에만 저장돼요. 브라우저 데이터를 지우면 사라져요." en="Stored only on this device (browser), no login needed. Clearing browser data removes them." />
+          </p>
         </section>
       )}
 

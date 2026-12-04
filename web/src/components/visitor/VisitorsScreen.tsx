@@ -14,6 +14,7 @@ import { PlaceDetail } from "@/components/visitor/PlaceDetail";
 import { PlaceRow } from "@/components/visitor/PlaceRow";
 import { RouteSection } from "@/components/visitor/RouteSection";
 import { SceneMap } from "@/components/visitor/SceneMap";
+import { useSavedPlaces } from "@/hooks/useSaved";
 import { useVisitorData, type VisitorData } from "@/hooks/useVisitorData";
 import { useVisitorGuide } from "@/hooks/useVisitorGuide";
 import { VISITOR_COPY } from "@/lib/brand";
@@ -47,6 +48,9 @@ export function VisitorsScreen({ initialFeature = "scenes" }: { initialFeature?:
 
 function VisitorGuide({ data, initialFeature }: { data: VisitorData; initialFeature: Feature }) {
   const g = useVisitorGuide(data, initialFeature);
+  const saved = useSavedPlaces();
+  // 찜한 곳(이 기기에 저장): 받은 데이터에 있는 것만, 찜한 순서대로
+  const savedPlaces = saved.ids.map((id) => g.data.places.find((p) => p.id === id)).filter((p) => p !== undefined);
 
   return (
     <>
@@ -65,6 +69,7 @@ function VisitorGuide({ data, initialFeature }: { data: VisitorData; initialFeat
                 <Bi {...VISITOR_COPY.scenesTitle} stacked />
               </h1>
             </header>
+            {savedPlaces.length > 0 && <PlaceRow title="내가 찜한 곳" titleEn="My saved places" places={savedPlaces} onOpen={g.openPlace} />}
             {SHOW_ROWS.map((row) => (
               <PlaceRow key={row.kind} title={row.title} titleEn={row.titleEn} places={placesOfKind(row.kind, g.data.places)} onOpen={g.openPlace} />
             ))}

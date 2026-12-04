@@ -29,5 +29,5 @@ export function usePlanner(token: string | null) {
     }
   }
 
-  return { days, setDays, message, setMessage, loading, answer, error, submit };
+  return { setAnswer, days, setDays, message, setMessage, loading, answer, error, submit };
 }

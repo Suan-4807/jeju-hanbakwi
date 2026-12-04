@@ -1,7 +1,8 @@
 // 촬영지 상세 (상세 창 안).
 // 공식 영상이 있으면 맨 위에서 바로 재생하고, 그 아래에 장소 이름 · 지도 버튼 · 장면 설명 · 지금 이곳 사진.
-import { Globe, MapPin, Navigation } from "lucide-react";
+import { Globe, Heart, MapPin, Navigation } from "lucide-react";
 import { Bi, Tr } from "@/components/Bi";
+import { useSavedPlaces } from "@/hooks/useSaved";
 import { useT } from "@/hooks/useLang";
 import { googleSearchUrl, naverWebSearchUrl } from "@/lib/map-links";
 import { showOf, type ScenePlace } from "@/lib/screen-places";
@@ -25,6 +26,8 @@ function Row({ ko, en, children }: { ko: string; en: string; children: React.Rea
 export function PlaceDetail({ place, onRoute }: { place: ScenePlace; onRoute?: () => void }) {
   const show = showOf(place);
   const { lang } = useT();
+  const saved = useSavedPlaces();
+  const isSaved = saved.isSaved(place.id);
 
   return (
     <article>
@@ -52,6 +55,18 @@ export function PlaceDetail({ place, onRoute }: { place: ScenePlace; onRoute?: (
             <MapPin size={16} aria-hidden="true" />
             <Bi ko="네이버 지도" en="Naver Map (Korean)" />
           </ActionButton>
+          {/* 찜: 로그인 없이 이 기기에만 저장 */}
+          <button
+            type="button"
+            aria-pressed={isSaved}
+            onClick={() => saved.toggle(place.id)}
+            className={`inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-sm font-bold transition-colors ${
+              isSaved ? "bg-primary text-white" : "bg-white/20 text-night-text hover:bg-white/30"
+            }`}
+          >
+            <Heart size={16} fill={isSaved ? "currentColor" : "none"} aria-hidden="true" />
+            {isSaved ? <Bi ko="찜 완료" en="Saved" /> : <Bi ko="찜하기" en="Save" />}
+          </button>
           {onRoute && (
             <ActionButton onClick={onRoute}>
               <Navigation size={16} aria-hidden="true" />

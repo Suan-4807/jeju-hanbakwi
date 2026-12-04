@@ -102,7 +102,7 @@ def test_rule_answer_halal_and_unknown():
     assert halal["dish_ids"] == ["hoedeopbap"]
     unknown = rule_answer("hello", repo)
     assert unknown["dish_ids"] == [] and unknown["place_ids"] == []
-    assert "don't know" in unknown["reply"] and "비 오는 날" in unknown["reply"]  # 물어볼 예를 알려 줌
+    assert unknown["reply"].startswith("Hmm") and "비 오는 날" in unknown["reply"]  # 영어 먼저, 물어볼 예를 알려 줌
 
 
 def test_rule_answer_rainy_day_in_korean():
@@ -130,3 +130,22 @@ def test_parse_ai_answer_rejects_empty_reply():
     except AIError:
         return
     raise AssertionError("빈 답은 AIError 여야 합니다")
+
+
+def test_rule_answer_general_recommendation():
+    """'pls recommend some places and foods for me' → 대표 장소 · 음식 카드(예전에는 '잘 몰라요')"""
+    from tests.fakes import make_dish, make_place
+    repo = FakeRepo()
+    repo.places.append(make_place("seopjikoji", "섭지코지", "film"))
+    repo.dishes.append(make_dish("gogi-guksu", "고기국수"))
+    ans = rule_answer("pls recommend some places and foods for me", repo)
+    assert "Gimnyeong" in ans["reply"] and "Hmm" not in ans["reply"]
+    assert "seopjikoji" in ans["place_ids"] and "gogi-guksu" in ans["dish_ids"]
+    assert rule_answer("뭐 먹을까요? 추천해 줘", repo)["dish_ids"]  # 한국어도
+
+
+def test_specific_question_wins_over_general_recommendation():
+    repo = FakeRepo()
+    repo.dishes[0]["pork"] = True
+    halal = rule_answer("recommend halal food", repo)
+    assert halal["dish_ids"] == ["hoedeopbap"]  # 할랄 규칙이 먼저, 일반 추천이 덮어쓰지 않음

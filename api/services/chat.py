@@ -127,11 +127,22 @@ TOPICS = [
     },
 ]
 
+# "추천해 줘" 처럼 상황을 안 밝힌 일반 추천 질문. 위의 어떤 낱말에도 안 걸렸을 때만 씁니다(구체적인 질문이 먼저).
+RECOMMEND = {
+    "words": ["recommend", "suggest", "what to eat", "where to go", "what should i", "best place", "must-see", "must see",
+              "places", "food", "추천", "뭐 먹", "뭐먹", "어디 가", "어디가", "가볼", "먹을", "推荐", "推薦", "哪里", "吃什么", "おすすめ", "オススメ", "どこ"],
+    "reply": "For a first visit, try Gimnyeong Beach and Seopjikoji (filming spots with sea views), Hamdeok Beach and Gapado Island, "
+             "and eat gogi-guksu (pork noodle soup), abalone porridge or Jeju black pork. Tap a card for details. "
+             "(처음이라면 김녕해수욕장 · 섭지코지 · 함덕해수욕장 · 가파도, 음식은 고기국수 · 전복죽 · 흑돼지를 추천해요. 카드를 눌러 보세요.)",
+    "places": ["gimnyeong-beach", "seopjikoji", "hamdeok", "gapado"],
+    "dishes": ["gogi-guksu", "jeonbok-juk", "heukdwaeji", "momguk"],
+}
+
 FALLBACK = (
-    "음… 그 질문은 아직 잘 몰라요. 이렇게 물어봐 주세요: '비 오는 날', '아이와 함께', '노을 보기 좋은 곳', "
-    "'부모님과 산책', '할랄 메뉴', '넷플릭스 촬영지'. "
-    "· Hmm, I don't know that one yet. Try: 'rainy day', 'with kids', 'sunset spots', "
-    "'walk with parents', 'halal food' or 'Netflix filming spots'."
+    "Hmm, I don't know that one yet. Try: 'rainy day', 'with kids', 'sunset spots', "
+    "'walk with parents', 'halal food', 'recommend places and food' or 'Netflix filming spots'. "
+    "(음… 그 질문은 아직 잘 몰라요. '비 오는 날', '아이와 함께', '노을 보기 좋은 곳', '부모님과 산책', '할랄 메뉴', "
+    "'넷플릭스 촬영지', '추천해 줘'처럼 물어봐 주세요.)"
 )
 
 
@@ -169,10 +180,21 @@ def rule_answer(message: str, repo) -> dict:
         place_by_id = {p["source_id"]: p for p in places}
         picked_places = [place_by_id[i] for i in topic["places"] if i in place_by_id] + picked_places
 
+    # 상황도 이름도 못 찾았는데 "추천해 줘" 류 낱말이 있으면 대표 장소 · 음식 카드를 줍니다.
+    general = None
+    if not topic and not picked_dishes and not picked_places and _has(text, RECOMMEND["words"]):
+        general = RECOMMEND
+        by_id = {d["source_id"]: d for d in dishes}
+        picked_dishes = [by_id[i] for i in RECOMMEND["dishes"] if i in by_id]
+        place_by_id = {p["source_id"]: p for p in places}
+        picked_places = [place_by_id[i] for i in RECOMMEND["places"] if i in place_by_id]
+
     dish_ids = _keep_known([d["source_id"] for d in picked_dishes], {d["source_id"] for d in dishes})
     place_ids = _keep_known([p["source_id"] for p in picked_places], {p["source_id"] for p in places})
     if topic:
         reply = topic["reply"]
+    elif general:
+        reply = general["reply"]
     elif dish_ids or place_ids:
         reply = "이런 걸 찾았어요! 카드를 눌러 자세히 보세요. · Here's what I found! Tap a card for details."
     else:

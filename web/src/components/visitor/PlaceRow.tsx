@@ -94,7 +94,7 @@ export function PlaceRow({ title, titleEn, places, onOpen, onRoute }: Props) {
         )}
       </div>
       <div className="relative">
-        {/* 아래 여백(pb-48)은 카드 밑에 펼쳐지는 버튼 칸이 잘리지 않게 한 것이고, -mb-44 로 다음 줄과의 간격은 그대로 둡니다 */}
+        {/* 아래 여백(pb-56)은 카드 밑에 펼쳐지는 버튼 칸이 잘리지 않게 한 것이고, -mb-52 로 다음 줄과의 간격은 그대로 둡니다 */}
         <ul
           ref={list}
           onScroll={measure}
@@ -109,7 +109,7 @@ export function PlaceRow({ title, titleEn, places, onOpen, onRoute }: Props) {
               drag.current.moved = false;
             }
           }}
-          className={`no-scrollbar -mx-4 -mb-44 flex gap-2 overflow-x-auto px-4 pb-48 pt-10 ${dragging ? "cursor-grabbing select-none" : "cursor-grab"}`}
+          className={`no-scrollbar -mx-4 -mb-52 flex gap-2 overflow-x-auto px-4 pb-56 pt-12 ${dragging ? "cursor-grabbing select-none" : "cursor-grab"}`}
         >
           {places.map((place) => (
             <PlaceCard key={place.id} place={place} frame={frames.get(place.id)} onOpen={onOpen} onRoute={onRoute} />
@@ -150,12 +150,12 @@ function PlaceCard({
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
   return (
-    <li className="w-60 shrink-0 md:w-72">
+    <li className="w-60 shrink-0 first:[&>div]:origin-left last:[&>div]:origin-right md:w-72">
       <div
         onMouseEnter={startPreview}
         onMouseLeave={stopPreview}
         onBlur={stopPreview}
-        className="group relative transition-transform duration-200 hover:z-30 hover:-translate-y-2 hover:scale-125 focus-within:z-30 focus-within:-translate-y-2 focus-within:scale-125"
+        className="group relative transition-transform duration-200 hover:z-30 hover:-translate-y-2 hover:scale-140 focus-within:z-30 focus-within:-translate-y-2 focus-within:scale-140"
       >
         <button
           type="button"

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../app_scope.dart';
 import '../brand.dart';
 import '../theme.dart';
+import '../widgets/consent_check.dart';
 import '../widgets/login_prompt.dart';
 import '../widgets/state_views.dart';
 import 'my_trips/favorites_tab.dart';
@@ -52,9 +53,13 @@ class _LoggedOutView extends StatelessWidget {
               style: TextStyle(color: AppColors.muted),
             ),
             const SizedBox(height: 20),
-            if (auth.configured)
-              FilledButton.icon(
-                onPressed: () async {
+            if (auth.configured) ...[
+              const ConsentCheck(),
+              const SizedBox(height: 12),
+              ListenableBuilder(
+                listenable: AppScope.of(context).consent,
+                builder: (context, _) => FilledButton.icon(
+                onPressed: !AppScope.of(context).consent.agreed ? null : () async {
                   try {
                     await auth.signInWithGoogle();
                   } catch (_) {
@@ -63,8 +68,9 @@ class _LoggedOutView extends StatelessWidget {
                 },
                 icon: const Icon(Icons.login),
                 label: const Text('구글로 로그인'),
-              )
-            else
+              ),
+              ),
+            ] else
               // Supabase 설정 값이 비어 있는 수업 초반: 앱은 죽지 않고 안내만 보여 줍니다.
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),

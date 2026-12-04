@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'api/api_client.dart';
 import 'auth/ai_key_store.dart';
 import 'auth/auth_service.dart';
+import 'auth/consent_store.dart';
 import 'auth/favorites_store.dart';
 
 /// 탭 이동과 탭 사이 전달을 맡는 작은 컨트롤러.
@@ -44,6 +45,7 @@ class AppScope extends InheritedWidget {
     required this.favorites,
     required this.shell,
     required this.aiKey,
+    required this.consent,
     required super.child,
   });
 
@@ -52,6 +54,7 @@ class AppScope extends InheritedWidget {
   final FavoritesStore favorites;
   final ShellController shell;
   final AiKeyStore aiKey; // 설정 화면에 넣은 내 AI 키
+  final ConsentStore consent; // 개인정보 수집·이용 동의
 
   static AppScope of(BuildContext context) {
     final scope = context.dependOnInheritedWidgetOfExactType<AppScope>();

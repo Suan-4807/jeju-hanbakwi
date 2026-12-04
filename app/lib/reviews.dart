@@ -36,9 +36,9 @@ class ReviewList {
       );
 }
 
-/// 별점(1~5)을 고르고 코멘트를 적었을 때만 보낼 수 있습니다.
-bool canSubmitReview(int rating, String comment) =>
-    rating >= 1 && rating <= 5 && comment.trim().isNotEmpty && comment.length <= maxReviewComment;
+/// 별점(1~5)을 고르고 코멘트를 적고 개인정보 동의를 했을 때만 보낼 수 있습니다.
+bool canSubmitReview(int rating, String comment, bool agreed) =>
+    agreed && rating >= 1 && rating <= 5 && comment.trim().isNotEmpty && comment.length <= maxReviewComment;
 
 /// 4 → "★★★★☆"
 String starText(num rating) {

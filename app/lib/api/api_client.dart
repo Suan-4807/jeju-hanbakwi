@@ -166,6 +166,7 @@ class ApiClient {
     required String nickname,
     required int rating,
     required String comment,
+    required bool agreed,
   }) async =>
       Review.fromJson(await _send('POST', '/visitor/reviews', body: {
         'kind': kind,
@@ -173,6 +174,7 @@ class ApiClient {
         'nickname': nickname,
         'rating': rating,
         'comment': comment,
+        'agreed': agreed,
       }) as Map<String, dynamic>);
 
   // ---- 로그인이 필요한 주소 ----

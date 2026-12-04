@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../api/api_client.dart';
 import '../app_scope.dart';
 import '../theme.dart';
+import 'privacy_screen.dart';
 import '../widgets/usage_panel.dart';
 
 /// 설정 화면. "내 AI 키"와 "내 AI 사용량" 두 묶음입니다.
@@ -155,6 +156,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 builder: (context, _) => scope.auth.loggedIn
                     ? UsagePanel(load: (days) => scope.api.getMyAiUsage(days: days))
                     : const Text('로그인하면 내 사용량을 볼 수 있어요. (내 여행 탭에서 로그인)'),
+              ),
+              const Divider(height: 40),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.privacy_tip_outlined),
+                title: const Text('개인정보 처리방침 · Privacy Policy'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => PrivacyScreen.open(context),
               ),
             ],
           ),

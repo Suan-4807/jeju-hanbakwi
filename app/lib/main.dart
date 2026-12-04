@@ -5,6 +5,7 @@ import 'api/api_client.dart';
 import 'app.dart';
 import 'auth/ai_key_store.dart';
 import 'auth/auth_service.dart';
+import 'auth/consent_store.dart';
 import 'controllers/lang_controller.dart';
 
 Future<void> main() async {
@@ -25,10 +26,14 @@ Future<void> main() async {
   final lang = LangController(const SecureKeyVault(name: 'jeju_hanbakwi_lang'));
   await lang.load();
 
+  // 2-2) 개인정보 동의 여부를 기기 저장소에서 꺼냅니다(없으면 동의 안 함).
+  final consent = ConsentStore(const SecureKeyVault(name: 'jeju_hanbakwi_consent'));
+  await consent.load();
+
   // 3) API 클라이언트. 요청마다 로그인 토큰을, 일정 요청에는 내 AI 키를 꺼내 붙입니다.
   final api = ApiClient(tokenProvider: () => auth.accessToken, aiKeyProvider: () => aiKey.key);
 
-  runApp(JejuApp(api: api, auth: auth, aiKey: aiKey, lang: lang));
+  runApp(JejuApp(api: api, auth: auth, aiKey: aiKey, lang: lang, consent: consent));
 }
 
 Future<void> _loadFonts() async {

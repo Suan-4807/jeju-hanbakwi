@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../api/api_client.dart';
+import '../auth/consent_store.dart';
 import '../reviews.dart';
 import 'safe_notifier.dart';
 
@@ -9,8 +10,9 @@ enum ReviewStatus { loading, ready, error }
 /// 리뷰의 상태: 목록(받는 중 · 실패 · 빈 목록) · 쓰는 중인 별점 · 닉네임 · 코멘트 · 보내는 중 · 안내.
 /// 웹 hooks/useReviews.ts 와 같은 일을 합니다. kind 는 'place' 또는 'dish'.
 class ReviewController extends ChangeNotifier with SafeNotifier {
-  ReviewController({required this.api, required this.kind, required this.target});
+  ReviewController({required this.api, required this.consent, required this.kind, required this.target});
   final ApiClient api;
+  final ConsentStore consent; // 동의해야 보낼 수 있음
   final String kind;
   final String target;
 
@@ -23,7 +25,7 @@ class ReviewController extends ChangeNotifier with SafeNotifier {
   bool sending = false;
   ({bool good, String ko, String en})? notice;
 
-  bool get canSend => canSubmitReview(rating, comment) && !sending;
+  bool get canSend => canSubmitReview(rating, comment, consent.agreed) && !sending;
 
   Future<void> load() async {
     status = ReviewStatus.loading;
@@ -60,7 +62,7 @@ class ReviewController extends ChangeNotifier with SafeNotifier {
     notifyListeners();
     var ok = false;
     try {
-      await api.postReview(kind: kind, target: target, nickname: nickname.trim(), rating: rating, comment: comment);
+      await api.postReview(kind: kind, target: target, nickname: nickname.trim(), rating: rating, comment: comment, agreed: consent.agreed);
       if (isDisposed) return false;
       ok = true;
       rating = 0;

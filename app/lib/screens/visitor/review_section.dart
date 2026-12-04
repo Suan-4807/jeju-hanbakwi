@@ -7,6 +7,7 @@ import '../../controllers/lang_controller.dart';
 import '../../controllers/review_controller.dart';
 import '../../reviews.dart';
 import '../../theme.dart';
+import '../../widgets/consent_check.dart';
 import 'visitor_widgets.dart';
 
 class ReviewSection extends StatefulWidget {
@@ -26,7 +27,7 @@ class _ReviewSectionState extends State<ReviewSection> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _c ??= ReviewController(api: AppScope.of(context).api, kind: widget.kind, target: widget.target)..load();
+    _c ??= ReviewController(api: AppScope.of(context).api, consent: AppScope.of(context).consent, kind: widget.kind, target: widget.target)..load();
   }
 
   @override
@@ -45,7 +46,7 @@ class _ReviewSectionState extends State<ReviewSection> {
   Widget build(BuildContext context) {
     final c = _c!;
     return ListenableBuilder(
-      listenable: c,
+      listenable: Listenable.merge([c, c.consent]), // 동의 체크가 바뀌면 보내기 단추도 다시 그림
       builder: (context, _) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -84,6 +85,8 @@ class _ReviewSectionState extends State<ReviewSection> {
             style: _inputText,
             decoration: _deco('${tr(context, 'Share your real experience')} · 솔직한 후기를 남겨 주세요'),
           ),
+          const SizedBox(height: 8),
+          const ConsentCheck(dark: true),
           Align(
             alignment: Alignment.centerRight,
             child: FilledButton(

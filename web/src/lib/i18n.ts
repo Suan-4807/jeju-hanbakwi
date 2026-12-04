@@ -179,6 +179,7 @@ export const DICT: Record<string, Tr> = {
   "Small abalone & seafood hot pot": { zh: "小鲍鱼海鲜砂锅", ja: "トコブシと海鮮の土鍋" },
   "Spicy braised hairtail fish": { zh: "辣炖带鱼", ja: "太刀魚の辛口煮付け" },
   "Jeju's 7 signature dishes": { zh: "济州七大乡土美食", ja: "済州 7 大郷土料理" },
+  "Tap for restaurants": { zh: "点击查看餐厅", ja: "タップしてお店を見る" },
   "Jeju local food": { zh: "济州乡土美食", ja: "済州の郷土料理" },
   "Jeju dialect often seen on signs": { zh: "招牌上常见的济州方言", ja: "看板によく出る済州方言" },
   Pork: { zh: "猪肉", ja: "豚肉" },

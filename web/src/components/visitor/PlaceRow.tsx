@@ -87,14 +87,10 @@ export function PlaceRow({ title, titleEn, places, onOpen }: Props) {
                     </span>
                   )}
                   <span className="absolute inset-x-0 bottom-0 p-3">
-                    <span className="block text-base font-bold leading-tight">
-                      {place.ko}
-                    </span>
-                    <span className="block text-xs text-night-text/80">
-                      <Tr en={place.en} />
-                    </span>
+                    <Tr en={place.en} className="block text-base font-bold leading-tight" />
+                    <span className="block text-xs text-night-text/80">{place.ko}</span>
                     <span className="block text-[11px] text-night-muted">
-                      {show.ko} · <Tr en={show.en} />
+                      <Tr en={show.en} /> · {show.ko}
                     </span>
                   </span>
                 </button>

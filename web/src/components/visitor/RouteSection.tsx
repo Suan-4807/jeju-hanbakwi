@@ -23,7 +23,7 @@ export function RouteSection({ route }: { route: ReturnType<typeof useRoute> }) 
     <div className="grid gap-6 md:grid-cols-2">
       <section aria-label="출발지와 도착지 From and to" className="space-y-5 rounded-card bg-night-raised p-5">
         <label className="block space-y-2">
-          <span className="text-xs font-bold text-night-muted"><Bi ko="도착지 ·" en="To" /></span>
+          <span className="text-xs font-bold text-night-muted"><Bi ko="도착지" en="To" /></span>
           <select
             value={goal.id}
             onChange={(e) => route.setGoalId(e.target.value)}
@@ -31,14 +31,14 @@ export function RouteSection({ route }: { route: ReturnType<typeof useRoute> }) 
           >
             {route.places.map((p) => (
               <option key={p.id} value={p.id}>
-                {p.ko} ({t(p.en)}) · {showOf(p).ko} ({t(showOf(p).en)})
+                {t(p.en)} ({p.ko}) · {t(showOf(p).en)} ({showOf(p).ko})
               </option>
             ))}
           </select>
         </label>
 
         <div className="space-y-2">
-          <p className="text-xs font-bold text-night-muted"><Bi ko="출발지 ·" en="From" /></p>
+          <p className="text-xs font-bold text-night-muted"><Bi ko="출발지" en="From" /></p>
           <div className="flex flex-wrap gap-2">
             {START_POINTS.map((p) => (
               <button
@@ -47,7 +47,7 @@ export function RouteSection({ route }: { route: ReturnType<typeof useRoute> }) 
                 className={chipDark(route.startKey === p.ko)}
                 onClick={() => route.setStartKey(p.ko)}
               >
-                {p.ko} (<Tr en={p.en} />)
+                <Tr en={p.en} /> ({p.ko})
               </button>
             ))}
             <button type="button" className={chipDark(route.startKey === "here")} onClick={route.locateMe}>
@@ -56,7 +56,7 @@ export function RouteSection({ route }: { route: ReturnType<typeof useRoute> }) 
             </button>
           </div>
           {route.startKey === "here" && here.status === "loading" && (
-            <p className="text-sm text-night-muted"><Bi ko="현재 위치를 받는 중이에요… ·" en="Getting your location…" /></p>
+            <p className="text-sm text-night-muted"><Bi ko="현재 위치를 받는 중이에요…" en="Getting your location…" /></p>
           )}
           {route.startKey === "here" && here.status === "error" && here.message && (
             <p className="text-sm text-primary">
@@ -68,7 +68,7 @@ export function RouteSection({ route }: { route: ReturnType<typeof useRoute> }) 
         {advice && start && (
           <div className="space-y-2 rounded-md bg-night p-4 text-sm">
             <p>
-              {start.ko} (<Tr en={start.en} />) → {target.ko} (<Tr en={target.en} />)
+              <Tr en={start.en} /> ({start.ko}) → <Tr en={target.en} /> ({target.ko})
               <br />
               <Bi ko="직선" en="Straight-line distance" /> <b>{advice.km}km</b>
             </p>

@@ -32,8 +32,8 @@ export function DishTile({ dish, selected, onOpen }: { dish: JejuDish; selected:
         </span>
       )}
       <span className="absolute inset-x-0 bottom-0 p-3">
-        <span className="block text-lg font-bold leading-tight">{dish.ko}</span>
-        <Tr en={dish.en} className="block text-xs text-night-muted" />
+        <Tr en={dish.en} className="block text-lg font-bold leading-tight" />
+        <span className="block text-xs text-night-muted">{dish.ko}</span>
         <span className="mt-1 flex flex-wrap gap-1 text-[11px]">
           {dish.spicy > 0 && <Spicy level={dish.spicy} />}
           {dish.pork && <span className="rounded-sm bg-white/20 px-1"><Bi ko="돼지고기" en="Pork" /></span>}

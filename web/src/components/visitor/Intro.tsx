@@ -89,7 +89,7 @@ export function Intro() {
             <Play size={22} fill="currentColor" aria-hidden="true" />
             시작하기 <span className="font-normal">Start</span>
           </button>
-          <p className="text-xs text-night-muted"><Bi ko="소리가 나요 ·" en="Sound on" /></p>
+          <p className="text-xs text-night-muted"><Bi ko="소리가 나요" en="Sound on" /></p>
           <button type="button" onClick={skip} className="text-sm text-night-muted underline hover:text-night-text">
             <Bi ko="건너뛰기" en="Skip" />
           </button>

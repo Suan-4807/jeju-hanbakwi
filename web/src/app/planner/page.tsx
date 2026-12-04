@@ -77,7 +77,7 @@ export default function PlannerPage() {
             onChange={(e) => planner.setMessage(e.target.value)}
             maxLength={PLAN_MESSAGE_LIMIT}
             rows={2}
-            placeholder={`${PLANNER_COPY.wishPlaceholder.ko} · ${t(PLANNER_COPY.wishPlaceholder.en)}`}
+            placeholder={`${t(PLANNER_COPY.wishPlaceholder.en)} · ${PLANNER_COPY.wishPlaceholder.ko}`}
             className="w-full rounded-lg bg-night px-3 py-2 text-sm outline-none ring-1 ring-night-line focus:ring-primary"
           />
         </label>

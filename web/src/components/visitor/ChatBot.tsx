@@ -119,7 +119,7 @@ export function ChatBot({ dishes, places, onOpenPlace }: Props) {
           value={text}
           onChange={(e) => setText(e.target.value)}
           maxLength={500}
-          placeholder={`${CHAT_COPY.placeholder.ko} · ${t(CHAT_COPY.placeholder.en)}`}
+          placeholder={`${t(CHAT_COPY.placeholder.en)} · ${CHAT_COPY.placeholder.ko}`}
           aria-label={`${CHAT_COPY.placeholder.ko} ${CHAT_COPY.placeholder.en}`}
           className="min-w-0 flex-1 rounded-full bg-night px-3 py-2 text-sm text-night-text outline-none ring-1 ring-night-line focus:ring-primary"
         />
@@ -153,8 +153,8 @@ function Bubble({ message: m, onOpenPlace }: { message: ChatMessage; onOpenPlace
               <li key={d.id} className="overflow-hidden rounded-md bg-night">
                 <img src={d.photo.src} alt={`${d.ko} ${d.en}`} loading="lazy" className="aspect-[4/3] w-full object-cover" />
                 <p className="px-2 py-1 text-xs">
-                  <span className="block font-bold">{d.ko}</span>
-                  <Tr en={d.en} className="block text-night-muted" />
+                  <Tr en={d.en} className="block font-bold" />
+                  <span className="block text-night-muted">{d.ko}</span>
                 </p>
               </li>
             ))}
@@ -172,8 +172,8 @@ function Bubble({ message: m, onOpenPlace }: { message: ChatMessage; onOpenPlace
                 >
                   {p.photo && <img src={p.photo.src} alt="" loading="lazy" className="h-10 w-14 shrink-0 rounded object-cover" />}
                   <span className="min-w-0">
-                    <span className="block truncate font-bold">{p.ko}</span>
-                    <Tr en={p.en} className="block truncate text-night-muted" />
+                    <Tr en={p.en} className="block truncate font-bold" />
+                    <span className="block truncate text-night-muted">{p.ko}</span>
                   </span>
                 </button>
               </li>

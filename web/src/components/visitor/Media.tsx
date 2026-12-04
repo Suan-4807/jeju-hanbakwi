@@ -34,7 +34,7 @@ export function MediaImage({ photo, alt, fallbackTitle, className = "", quiet = 
       {!quiet && (
         <>
           <span className="text-lg font-extrabold">{fallbackTitle}</span>
-          <span className="text-xs opacity-80"><Bi ko="자유 이용 사진을 아직 찾지 못했어요 ·" en="No free photo found yet" /></span>
+          <span className="text-xs opacity-80"><Bi ko="자유 이용 사진을 아직 찾지 못했어요" en="No free photo found yet" /></span>
         </>
       )}
     </div>

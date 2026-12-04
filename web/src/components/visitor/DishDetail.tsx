@@ -30,10 +30,10 @@ export function DishDetail({ dish, eateries }: { dish: JejuDish; eateries: Eater
       </div>
 
       <div className="space-y-3 p-6">
-        {dish.official7 && <p className="text-xs font-bold text-primary"><Bi ko="제주 7대 향토음식 ·" en="Jeju's 7 signature dishes" /></p>}
+        {dish.official7 && <p className="text-xs font-bold text-primary"><Bi ko="제주 7대 향토음식" en="Jeju's 7 signature dishes" /></p>}
         <h2 className="flex flex-wrap items-baseline gap-x-3">
-          <span className="text-3xl font-extrabold">{dish.ko}</span>
-          <Tr en={dish.en} className="text-xl font-bold" />
+          <Tr en={dish.en} className="text-3xl font-extrabold" />
+          <span className="text-xl font-bold">{dish.ko}</span>
           <span className="text-night-muted">
             {dish.roman} · {dish.zh}
           </span>
@@ -99,7 +99,7 @@ export function DishDetail({ dish, eateries }: { dish: JejuDish; eateries: Eater
                     <span className="font-semibold">{e.en}</span>
                     {needsMenuCheck(e, dish.id) && (
                       <span className="rounded-sm bg-primary-dark px-1.5 py-0.5 text-[10px] font-bold">
-                        <Bi ko="메뉴 확인 필요 ·" en="Check the menu" />
+                        <Bi ko="메뉴 확인 필요" en="Check the menu" />
                       </span>
                     )}
                   </p>

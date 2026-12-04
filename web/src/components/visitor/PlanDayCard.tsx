@@ -46,19 +46,19 @@ function RowBody({ row }: { row: PlanRow }) {
   return (
     <>
       <span className="w-14 shrink-0 text-xs font-bold text-primary">
-        {time.ko}
-        <Tr en={time.en} className="block font-normal text-night-muted" />
+        <Tr en={time.en} className="block" />
+        <span className="block font-normal text-night-muted">{time.ko}</span>
       </span>
       <span className="relative h-14 w-20 shrink-0 overflow-hidden rounded-md">
         <MediaImage photo={isPlace ? row.place.photo : row.dish.photo} alt="" fallbackTitle={show ? show.ko : name.ko} quiet />
       </span>
       <span className="min-w-0 flex-1">
         <span className="block font-bold">
-          {name.ko} <Tr en={name.en} className="font-normal text-night-muted" />
+          <Tr en={name.en} /> <span className="font-normal text-night-muted">{name.ko}</span>
         </span>
         {show && (
           <span className="block text-xs text-primary">
-            {show.ko} · <Tr en={show.en} />
+            <Tr en={show.en} /> · {show.ko}
           </span>
         )}
         {(row.note.ko || row.note.en) && (

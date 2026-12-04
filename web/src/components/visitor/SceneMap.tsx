@@ -59,9 +59,9 @@ export function SceneMap({ places, onOpen }: { places: ScenePlace[]; onOpen: (id
             >
               <FlagMark color={FLAG_COLOR[show.kind]} size={30} />
               <span className="pointer-events-none absolute bottom-full left-0 mb-1 hidden whitespace-nowrap rounded bg-night/90 px-2 py-1 text-left text-xs text-night-text group-hover:block group-focus-visible:block">
-                <span className="block font-bold">{place.ko}</span>
+                <Tr en={place.en} className="block font-bold" />
                 <span className="block text-night-muted">
-                  <Tr en={place.en} /> · {show.ko}
+                  {place.ko} · <Tr en={show.en} />
                 </span>
               </span>
             </button>
@@ -90,7 +90,7 @@ export function SceneMap({ places, onOpen }: { places: ScenePlace[]; onOpen: (id
                 className="flex items-center gap-1 rounded-full border border-night-line px-3 py-1 text-sm hover:border-primary"
               >
                 <FlagMark color={FLAG_COLOR[show.kind]} size={14} />
-                {place.ko} <span className="text-night-muted">{place.en}</span>
+                <Tr en={place.en} /> <span className="text-night-muted">{place.ko}</span>
               </button>
             </li>
           );

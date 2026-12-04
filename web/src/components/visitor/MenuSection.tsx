@@ -30,7 +30,7 @@ export function MenuSection({ dishes, eateries }: { dishes: JejuDish[]; eateries
         <h2 className="text-lg font-bold md:text-xl">
           <Bi ko="제주 향토 음식" en="Jeju local food" />{" "}
           <span className="text-sm font-normal text-night-muted">
-            {m.total}개 중 {m.dishes.length}개 · {m.dishes.length} of {m.total} — 눌러서 식당 보기 · Tap for restaurants
+            {m.dishes.length} / {m.total} · {m.total}개 중 {m.dishes.length}개 — <Bi ko="눌러서 식당 보기" en="Tap for restaurants" />
           </span>
         </h2>
         {m.dishes.length === 0 ? (

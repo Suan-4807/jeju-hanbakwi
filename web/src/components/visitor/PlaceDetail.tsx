@@ -63,7 +63,7 @@ export function PlaceDetail({ place, onRoute }: { place: ScenePlace; onRoute?: (
       <div className="grid gap-6 p-6 md:grid-cols-[2fr_1fr]">
         <div className="space-y-3">
           <p className="text-sm font-bold text-primary">
-            {show.ko} · <Tr en={show.en} />
+            <Tr en={show.en} /> · {show.ko}
           </p>
           <p className="text-lg">
             <Bi ko={place.scene} en={place.sceneEn} stacked />
@@ -79,10 +79,10 @@ export function PlaceDetail({ place, onRoute }: { place: ScenePlace; onRoute?: (
         </div>
         <dl className="space-y-2 text-sm">
           <Row ko="작품" en="Title">
-            {show.ko} (<Tr en={show.en} />)
+            <Tr en={show.en} /> ({show.ko})
           </Row>
           <Row ko="장소" en="Place">
-            {place.ko} · <Tr en={place.en} />
+            <Tr en={place.en} /> · {place.ko}
             {/* 영어를 고른 사람에게는 DB 의 중국어 이름도 함께 (중국어를 고르면 위 이름이 이미 중국어) */}
             {lang === "en" && place.zh && ` · ${place.zh}`}
           </Row>

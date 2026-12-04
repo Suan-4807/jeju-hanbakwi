@@ -36,7 +36,7 @@ function shuffle<T>(items: T[], rand: Rand): T[] {
   return a;
 }
 
-/** 예고편이 있는 작품 중 무작위로 limit 개, 작품마다 그 작품의 촬영지 한 곳을 무작위로. 부를 때마다 달라집니다. */
+/** 예고편이 있는 작품 중 무작위로 limit 개(첫 장면은 넷플릭스), 작품마다 그 작품의 촬영지 한 곳을 무작위로. 부를 때마다 달라집니다. */
 export function randomHeroPicks(places: ScenePlace[], limit = HERO_LIMIT, rand: Rand = Math.random): ScenePlace[] {
   const byShow = new Map<string, ScenePlace[]>();
   for (const p of places) {
@@ -45,5 +45,8 @@ export function randomHeroPicks(places: ScenePlace[], limit = HERO_LIMIT, rand: 
     byShow.set(show.id, [...(byShow.get(show.id) ?? []), p]);
   }
   const picks = [...byShow.values()].map((list) => list[Math.floor(rand() * list.length)]);
-  return shuffle(picks, rand).slice(0, limit);
+  // 첫 장면은 항상 넷플릭스 작품(있으면), 나머지는 섞어서
+  const netflix = shuffle(picks.filter((p) => showOf(p).kind === "netflix"), rand);
+  const rest = shuffle([...netflix.slice(1), ...picks.filter((p) => showOf(p).kind !== "netflix")], rand);
+  return [...netflix.slice(0, 1), ...rest].slice(0, limit);
 }

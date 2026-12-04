@@ -27,7 +27,7 @@ void main() {
 
     final bar = find.byType(NavigationBar);
     expect(find.descendant(of: bar, matching: find.byType(NavigationDestination)), findsNWidgets(3));
-    for (final label in ['여행 준비', 'AI 여행 플래너', '내 여행']) {
+    for (final label in ['Plan Your Jeju Trip\n여행 준비', 'AI Trip Planner\nAI 여행 플래너', 'My Trips\n내 여행']) {
       expect(find.descendant(of: bar, matching: find.text(label)), findsOneWidget);
     }
     for (final gone in ['홈', '탐색', '기업 주제', '촬영지 지도']) {
@@ -50,7 +50,7 @@ void main() {
     final api = FakeApi(spots: sampleSpots(1));
     await pumpApp(tester, api);
 
-    await tester.tap(find.text('내 여행'));
+    await tester.tap(find.text('My Trips\n내 여행'));
     await tester.pumpAndSettle();
     expect(find.text('로그인 설정이 아직 없어요'), findsOneWidget);
   });
@@ -64,7 +64,7 @@ void main() {
 
     expect(find.byType(NavigationRail), findsOneWidget);
     expect(find.byType(NavigationBar), findsNothing);
-    await tester.tap(find.text('내 여행'));
+    await tester.tap(find.text('My Trips\n내 여행'));
     await tester.pumpAndSettle();
     expect(find.text('로그인 설정이 아직 없어요'), findsOneWidget);
   });

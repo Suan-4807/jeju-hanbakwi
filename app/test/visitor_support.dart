@@ -97,6 +97,6 @@ Future<void> pumpVisitor(WidgetTester tester, FakeApi api) async {
   addTearDown(tester.view.reset);
   await tester.pumpWidget(JejuApp(api: api, auth: AuthService.disabled()));
   await tester.pumpAndSettle();
-  await tester.tap(find.text('여행 준비'));
+  await tester.tap(find.text('Plan Your Jeju Trip\n여행 준비'));
   await tester.pumpAndSettle();
 }

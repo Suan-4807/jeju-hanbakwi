@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../app_scope.dart';
 import '../brand.dart';
+import '../controllers/lang_controller.dart';
 import '../theme.dart';
 import 'my_trips_screen.dart';
 import 'visitor/visitor_planner_screen.dart';
@@ -13,10 +14,14 @@ class HomeShell extends StatelessWidget {
   const HomeShell({super.key});
 
   static const _tabs = [
-    (icon: Icons.movie_outlined, selected: Icons.movie, label: VisitorCopy.navLabel),
-    (icon: Icons.auto_awesome_outlined, selected: Icons.auto_awesome, label: PlannerCopy.navLabel),
-    (icon: Icons.luggage_outlined, selected: Icons.luggage, label: '내 여행'),
+    (icon: Icons.movie_outlined, selected: Icons.movie, ko: VisitorCopy.navLabel, en: VisitorCopy.navLabelEn),
+    (icon: Icons.auto_awesome_outlined, selected: Icons.auto_awesome, ko: PlannerCopy.navLabel, en: PlannerCopy.navLabelEn),
+    (icon: Icons.luggage_outlined, selected: Icons.luggage, ko: '내 여행', en: 'My Trips'),
   ];
+
+  // 외국인 대상이라 고른 언어를 윗줄, 한국어를 아랫줄에 둡니다(웹 아래 탭과 같은 모양).
+  static String _label(BuildContext context, ({IconData icon, IconData selected, String ko, String en}) t) =>
+      '${tr(context, t.en)}\n${t.ko}';
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +54,7 @@ class HomeShell extends StatelessWidget {
                   ),
                   destinations: [
                     for (final t in _tabs)
-                      NavigationRailDestination(icon: Icon(t.icon), selectedIcon: Icon(t.selected), label: Text(t.label)),
+                      NavigationRailDestination(icon: Icon(t.icon), selectedIcon: Icon(t.selected), label: Text(_label(context, t), textAlign: TextAlign.center)),
                   ],
                 ),
                 const VerticalDivider(width: 1, color: AppColors.line),
@@ -61,11 +66,12 @@ class HomeShell extends StatelessWidget {
         return Scaffold(
           body: body,
           bottomNavigationBar: NavigationBar(
+            height: 88, // 두 줄 이름이 들어가게
             selectedIndex: shell.tab,
             onDestinationSelected: shell.goTab,
             destinations: [
               for (final t in _tabs)
-                NavigationDestination(icon: Icon(t.icon), selectedIcon: Icon(t.selected), label: t.label),
+                NavigationDestination(icon: Icon(t.icon), selectedIcon: Icon(t.selected), label: _label(context, t)),
             ],
           ),
         );

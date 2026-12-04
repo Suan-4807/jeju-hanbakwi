@@ -86,7 +86,7 @@ void main() {
   testWidgets('화면: AI 여행 플래너 탭에서 일정을 짜면 날짜 카드와 촬영지 · 음식이 보인다', (tester) async {
     final api = PlanFakeApi();
     await pumpVisitor(tester, api);
-    await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('AI 여행 플래너')));
+    await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('AI Trip Planner\nAI 여행 플래너')));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('2 days · 2일'));

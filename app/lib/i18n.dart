@@ -67,6 +67,7 @@ const Map<String, (String, String)> langDict = {
   'Where shall we go around Jeju?': ('今天去济州哪里转转？', '済州のどこへ行きましょうか？'),
   'Plan Your Jeju Trip': ('济州旅行准备', '済州旅行の準備'),
   'AI Trip Planner': ('AI 旅行规划', 'AI 旅行プランナー'),
+  'My Trips': ('我的行程', 'マイ旅行'),
   'Company project · Learning sample': ('企业课题 · 学习用示例', '企業課題 · 学習用サンプル'),
   'Welcome': ('欢迎', 'ようこそ'),
   'Jeju on Screen': ('影视剧里的济州', 'ドラマ・映画の中の済州'),

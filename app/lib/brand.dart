@@ -59,6 +59,7 @@ class VisitorCopy {
 /// 촬영지 여행 플래너 탭 (웹 PLANNER_COPY 와 같은 글)
 class PlannerCopy {
   static const navLabel = 'AI 여행 플래너';
+  static const navLabelEn = 'AI Trip Planner';
   static const title = ('드라마 촬영지로 짜는 제주 여행', 'Plan a Jeju trip around K-drama spots');
   static const lead = (
     '며칠 머무는지와 바라는 것을 적으면, 촬영지와 제주 음식으로 일정을 짜 드려요.',

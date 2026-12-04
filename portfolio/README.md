@@ -7,7 +7,7 @@
 | 1 | 기능 구현 · 소개 영상 | ⏳ 준비 중 (만들면 `jeju_intro.mp4` 링크를 여기에 넣음) | 배포된 웹을 조작하며 녹화할 예정 |
 | 2 | 포트폴리오 | [jeju_portfolio.pdf](jeju_portfolio.pdf) | A4 19쪽. 개요 · 구조 · 기능 · 화면(웹 · 앱) · DB · API · 3D 지도 · 테스트 · 배포 · 한계 |
 | 3 | Vercel 배포 주소와 QR 코드 | 웹 <https://jeju-hanbakwi-git-my-jeju-suan-han.vercel.app/visitors> · 서버 <https://jeju-hanbakwi-api-topaz.vercel.app/docs> · [qr_web.png](qr_web.png) | QR 을 휴대폰 카메라로 찍으면 웹이 열림 |
-| 4 | 포트폴리오 pptx | [jeju_portfolio.pptx](jeju_portfolio.pptx) | 16:9, 26장. 발표할 때 화면에 띄우는 자료 |
+| 4 | 포트폴리오 pptx | [jeju_portfolio.pptx](jeju_portfolio.pptx) | 16:9, 33장. 발표할 때 화면에 띄우는 자료 |
 | 5 | GitHub 코드 | <https://github.com/Suan-4807/jeju-hanbakwi> | 이 저장소 (브랜치 `my-jeju`) |
 
 ![웹으로 가는 QR 코드](qr_web.png)

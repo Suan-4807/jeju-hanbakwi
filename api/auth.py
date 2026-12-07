@@ -6,7 +6,7 @@
 """
 
 import httpx
-from fastapi import Header
+from fastapi import Depends, Header, HTTPException
 
 from config import settings
 from schemas import User
@@ -42,3 +42,15 @@ def get_optional_user(authorization: str | None = Header(default=None)) -> User 
     if not authorization or not authorization.lower().startswith("bearer "):
         return None
     return verify_token(authorization[7:].strip())
+
+
+def require_admin(user: User | None = Depends(get_optional_user)) -> User:
+    """관리자 주소에 붙입니다. 로그인 안 했으면 401, 관리자 이메일(ADMIN_EMAILS)이 아니면 403.
+
+    이메일은 화면이 보낸 값이 아니라 Supabase 가 토큰으로 확인해 준 값만 믿습니다.
+    """
+    if user is None:
+        raise HTTPException(status_code=401, detail="로그인이 필요해요. Please sign in.")
+    if not user.email or user.email.lower() not in settings.admin_emails:
+        raise HTTPException(status_code=403, detail="관리자만 할 수 있어요. Admins only.")
+    return user

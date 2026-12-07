@@ -110,6 +110,8 @@ class Eatery(BaseModel):
     source_label: str = ""
     source_url: str = ""
     check_menu: bool = False              # True 면 "메뉴 확인 필요"
+    lat: float | None = None              # 지도 좌표(관리자가 입력, 없으면 null)
+    lng: float | None = None
 
 
 class EateryList(BaseModel):
@@ -131,6 +133,8 @@ class EateryRow(BaseModel):
     note_en: str = ""
     source_label: str = ""
     source_url: str = ""
+    lat: float | None = None              # 지도 좌표(관리자가 입력, 없으면 null)
+    lng: float | None = None
 
 
 class EateryRowList(BaseModel):

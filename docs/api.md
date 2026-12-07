@@ -191,6 +191,20 @@
 - `POST /me/trips` 요청 `{ "title": "부모님과 제주", "itinerary": [ ... ] }` → `201` 저장된 일정
 - `DELETE /me/trips/3` → `204` (내 일정이 아니면 404)
 
+### 관리자 (`/admin/...`)
+
+모든 주소가 로그인(`Authorization: Bearer <토큰>`)이 필요하고, 토큰의 이메일이 `api/.env` 의 `ADMIN_EMAILS` 에 있어야 합니다. 로그인 안 함 `401`, 관리자 아님 `403`. 이메일은 Supabase 가 토큰으로 확인한 값만 믿습니다.
+`{resource}` 는 `places`(촬영지) · `dishes`(음식) · `eateries`(식당). 몸(body) 모양은 `/visitor/places` · `/visitor/dishes` · `/visitor/eateries` 의 항목과 같습니다(식당은 `lat` · `lng` 가 더 있음. 둘 다 넣거나 둘 다 비움).
+
+- `GET /admin/me` → `{ "admin": true, "email": "..." }` — 화면이 관리자인지 확인
+- `GET /admin/{resource}?q=검색어&page=1&size=20` → `{ "items": [...], "total": 17 }` — 이름 · id · 지역 등에서 대소문자 무시 검색
+- `GET /admin/{resource}/{source_id}` → 항목 하나 (`404`)
+- `POST /admin/{resource}` → `201` 만든 항목. id 는 영문 소문자 · 숫자 · `-` 2~60자. 이미 있으면 `409`, 입력이 틀리면 `422`
+- `PUT /admin/{resource}/{source_id}` → 고친 항목. id 는 바꿀 수 없음(주소의 id 를 씀)
+- `DELETE /admin/{resource}/{source_id}` → `204`. 식당이 쓰는 음식은 `409` 로 막음
+- 검사: 작품 종류 `netflix|drama|film`, 식당 종류 `restaurant|street|market|shop|stall`, 위도 ±90 · 경도 ±180, 식당의 음식 id 는 DB 에 있는 것만, 음식 맛 분류 `soup|noodle|meat|seafood|snack`
+- `GET /visitor/eateries` · `GET /visitor/dishes/{id}/eateries` 응답의 식당에도 `lat` · `lng`(없으면 null)가 생겼습니다.
+
 ### 내 주제: 외국인 여행 준비 (`/visitor/...`)
 
 DB 표는 `supabase/migrations/003_visitor_topic.sql`, 데이터는 `supabase/seed_visitor.sql` 입니다.

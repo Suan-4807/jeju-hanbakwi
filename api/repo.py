@@ -105,6 +105,33 @@ class SupabaseRepo:
         data = self.db.table("reviews").insert(row).execute().data[0]
         return {k: data[k] for k in ("id", "nickname", "rating", "comment", "created_at")}
 
+    # ---------- 관리자: 촬영지 · 음식 · 식당 등록 · 수정 · 삭제 · 검색 (table 이름은 services/admin.py 가 정한 것만 옴) ----------
+    def admin_list(self, table: str, search_columns: list[str], q: str, page: int, size: int):
+        """q 가 있으면 search_columns 중 하나라도 글자가 들어 있는 줄만(대소문자 무시). → (목록, 전체 개수)"""
+        query = self.db.table(table).select("*", count="exact")
+        if q:
+            # or_ 필터 문법을 깨는 글자(쉼표 · 괄호 · 점 · 퍼센트 · 따옴표 · 역슬래시)는 뺍니다.
+            safe = "".join(ch for ch in q if ch not in ",().%*\\\"'")
+            if safe:
+                query = query.or_(",".join(f"{c}.ilike.*{safe}*" for c in search_columns))
+        start = (page - 1) * size
+        result = query.order("id").range(start, start + size - 1).execute()
+        return result.data, result.count or 0
+
+    def admin_get(self, table: str, source_id: str):
+        result = self.db.table(table).select("*").eq("source_id", source_id).limit(1).execute()
+        return result.data[0] if result.data else None
+
+    def admin_insert(self, table: str, row: dict) -> dict:
+        return self.db.table(table).insert(row).execute().data[0]
+
+    def admin_update(self, table: str, source_id: str, row: dict):
+        data = self.db.table(table).update(row).eq("source_id", source_id).execute().data
+        return data[0] if data else None
+
+    def admin_delete(self, table: str, source_id: str) -> None:
+        self.db.table(table).delete().eq("source_id", source_id).execute()
+
 
 def get_repo() -> SupabaseRepo:
     return SupabaseRepo(get_client())

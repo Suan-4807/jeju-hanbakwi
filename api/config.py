@@ -22,6 +22,9 @@ class Settings:
     supabase_url = _env("SUPABASE_URL").rstrip("/")
     supabase_service_role_key = _env("SUPABASE_SERVICE_ROLE_KEY")
 
+    # 관리자(/admin): 이 이메일로 로그인한 사람만 촬영지 · 음식 · 식당을 고칠 수 있습니다(쉼표로 구분, 대소문자 무시). 비우면 관리자 없음.
+    admin_emails = [e.strip().lower() for e in _env("ADMIN_EMAILS").split(",") if e.strip()]
+
     # Gemini (챗봇). 키는 AI Studio 에서 발급받아 api/.env 에만 둡니다. 비어 있으면 챗봇은 규칙 답변만 합니다.
     gemini_api_key = _env("GEMINI_API_KEY")
     gemini_model = _env("GEMINI_MODEL", "gemini-3.5-flash-lite")

@@ -82,6 +82,33 @@ class FakeRepo:
         self.chat_usage: list[dict] = []  # {"user_id", "key_source", "created_at"}
         self.reviews: list[dict] = []  # DB 의 reviews 줄과 같은 모양
 
+    # 관리자용: table 이름('scene_places' · 'dishes' · 'eateries') → 이 가짜 DB 의 목록
+    def _table(self, table):
+        return {"scene_places": self.places, "dishes": self.dishes, "eateries": self.eateries}[table]
+
+    def admin_list(self, table, search_columns, q, page, size):
+        rows = [r for r in self._table(table) if not q or any(q.lower() in str(r.get(c, "")).lower() for c in search_columns)]
+        start = (page - 1) * size
+        return rows[start : start + size], len(rows)
+
+    def admin_get(self, table, source_id):
+        return next((r for r in self._table(table) if r["source_id"] == source_id), None)
+
+    def admin_insert(self, table, row):
+        self._table(table).append(dict(row))
+        return dict(row)
+
+    def admin_update(self, table, source_id, row):
+        found = self.admin_get(table, source_id)
+        if found is None:
+            return None
+        found.update(row)
+        return found
+
+    def admin_delete(self, table, source_id):
+        rows = self._table(table)
+        rows[:] = [r for r in rows if r["source_id"] != source_id]
+
     def list_scene_places(self, kind=None):
         return [p for p in self.places if kind is None or p["show_kind"] == kind]
 

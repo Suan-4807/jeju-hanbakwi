@@ -18,10 +18,11 @@ def meta():
 def list_spots(
     page: int = Query(default=1, ge=1),
     size: int = Query(default=20, ge=1, le=50),
+    cursor: int | None = Query(default=None, ge=0),  # 앞 응답의 next_cursor. 주면 page 는 무시
     repo=Depends(get_repo),
 ):
-    items, total = repo.list_spots(page=page, size=size)
-    return {"items": items, "total": total, "page": page, "size": size}
+    items, next_cursor, total = repo.list_spots(page=page, size=size, cursor=cursor)
+    return {"items": items, "total": total, "page": page, "size": size, "next_cursor": next_cursor}
 
 
 @router.get("/spots/{spot_id}", response_model=Spot)

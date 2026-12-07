@@ -27,6 +27,7 @@ class SpotList(BaseModel):
     total: int
     page: int
     size: int
+    next_cursor: int | None = None   # 다음 묶음을 받을 때 cursor 로 그대로 보냅니다. null 이면 끝
 
 
 class Meta(BaseModel):

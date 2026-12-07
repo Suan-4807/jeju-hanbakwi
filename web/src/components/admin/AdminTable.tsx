@@ -3,7 +3,7 @@
 // 한 종류(촬영지 · 음식 · 맛집)의 목록 · 검색 · 쪽 넘기기 · 추가 · 수정 · 삭제.
 import { useState } from "react";
 import { Pencil, Plus, Search, Trash2 } from "lucide-react";
-import { PAGE_SIZE, useAdminList } from "@/hooks/useAdmin";
+import { useAdminList } from "@/hooks/useAdmin";
 import { ADMIN_TABS, type AdminResource, type AdminRow } from "@/lib/admin";
 import { AdminForm } from "./AdminForm";
 
@@ -15,7 +15,7 @@ export function AdminTable({ token, resource }: { token: string; resource: Admin
   const [notice, setNotice] = useState<string | null>(null);
 
   const total = list.data?.total ?? 0;
-  const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const nextCursor = list.data?.next_cursor ?? null;
 
   async function onDelete(row: AdminRow) {
     if (!window.confirm(`"${String(row[tab.primary])}" 을(를) 지울까요? 되돌릴 수 없어요. Delete this item? This cannot be undone.`)) return;
@@ -124,11 +124,11 @@ export function AdminTable({ token, resource }: { token: string; resource: Admin
       <div className="flex items-center justify-between text-sm text-muted">
         <span>전체 {total}개</span>
         <span className="flex items-center gap-2">
-          <button type="button" disabled={list.page <= 1} onClick={() => list.setPage(list.page - 1)} className="rounded-full border border-line px-3 py-1 disabled:opacity-40">
+          <button type="button" disabled={list.group <= 1} onClick={list.prev} className="rounded-full border border-line px-3 py-1 disabled:opacity-40">
             이전
           </button>
-          {list.page} / {pages}
-          <button type="button" disabled={list.page >= pages} onClick={() => list.setPage(list.page + 1)} className="rounded-full border border-line px-3 py-1 disabled:opacity-40">
+          {list.group}번째 묶음
+          <button type="button" disabled={nextCursor === null} onClick={() => nextCursor !== null && list.next(nextCursor)} className="rounded-full border border-line px-3 py-1 disabled:opacity-40">
             다음
           </button>
         </span>

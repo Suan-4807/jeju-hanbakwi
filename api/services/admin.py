@@ -86,11 +86,11 @@ def _parse(res: dict, body: dict) -> dict:
         raise _bad(f"입력을 확인해 주세요: {fields}. Please check these fields.") from None
 
 
-def list_items(repo, name: str, q: str, page: int, size: int) -> dict:
+def list_items(repo, name: str, q: str, cursor: int | None, size: int) -> dict:
     res = _resource(name)
     size = min(max(size, 1), MAX_PAGE_SIZE)
-    items, total = repo.admin_list(res["table"], res["search"], q.strip(), max(page, 1), size)
-    return {"items": items, "total": total}
+    items, next_cursor, total = repo.admin_list(res["table"], res["search"], q.strip(), cursor, size)
+    return {"items": items, "next_cursor": next_cursor, "total": total}
 
 
 def get_item(repo, name: str, source_id: str) -> dict:

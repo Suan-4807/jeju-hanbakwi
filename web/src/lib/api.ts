@@ -117,12 +117,13 @@ async function adminFetch<T>(path: string, token: string, init: RequestInit = {}
   return res.status === 204 ? (undefined as T) : ((await res.json()) as T);
 }
 
-export type AdminList = { items: AdminRow[]; total: number };
+/** 커서 방식 목록: next_cursor 를 다음 요청의 cursor 로 그대로 보내면 이어서 받고, null 이면 끝입니다. */
+export type AdminList = { items: AdminRow[]; total: number; next_cursor: number | null };
 
 export const adminMe = (token: string) => adminFetch<{ admin: boolean; email: string | null }>("/me", token);
 
-export function adminList(token: string, resource: AdminResource, q: string, page: number, size: number): Promise<AdminList> {
-  const params = new URLSearchParams({ q, page: String(page), size: String(size) });
+export function adminList(token: string, resource: AdminResource, q: string, cursor: number | null, size: number): Promise<AdminList> {
+  const params = new URLSearchParams({ q, size: String(size), ...(cursor !== null ? { cursor: String(cursor) } : {}) });
   return adminFetch<AdminList>(`/${resource}?${params}`, token);
 }
 

@@ -73,12 +73,21 @@ EATERIES = [
 ]
 
 
+def _fake_cut(rows, size):
+    """repo._cut 와 같은 규칙: size+1 개 중 size 개만, 더 있으면 마지막 id 가 다음 커서."""
+    if len(rows) > size:
+        rows = rows[:size]
+        return rows, rows[-1]["id"]
+    return rows, None
+
+
 class FakeRepo:
     def __init__(self):
         self.spots = [dict(spot) for spot in SPOTS]
-        self.places = [dict(p) for p in PLACES]
-        self.dishes = [dict(d) for d in DISHES]
-        self.eateries = [dict(e) for e in EATERIES]
+        # DB 처럼 줄마다 id(1, 2, 3 …)가 붙습니다. 커서 방식 목록이 이 id 를 씁니다.
+        self.places = [{**p, "id": i} for i, p in enumerate(PLACES, 1)]
+        self.dishes = [{**d, "id": i} for i, d in enumerate(DISHES, 1)]
+        self.eateries = [{**e, "id": i} for i, e in enumerate(EATERIES, 1)]
         self.chat_usage: list[dict] = []  # {"user_id", "key_source", "created_at"}
         self.reviews: list[dict] = []  # DB 의 reviews 줄과 같은 모양
 
@@ -86,17 +95,21 @@ class FakeRepo:
     def _table(self, table):
         return {"scene_places": self.places, "dishes": self.dishes, "eateries": self.eateries}[table]
 
-    def admin_list(self, table, search_columns, q, page, size):
+    def admin_list(self, table, search_columns, q, cursor, size):
         rows = [r for r in self._table(table) if not q or any(q.lower() in str(r.get(c, "")).lower() for c in search_columns)]
-        start = (page - 1) * size
-        return rows[start : start + size], len(rows)
+        rows = sorted(rows, key=lambda r: r["id"])
+        after = [r for r in rows if cursor is None or r["id"] > cursor]
+        items, next_cursor = _fake_cut(after[: size + 1], size)
+        return items, next_cursor, len(rows)
 
     def admin_get(self, table, source_id):
         return next((r for r in self._table(table) if r["source_id"] == source_id), None)
 
     def admin_insert(self, table, row):
-        self._table(table).append(dict(row))
-        return dict(row)
+        rows = self._table(table)
+        saved = {**row, "id": max((r["id"] for r in rows), default=0) + 1}
+        rows.append(saved)
+        return dict(saved)
 
     def admin_update(self, table, source_id, row):
         found = self.admin_get(table, source_id)
@@ -126,9 +139,14 @@ class FakeRepo:
         maybe = [e for e in self.eateries if dish_id in e["check_menu"]]
         return sure, maybe
 
-    def list_spots(self, page=1, size=20):
-        start = (page - 1) * size
-        return self.spots[start : start + size], len(self.spots)
+    def list_spots(self, page=1, size=20, cursor=None):
+        rows = sorted(self.spots, key=lambda s: s["id"])
+        if cursor is not None:
+            rows = [s for s in rows if s["id"] > cursor]
+        else:
+            rows = rows[(page - 1) * size :]
+        items, next_cursor = _fake_cut(rows[: size + 1], size)
+        return items, next_cursor, len(self.spots)
 
     def get_spot(self, spot_id):
         return next((s for s in self.spots if s["id"] == spot_id), None)

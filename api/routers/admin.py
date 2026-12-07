@@ -27,11 +27,11 @@ def me(user: User = Depends(require_admin)):
 def list_items(
     resource: Resource,
     q: str = Query(default="", max_length=60),
-    page: int = Query(default=1, ge=1),
+    cursor: int | None = Query(default=None, ge=0),  # 앞 응답의 next_cursor. 처음에는 비움
     size: int = Query(default=20, ge=1, le=100),
     repo=Depends(get_repo),
 ):
-    return admin.list_items(repo, resource, q, page, size)
+    return admin.list_items(repo, resource, q, cursor, size)
 
 
 @router.get("/{resource}/{source_id}")

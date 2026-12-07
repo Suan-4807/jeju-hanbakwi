@@ -117,14 +117,17 @@
 | `area` | `동부` | 지역 |
 | `category` | `관광지` | 분류 |
 | `indoor` | `true` / `false` | 실내 / 실외 |
-| `page` | `1` | 쪽 번호(1부터) |
-| `size` | `20` | 한 쪽 개수(1~50, 기본 20) |
+| `cursor` | `5` | 커서 방식: 앞 응답의 `next_cursor` 를 그대로 보내면 그 다음 묶음. 처음에는 비움. 주면 `page` 는 무시 |
+| `page` | `1` | 쪽 번호(1부터). 옛 방식, `cursor` 가 없을 때만 |
+| `size` | `20` | 한 번에 받을 개수(1~50, 기본 20) |
 
 응답:
 
 ```json
-{ "items": [ Spot, ... ], "total": 42, "page": 1, "size": 20 }
+{ "items": [ Spot, ... ], "total": 42, "page": 1, "size": 20, "next_cursor": 20 }
 ```
+
+**커서 페이징**: 목록은 `id` 순서입니다. `next_cursor` 는 이번 묶음 마지막 항목의 `id` 이고, 더 받을 것이 없으면 `null` 입니다(딱 맞게 끝나면 빈 묶음을 한 번 더 받지 않습니다). 뜻을 풀지 말고 그대로 돌려보내세요. 쪽 번호 방식과 달리 중간에 항목이 지워지거나 더해져도 빠지거나 겹치지 않습니다. 서버는 `size + 1` 개를 받아 더 있는지 알아냅니다.
 
 ### GET /weather
 
@@ -197,7 +200,7 @@
 `{resource}` 는 `places`(촬영지) · `dishes`(음식) · `eateries`(식당). 몸(body) 모양은 `/visitor/places` · `/visitor/dishes` · `/visitor/eateries` 의 항목과 같습니다(식당은 `lat` · `lng` 가 더 있음. 둘 다 넣거나 둘 다 비움).
 
 - `GET /admin/me` → `{ "admin": true, "email": "..." }` — 화면이 관리자인지 확인
-- `GET /admin/{resource}?q=검색어&page=1&size=20` → `{ "items": [...], "total": 17 }` — 이름 · id · 지역 등에서 대소문자 무시 검색
+- `GET /admin/{resource}?q=검색어&cursor=20&size=20` → `{ "items": [...], "next_cursor": 20|null, "total": 17 }` — 이름 · id · 지역 등에서 대소문자 무시 검색. **커서 페이징**(`/spots` 설명 참고): `next_cursor` 를 다음 요청의 `cursor` 로 보내면 이어서 받고 `null` 이면 끝. 검색과 함께 써도 되고 `total` 은 검색에 맞는 전체 개수. `size` 1~100
 - `GET /admin/{resource}/{source_id}` → 항목 하나 (`404`)
 - `POST /admin/{resource}` → `201` 만든 항목. id 는 영문 소문자 · 숫자 · `-` 2~60자. 이미 있으면 `409`, 입력이 틀리면 `422`
 - `PUT /admin/{resource}/{source_id}` → 고친 항목. id 는 바꿀 수 없음(주소의 id 를 씀)

@@ -23,6 +23,7 @@ services:
       - ../supabase/migrations/003_visitor_topic.sql:/docker-entrypoint-initdb.d/03_visitor_topic.sql:ro
       - ../supabase/migrations/004_chat_usage.sql:/docker-entrypoint-initdb.d/04_chat_usage.sql:ro
       - ../supabase/migrations/005_reviews.sql:/docker-entrypoint-initdb.d/05_reviews.sql:ro
+      - ../supabase/migrations/006_eatery_coords.sql:/docker-entrypoint-initdb.d/06_eatery_coords.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 2s

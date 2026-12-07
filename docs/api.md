@@ -206,6 +206,12 @@
 - `PUT /admin/{resource}/{source_id}` → 고친 항목. id 는 바꿀 수 없음(주소의 id 를 씀)
 - `DELETE /admin/{resource}/{source_id}` → `204`. 식당이 쓰는 음식은 `409` 로 막음
 - 검사: 작품 종류 `netflix|drama|film`, 식당 종류 `restaurant|street|market|shop|stall`, 위도 ±90 · 경도 ±180, 식당의 음식 id 는 DB 에 있는 것만, 음식 맛 분류 `soup|noodle|meat|seafood|snack`
+- **AI 도우미** (말로 부탁하면 AI 가 할 일을 만들고, 사람이 확인한 것만 저장). 서버의 `GEMINI_API_KEY` 를 씁니다(머리글 `X-Gemini-Key` 로 내 키를 보내면 그 키로, 저장 안 함). 1분 10번 제한은 하루 챗봇과 같은 문지기를 씁니다.
+  - `POST /admin/ai/plan` 요청 `{ "instruction": "고기국수 식당 추가해 줘"(1~1500자) }` → `{ "reply": "...", "proposals": [Proposal] }`. **DB 에는 아무것도 쓰지 않습니다.**
+    - Proposal: `{ "op": "create"|"update"|"delete", "resource": "places"|"dishes"|"eateries", "id": "...", "data": {...}, "ok": true, "error": null, "label": "화면에 보일 이름", "changes": [{ "field", "before", "after" }] }` — `ok: false` 면 `error` 에 이유(이미 있는 id · 없는 음식 id · 바뀔 내용 없음 · 식당이 쓰는 음식 삭제 …). 사람이 직접 고칠 때와 같은 검사입니다. 수정의 `data` 는 바뀌는 칸만, `changes` 는 이전 → 이후.
+    - 같은 목록에서 먼저 만든 음식은 뒤의 식당이 쓸 수 있습니다(순서가 중요). AI 가 지어낸 칸 이름 · 모양이 틀린 제안은 버립니다. 한 번에 최대 20개.
+    - AI 키가 없으면 `503`, AI 호출 · 답 읽기 실패는 `502`.
+  - `POST /admin/ai/apply` 요청 `{ "actions": [{ "op", "resource", "id", "data" }](1~20개) }` → `{ "results": [{ "ok", "error", "op", "resource", "id" }] }` — 사람이 고른 것만 보냅니다. 서버가 하나씩 **다시 검사**하며 차례로 저장하고, 하나가 실패해도 나머지는 계속합니다. 지우기는 화면이 처음에 체크해 두지 않습니다.
 - `GET /visitor/eateries` · `GET /visitor/dishes/{id}/eateries` 응답의 식당에도 `lat` · `lng`(없으면 null)가 생겼습니다.
 
 ### 내 주제: 외국인 여행 준비 (`/visitor/...`)

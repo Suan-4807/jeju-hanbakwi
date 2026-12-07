@@ -239,3 +239,20 @@ class ReviewList(BaseModel):
     count: int
     average: float | None  # 리뷰가 없으면 null
     items: list[Review]
+
+
+# ---------- 관리자 AI 도우미 (POST /admin/ai/plan · /admin/ai/apply) ----------
+
+class AiPlanRequest(BaseModel):
+    instruction: str = Field(min_length=1, max_length=1500)
+
+
+class AiAction(BaseModel):
+    op: Literal["create", "update", "delete"]
+    resource: Literal["places", "dishes", "eateries"]
+    id: str = Field(min_length=1, max_length=80)
+    data: dict = {}
+
+
+class AiApplyRequest(BaseModel):
+    actions: list[AiAction] = Field(min_length=1, max_length=20)

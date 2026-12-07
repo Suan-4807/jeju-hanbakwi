@@ -6,12 +6,13 @@ import { Loader2 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useAdminGate } from "@/hooks/useAdmin";
 import { ADMIN_TABS, type AdminResource } from "@/lib/admin";
+import { AdminAi } from "./AdminAi";
 import { AdminTable } from "./AdminTable";
 
 export function AdminScreen() {
   const auth = useAuth();
   const gate = useAdminGate(auth.token, auth.ready);
-  const [resource, setResource] = useState<AdminResource>("places");
+  const [resource, setResource] = useState<AdminResource | "ai">("places");
 
   return (
     <div className="space-y-4">
@@ -51,8 +52,17 @@ export function AdminScreen() {
                 {t.label}
               </button>
             ))}
+            <button
+              role="tab"
+              aria-selected={resource === "ai"}
+              type="button"
+              onClick={() => setResource("ai")}
+              className={`rounded-full px-4 py-1.5 text-sm font-bold ${resource === "ai" ? "bg-primary text-white" : "border border-line bg-surface hover:bg-line/40"}`}
+            >
+              ✨ AI 도우미
+            </button>
           </div>
-          <AdminTable key={resource} token={auth.token} resource={resource} />
+          {resource === "ai" ? <AdminAi token={auth.token} /> : <AdminTable key={resource} token={auth.token} resource={resource} />}
         </>
       )}
     </div>

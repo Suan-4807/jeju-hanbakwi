@@ -51,8 +51,8 @@ def _check_range(row: dict, key: str, low: float, high: float) -> None:
         raise _bad(f"{key} 값이 범위를 벗어났어요. {key} is out of range.")
 
 
-def _validate(name: str, row: dict, repo) -> None:
-    """저장하기 전 검사. 문제가 있으면 422 와 한국어 · 영어 안내."""
+def _validate(name: str, row: dict, repo, extra_dishes: frozenset[str] = frozenset()) -> None:
+    """저장하기 전 검사. 문제가 있으면 422 와 한국어 · 영어 안내. extra_dishes: 같은 묶음에서 곧 만들 음식 id."""
     if name == "places":
         if row["show_kind"] not in SHOW_KINDS:
             raise _bad("작품 종류는 netflix · drama · film 중 하나예요. show_kind must be netflix, drama or film.")
@@ -71,7 +71,7 @@ def _validate(name: str, row: dict, repo) -> None:
         _check_range(row, "lng", -180, 180)
         if (row.get("lat") is None) != (row.get("lng") is None):
             raise _bad("위도와 경도는 함께 넣거나 함께 비워 주세요. Give both lat and lng, or neither.")
-        known_dishes = {d["source_id"] for d in repo.list_dishes()}
+        known_dishes = {d["source_id"] for d in repo.list_dishes()} | extra_dishes
         missing = [d for d in row["dish_ids"] + row["check_menu"] if d not in known_dishes]
         if missing:
             raise _bad(f"DB 에 없는 음식 id 예요: {', '.join(missing)}. Unknown dish id.")
@@ -100,29 +100,32 @@ def get_item(repo, name: str, source_id: str) -> dict:
     return row
 
 
-def create_item(repo, name: str, body: dict) -> dict:
+def prepare_create(repo, name: str, body: dict, extra_dishes: frozenset[str] = frozenset()) -> dict:
+    """새로 만들 줄을 검사하고 저장할 모양으로 돌려줍니다(쓰지는 않음). AI 미리 보기와 실제 저장이 같은 검사를 씁니다."""
     res = _resource(name)
     row = _parse(res, body)
     if not ID_RE.match(row["source_id"]):
         raise _bad("id 는 영문 소문자 · 숫자 · 하이픈(-) 2~60자예요. 예: gimnyeong-beach. Bad id.")
-    _validate(name, row, repo)
+    _validate(name, row, repo, extra_dishes)
     if repo.admin_get(res["table"], row["source_id"]) is not None:
         raise HTTPException(status_code=409, detail="이미 있는 id 예요. That id already exists.")
-    return repo.admin_insert(res["table"], row)
+    return row
 
 
-def update_item(repo, name: str, source_id: str, body: dict) -> dict:
+def prepare_update(repo, name: str, source_id: str, body: dict, extra_dishes: frozenset[str] = frozenset()) -> dict:
+    """고칠 줄을 검사하고 저장할 모양(id 빼고)으로 돌려줍니다(쓰지는 않음)."""
     res = _resource(name)
     if repo.admin_get(res["table"], source_id) is None:
         raise HTTPException(status_code=404, detail="찾을 수 없어요. Not found.")
     # id 는 주소의 것을 씁니다(다른 곳에서 id 로 연결하므로 고치지 못하게)
     row = _parse(res, {**body, "source_id": source_id})
-    _validate(name, row, repo)
+    _validate(name, row, repo, extra_dishes)
     row.pop("source_id")
-    return repo.admin_update(res["table"], source_id, row)
+    return row
 
 
-def delete_item(repo, name: str, source_id: str) -> None:
+def check_delete(repo, name: str, source_id: str) -> None:
+    """지워도 되는지 검사(쓰지는 않음)."""
     res = _resource(name)
     if repo.admin_get(res["table"], source_id) is None:
         raise HTTPException(status_code=404, detail="찾을 수 없어요. Not found.")
@@ -133,4 +136,18 @@ def delete_item(repo, name: str, source_id: str) -> None:
                 status_code=409,
                 detail=f"이 음식을 쓰는 식당이 있어 지울 수 없어요: {', '.join(used[:5])}. Remove it from those eateries first.",
             )
-    repo.admin_delete(res["table"], source_id)
+
+
+def create_item(repo, name: str, body: dict) -> dict:
+    row = prepare_create(repo, name, body)
+    return repo.admin_insert(_resource(name)["table"], row)
+
+
+def update_item(repo, name: str, source_id: str, body: dict) -> dict:
+    row = prepare_update(repo, name, source_id, body)
+    return repo.admin_update(_resource(name)["table"], source_id, row)
+
+
+def delete_item(repo, name: str, source_id: str) -> None:
+    check_delete(repo, name, source_id)
+    repo.admin_delete(_resource(name)["table"], source_id)

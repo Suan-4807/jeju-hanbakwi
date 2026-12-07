@@ -1,6 +1,7 @@
 // 서버(api, FastAPI)를 부르는 곳. 화면 · 훅은 fetch 를 직접 쓰지 않고 여기 함수만 부릅니다.
 // 주소는 web/.env.local 의 NEXT_PUBLIC_API_URL (없으면 로컬 서버 http://localhost:8000).
 import type { AdminResource, AdminRow } from "./admin";
+import type { AiPlan, AiResult } from "./admin-ai";
 import type { ChatAnswer, ChatQuota, ChatTurn } from "./chat";
 import type { PlanAnswer } from "./plan";
 import type { Review, ReviewKind, ReviewList } from "./reviews";
@@ -135,3 +136,11 @@ export const adminUpdate = (token: string, resource: AdminResource, id: string, 
 
 export const adminDelete = (token: string, resource: AdminResource, id: string) =>
   adminFetch<void>(`/${resource}/${encodeURIComponent(id)}`, token, { method: "DELETE" });
+
+/** AI 도우미: 말로 한 부탁 → 서버가 Gemini 로 할 일을 만들고 검사한 결과(저장은 아직 안 함). */
+export const adminAiPlan = (token: string, instruction: string) =>
+  adminFetch<AiPlan>("/ai/plan", token, { method: "POST", body: JSON.stringify({ instruction }) });
+
+/** 사람이 확인한 할 일만 저장(서버가 한 번 더 검사). 하나씩의 결과를 돌려줍니다. */
+export const adminAiApply = (token: string, actions: { op: string; resource: string; id: string; data: Record<string, unknown> }[]) =>
+  adminFetch<{ results: AiResult[] }>("/ai/apply", token, { method: "POST", body: JSON.stringify({ actions }) });

@@ -67,6 +67,8 @@ export type ApiEateryRow = {
   note_en: string;
   source_label: string;
   source_url: string;
+  lat?: number | null; // 관리자가 입력한 좌표
+  lng?: number | null;
 };
 
 /** "저작자 · 라이선스" 를 둘로 나눕니다. 저작자 이름에 · 가 있어도 마지막 · 뒤를 라이선스로 봅니다. */
@@ -148,5 +150,6 @@ export function toEatery(a: ApiEateryRow): Eatery {
     note: a.note,
     noteEn: a.note_en,
     source: { label: a.source_label, url: a.source_url },
+    ...(typeof a.lat === "number" && typeof a.lng === "number" ? { lat: a.lat, lng: a.lng } : {}),
   };
 }

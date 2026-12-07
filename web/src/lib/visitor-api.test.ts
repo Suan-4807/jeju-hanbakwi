@@ -81,4 +81,15 @@ describe("toDish · toEatery", () => {
       expect(toEatery(api)).toEqual({ ...e, checkMenu: e.checkMenu ?? [] });
     }
   });
+
+  it("식당 좌표는 둘 다 숫자일 때만 받는다(null 이면 빠짐)", () => {
+    const e = EATERIES[0];
+    const api = {
+      source_id: e.id, name_ko: e.ko, name_en: e.en, kind: e.kind, area: e.area, area_en: e.areaEn,
+      dish_ids: e.dishIds, check_menu: [], note: e.note, note_en: e.noteEn, source_label: "", source_url: "",
+    };
+    expect(toEatery({ ...api, lat: 33.4, lng: 126.5 })).toMatchObject({ lat: 33.4, lng: 126.5 });
+    expect(toEatery({ ...api, lat: null, lng: null })).not.toHaveProperty("lat");
+    expect(toEatery({ ...api, lat: 33.4, lng: null })).not.toHaveProperty("lat");
+  });
 });

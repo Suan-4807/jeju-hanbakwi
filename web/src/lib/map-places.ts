@@ -69,7 +69,10 @@ export function buildMapPlaces(films: ScenePlace[], eateries: Eatery[]): MapPlac
   }
 
   for (const e of eateries) {
-    const c = coords.find((x) => x.id === e.id);
+    // 관리자가 DB 에 넣은 좌표가 먼저, 없으면 OSM 좌표 표. 둘 다 없으면 지도에 올리지 않습니다.
+    const own = typeof e.lat === "number" && typeof e.lng === "number" ? { lat: e.lat, lng: e.lng } : null;
+    const table = own ? undefined : coords.find((x) => x.id === e.id);
+    const c = own ?? table;
     if (!c) continue; // 위치를 확인하지 못한 식당은 지도에 올리지 않습니다
     all.push({
       id: `food-${e.id}`,
@@ -81,7 +84,9 @@ export function buildMapPlaces(films: ScenePlace[], eateries: Eatery[]): MapPlac
       area: e.areaEn,
       desc: e.noteEn,
       source: e.source,
-      coordSource: { label: "OpenStreetMap", url: c.osm },
+      coordSource: table
+        ? { label: "OpenStreetMap", url: table.osm }
+        : { label: "Location added by admin", url: `https://www.google.com/maps/search/?api=1&query=${c.lat},${c.lng}` },
     });
   }
 

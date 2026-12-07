@@ -27,6 +27,8 @@ export type Eatery = {
   areaEn: string;
   dishIds: string[];
   checkMenu?: string[];
+  lat?: number; // 관리자가 입력한 지도 좌표(없으면 지도 좌표 표를 씁니다)
+  lng?: number;
   note: string;
   noteEn: string;
   source: { label: string; url: string };

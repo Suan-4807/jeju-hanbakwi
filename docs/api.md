@@ -217,7 +217,7 @@ DB 표는 `supabase/migrations/003_visitor_topic.sql`, 데이터는 `supabase/se
 - `GET /visitor/dishes/{dish_id}/eateries` → `{ "dish_id": "momguk", "items": [Eatery] }`
   - Eatery: `source_id, name_ko, name_en, kind, area, area_en, note, note_en, source_label, source_url, check_menu(bool — 메뉴 확인 필요)`
   - 판다고 확인된 곳(`dish_ids`)이 먼저, 메뉴 확인이 필요한 곳(`check_menu`)이 뒤에 옵니다.
-- `GET /visitor/eateries` → `{ "items": [EateryRow], "total": 41 }` — EateryRow 는 Eatery 에서 `check_menu` 가 음식 id 목록(`[]`)이고 `dish_ids[]` 가 더 있습니다.
+- `GET /visitor/eateries` → `{ "items": [EateryRow], "total": 41 }` — EateryRow 는 Eatery 에서 `check_menu` 가 음식 id 목록(`[]`)이고 `dish_ids[]` 가 더 있습니다. 웹 지도는 `lat`·`lng` 가 있으면 그 좌표로 식당을 찍습니다.
 - `POST /visitor/chat` — 하루 챗봇
   - 요청: `{ "message": "할랄 메뉴 있어?"(1~500자), "history": [{ "role": "user"|"bot", "text": "..." }](최대 10개) }`
   - 응답: `{ "reply": "...", "dish_ids": ["..."], "place_ids": ["..."], "phrase": { "ko": "...", "en": "..." } | null, "source": "ai"|"rule" }`

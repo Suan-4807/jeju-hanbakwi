@@ -45,6 +45,25 @@ describe("지도 장소", () => {
   });
 });
 
+describe("관리자가 넣은 식당 좌표", () => {
+  const base = EATERIES[0];
+  const find = (list: ReturnType<typeof buildMapPlaces>, id: string) => list.find((p) => p.id === `food-${id}`);
+
+  it("DB 좌표가 있으면 그 자리에, 없으면 OSM 표 좌표를 쓴다", () => {
+    const withOwn = buildMapPlaces([], [{ ...base, id: "admin-added", lat: 33.4996, lng: 126.5312 }]);
+    const p = find(withOwn, "admin-added");
+    expect(p).toMatchObject({ lat: 33.4996, lng: 126.5312 });
+    expect(p?.coordSource?.label).toBe("Location added by admin");
+    const fallback = find(buildMapPlaces([], [base]), base.id);
+    expect(fallback?.coordSource?.label).toBe("OpenStreetMap");
+  });
+
+  it("좌표 표에 없는 새 식당도 좌표만 있으면 지도에 올라가고, 좌표가 없으면 안 올라간다", () => {
+    expect(find(buildMapPlaces([], [{ ...base, id: "brand-new", lat: 33.3, lng: 126.4 }]), "brand-new")).toBeDefined();
+    expect(find(buildMapPlaces([], [{ ...base, id: "brand-new" }]), "brand-new")).toBeUndefined();
+  });
+});
+
 describe("지도 보조 함수", () => {
   it("고른 카테고리만 GeoJSON 으로 만든다", () => {
     const only = new Set<MapCategory>(["nature"]);

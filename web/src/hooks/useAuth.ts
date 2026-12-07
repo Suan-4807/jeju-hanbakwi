@@ -17,11 +17,11 @@ export function useAuth() {
   }, []);
 
   /** 로그인 링크를 메일로 보냅니다. 실패하면 오류 글을 돌려줍니다. */
-  async function sendLoginLink(email: string): Promise<string | null> {
+  async function sendLoginLink(email: string, backTo = "/visitors"): Promise<string | null> {
     if (!supabase) return "login-not-ready";
     const { error } = await supabase.auth.signInWithOtp({
       email: email.trim(),
-      options: { emailRedirectTo: `${window.location.origin}/visitors` },
+      options: { emailRedirectTo: `${window.location.origin}${backTo}` },
     });
     return error ? error.message : null;
   }

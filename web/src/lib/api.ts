@@ -1,5 +1,6 @@
 // 서버(api, FastAPI)를 부르는 곳. 화면 · 훅은 fetch 를 직접 쓰지 않고 여기 함수만 부릅니다.
 // 주소는 web/.env.local 의 NEXT_PUBLIC_API_URL (없으면 로컬 서버 http://localhost:8000).
+import type { AdminResource, AdminRow } from "./admin";
 import type { ChatAnswer, ChatQuota, ChatTurn } from "./chat";
 import type { PlanAnswer } from "./plan";
 import type { Review, ReviewKind, ReviewList } from "./reviews";
@@ -100,3 +101,36 @@ export async function postReview(body: {
   if (!res.ok) throw new ApiError(res.status, `/visitor/reviews → ${res.status}`);
   return (await res.json()) as Review;
 }
+
+// ---------- 관리자(/admin): 촬영지 · 음식 · 식당 관리. 로그인 토큰이 필요하고 서버가 관리자 이메일인지 확인합니다. ----------
+
+async function adminFetch<T>(path: string, token: string, init: RequestInit = {}): Promise<T> {
+  const res = await fetch(`${API_URL}/admin${path}`, {
+    ...init,
+    headers: { Authorization: `Bearer ${token}`, ...(init.body ? { "Content-Type": "application/json" } : {}) },
+  });
+  if (!res.ok) {
+    // 서버가 한국어 · 영어로 이유를 준 경우(detail)는 그 글을 그대로 보여 줍니다.
+    const detail = await res.json().then((b: { detail?: unknown }) => (typeof b.detail === "string" ? b.detail : "")).catch(() => "");
+    throw new ApiError(res.status, detail || `/admin${path} → ${res.status}`);
+  }
+  return res.status === 204 ? (undefined as T) : ((await res.json()) as T);
+}
+
+export type AdminList = { items: AdminRow[]; total: number };
+
+export const adminMe = (token: string) => adminFetch<{ admin: boolean; email: string | null }>("/me", token);
+
+export function adminList(token: string, resource: AdminResource, q: string, page: number, size: number): Promise<AdminList> {
+  const params = new URLSearchParams({ q, page: String(page), size: String(size) });
+  return adminFetch<AdminList>(`/${resource}?${params}`, token);
+}
+
+export const adminCreate = (token: string, resource: AdminResource, body: Record<string, unknown>) =>
+  adminFetch<AdminRow>(`/${resource}`, token, { method: "POST", body: JSON.stringify(body) });
+
+export const adminUpdate = (token: string, resource: AdminResource, id: string, body: Record<string, unknown>) =>
+  adminFetch<AdminRow>(`/${resource}/${encodeURIComponent(id)}`, token, { method: "PUT", body: JSON.stringify(body) });
+
+export const adminDelete = (token: string, resource: AdminResource, id: string) =>
+  adminFetch<void>(`/${resource}/${encodeURIComponent(id)}`, token, { method: "DELETE" });

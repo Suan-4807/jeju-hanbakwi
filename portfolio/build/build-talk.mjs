@@ -160,7 +160,7 @@ const SH = "shots/", AP = "app/", PR = "pres/";
 // ───────── 5 내가 한 일
 {
   const s = slide("제가 한 일을 'AI가 만든 부분'과 '제가 정하고 확인한 부분'으로 나눠 말씀드립니다. 코드 작성은 AI 코딩 도구(Claude Code)가 많이 도왔습니다. 하지만 무엇을 만들지, 어떤 규칙을 지킬지(화면은 서버만 부른다, 일정엔 DB 장소만 넣는다), 그리고 실제로 돌려 보고 맞는지 확인하는 것은 제가 했습니다. 이번에 디즈니+ 줄과 재혼 황후 장소 8곳, 작품별 다른 예고편 썸네일을 직접 정해 넣었고, 테스트가 모두 통과하는지 확인했습니다. (약 50초)");
-  head(s, "07", "내가 한 일", "AI 가 만든 부분과, 내가 정하고 확인한 부분을 나눠서 말합니다");
+  head(s, "07", "내가 한 일", "AI가 만든 부분과 내가 정하고 확인한 부분");
   const col = (x, title, color, items) => {
     s.addShape(pres.ShapeType.roundRect, { x, y: 2.2, w: 5.9, h: 4.4, fill: { color: C.card }, line: { color, width: 2 }, rectRadius: 0.1 });
     T(s, title, x + 0.25, 2.35, 5.4, 0.5, { fontSize: 20, bold: true, color });
@@ -173,7 +173,7 @@ const SH = "shots/", AP = "app/", PR = "pres/";
 // ───────── 6 막힌 것과 해결
 {
   const s = slide("만들면서 공들인 네 가지입니다. 첫째, 실제 넷플릭스처럼 보이도록 검은 바탕에 큰 배너, 가로로 넘기는 작품 줄, 카드 썸네일로 디자인했습니다. 둘째, 장소 카드에 커서를 올려 두면 예고편이 자동으로 재생됩니다. 셋째, 장소 아래에서 외국인이 직접 별점과 리뷰를 남기고 볼 수 있습니다. 넷째, AI 일정은 AI가 제안한 장소 중 DB에 등록된 관광지만 골라 담습니다. (약 50초)");
-  head(s, "08", "막힌 것과 해결", "공들여 만든 부분과, 막혀서 고친 부분");
+  head(s, "08", "막힌 것과 해결", "공들여 만든 부분과 막혀서 고친 부분");
   const row = (y, no, p, f) => {
     s.addShape(pres.ShapeType.roundRect, { x: 0.6, y, w: 12.1, h: 1.0, fill: { color: C.card }, line: { color: "333333", width: 1 }, rectRadius: 0.08 });
     T(s, no, 0.75, y + 0.15, 0.7, 0.7, { fontSize: 28, bold: true, color: C.red });
@@ -190,7 +190,7 @@ const SH = "shots/", AP = "app/", PR = "pres/";
 // ───────── 7 다음 계획 + 다음화
 {
   const s = slide("다음 계획입니다. 아직 확인하지 못한 것을 ⏳로 남겼습니다. 구글 로그인으로 찜·일정 저장하는 흐름을 실제 서버로 다시 점검하고, 앱에서 로그인 뒤 돌아오는 딥링크와 한글 입력을 확인하고, AI 일정이 배포 서버의 시간 제한 안에 드는지 보겠습니다. 그리고 사진이 없는 촬영지에 자유 이용 사진을 더 찾겠습니다. 들어주셔서 감사합니다. 질문 받겠습니다. (약 30초)");
-  head(s, "09", "다음 계획", "아직 확인하지 못한 것은 확인 못 함으로 남겼습니다");
+  head(s, "09", "다음 계획");
   const item = (y, t, sub) => {
     s.addShape(pres.ShapeType.roundRect, { x: 0.6, y, w: 7.6, h: 0.9, fill: { color: C.card }, line: { color: "333333", width: 1 }, rectRadius: 0.08 });
     T(s, "⏳", 0.75, y + 0.1, 0.7, 0.7, { fontSize: 24, valign: "middle" });

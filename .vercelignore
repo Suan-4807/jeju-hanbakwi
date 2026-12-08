@@ -1,0 +1,12 @@
+# 저장소 루트에서 웹(web/)을 배포할 때(vercel deploy --prod) 올리지 않을 폴더. 서버 · 앱 · 문서는 웹 빌드에 필요 없고, 앱 빌드 결과는 100MB 를 넘습니다.
+/api
+/app
+/portfolio
+/supabase
+/docs
+/dev
+/.run
+/.claude
+/.git
+node_modules
+.next

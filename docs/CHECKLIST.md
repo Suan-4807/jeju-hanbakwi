@@ -77,6 +77,7 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 | 길찾기 — 거리 어림 · 섬은 배 타는 곳 | ✅ | ✅ | 가파도 → 운진항, 기사님 카드 |
 | 내 주제 데이터 → 로컬 Docker DB → API(`/visitor/...`) → 화면 | — | ✅ | 표 3개 · 촬영지 17 · 음식 22 · 식당 41, API 테스트 12건, DB 값을 바꾸면 화면에 반영 |
 | 외부 배포: Supabase DB → Vercel API → Vercel 웹(my-jeju) | — | ✅ | Supabase 에 표 · 데이터, API(jeju-hanbakwi-api-topaz.vercel.app) 가 17·22·41 응답, 배포 웹이 그 API 를 부르고 Supabase 값을 바꾸면 화면에 반영 |
+| 운영(Production) 다시 배포 — 관리자 · AI 도우미 · 커서 페이징 · 지도 좌표까지 (클라우드 DB 에 마이그레이션 004·005·006 적용, API 환경변수 `ADMIN_EMAILS` 등, API · 웹 `vercel deploy --prod`, 루트 `.vercelignore` 로 100MB 제한 피함) | — | ✅ 2026-12-08 `jeju-hanbakwi-mu.vercel.app` 의 /visitors · /admin · /planner 200, 웹 번들이 새 API 주소를 가리킴, API 가 이 주소의 CORS 허용 | ⏳ Supabase 대시보드 Redirect URLs 에 `https://jeju-hanbakwi-mu.vercel.app/admin` 추가(사람이 할 일) · 배포 주소에서 관리자 이메일 로그인 · 챗 · AI 도우미는 못 해 봄 · 옛 `…-ft8ek1cr8-…` 주소는 그때 모습 그대로(바뀌지 않음) · 앱은 새로 안 올림 |
 | 서버가 꺼졌을 때 | — | ✅ | 웹에 든 같은 데이터로 그리고 "서버에 연결하지 못해…" 알림 |
 | 페이지 안 자동차 · 버스 경로 | ⏳ | ⏳ | 경로 계산 서비스(버스는 API 키)와 서버가 필요 — 아직 안 만듦 |
 | 구글 지도 영어 화면 | — | ✅ | `hl=en` 으로 영어 화면 열림 |

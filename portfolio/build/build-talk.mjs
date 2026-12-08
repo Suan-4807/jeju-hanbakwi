@@ -39,7 +39,7 @@ function slide(notes) {
   if (notes) s.addNotes(notes);
   // 넷플릭스식 윗줄: 왼쪽에 빨간 로고 글자, 오른쪽에 쪽 번호
   T(s, "JEJU", 0.5, 0.28, 1.6, 0.4, { fontSize: 18, bold: true, color: C.red, charSpacing: 6 });
-  T(s, `${sn} / 7`, W - 1.8, 0.28, 1.3, 0.4, { fontSize: 12, color: C.dg, align: "right" });
+  T(s, `${sn} / 8`, W - 1.8, 0.28, 1.3, 0.4, { fontSize: 12, color: C.dg, align: "right" });
   return s;
 }
 // 번호 · 제목 (예: "02 풀려는 문제")
@@ -102,21 +102,37 @@ const SH = "shots/", AP = "app/", PR = "pres/";
 
 // ───────── 3 시연 화면
 {
-  const s = slide("시연은 배포 주소로 합니다. 안 열리면 소개 영상(portfolio/jeju_intro.mp4)으로 대신합니다. 순서: ① 드라마·영화 속 제주 탭에서 넷플릭스·디즈니+ 줄을 보여주고 카드마다 다른 예고편 썸네일이라는 점, ② 촬영지 3D 지도, ③ AI 여행 플래너로 2일 일정 만들기, ④ 앱에서 같은 데이터. (약 90초)");
-  head(s, "03", "시연 화면", "넷플릭스 · 디즈니+ 줄 → 촬영지 지도 → AI 일정 → 앱");
+  const s = slide("시연은 배포 주소로 합니다. 안 열리면 소개 영상(portfolio/jeju_intro.mp4)으로 대신합니다. 순서: ① 시작 화면에서 들어가 드라마·영화 속 제주 탭의 넷플릭스·디즈니+ 줄을 보여주고 카드마다 다른 예고편 썸네일이라는 점, ② 촬영지 3D 지도. (약 45초) 이어서 다음 쪽에서 AI 플래너와 앱을 시연합니다.");
+  head(s, "03", "시연 화면", "시작 화면 → 넷플릭스 · 디즈니+ 줄 → 촬영지 지도");
   img(s, SH + "splash_d.png", 0.6, 2.2, 5.0, 3.125);
   T(s, "① 시작 화면 → 넷플릭스 · 디즈니+ · 드라마 · 영화 줄", 0.6, 5.4, 5.0, 0.5, { fontSize: 13, color: C.g });
   img(s, SH + "d_film.png", 5.85, 2.2, 5.0, 3.125);
   T(s, "② 촬영지 · 맛집 3D 지도", 5.85, 5.4, 5.0, 0.5, { fontSize: 13, color: C.g });
-  img(s, AP + "a_home.png", 11.15, 2.0, 1.55, 3.44, { phone: true });
-  T(s, "④ 같은 데이터의 앱", 10.75, 5.55, 2.4, 0.5, { fontSize: 13, color: C.g, align: "center" });
-  T(s, "③ AI 여행 플래너: 며칠 · 취향을 적으면 DB 장소로만 일정을 짭니다", 0.6, 6.25, 11, 0.5, { fontSize: 15, bold: true, color: C.gold });
 }
 
-// ───────── 4 구조
+// ───────── 4 시연 화면 (이어서) — AI 여행 플래너 · 앱
+{
+  const s = slide("이어서 AI 여행 플래너입니다. 며칠 머무는지 고르고, 원하는 것을 적습니다. 예를 들어 '2일, 부모님과, 많이 안 걷게'. 누르면 가까운 장소끼리 묶은 일정이 하루씩 아침·점심·저녁으로 나옵니다. 일정에 들어가는 장소는 모두 DB에 있는 관광지이고, AI가 지어낸 장소는 버립니다. 로그인하면 AI가 짜 주고, 로그인하지 않으면 간단한 일정으로 나옵니다. 그리고 같은 데이터를 앱에서도 볼 수 있습니다. (약 45초)");
+  head(s, "04", "시연 화면 (이어서)", "③ AI 여행 플래너 → ④ 같은 데이터의 앱");
+  img(s, SH + "planner_d.png", 0.6, 2.2, 6.4, 3.6);
+  T(s, "③ AI 여행 플래너 — 일정이 하루씩 나옵니다", 0.6, 5.9, 6.4, 0.5, { fontSize: 14, bold: true, color: C.gold });
+  const step = (y, n, t) => {
+    s.addShape(pres.ShapeType.ellipse, { x: 7.3, y: y + 0.05, w: 0.45, h: 0.45, fill: { color: C.red }, line: { color: C.red } });
+    s.addText(n, { x: 7.3, y: y + 0.05, w: 0.45, h: 0.45, fontFace: FONT, fontSize: 14, bold: true, color: C.w, align: "center", valign: "middle", isTextBox: true, margin: 0 });
+    T(s, t, 7.85, y, 2.9, 0.9, { fontSize: 14 });
+  };
+  step(2.2, "1", "여행 기간을 고릅니다 (1~3일)");
+  step(3.1, "2", "바라는 것을 적거나 버튼으로 고릅니다 (부모님과 · 할랄 · 비건)");
+  step(4.2, "3", "‘Plan my trip’ → 가까운 장소끼리 묶은 일정");
+  step(5.2, "4", "장소는 DB에 있는 곳만 — 지어낸 장소는 버림");
+  img(s, AP + "a_home.png", 11.15, 2.0, 1.55, 3.44, { phone: true });
+  T(s, "④ 같은 데이터의 앱", 10.75, 5.55, 2.4, 0.5, { fontSize: 13, color: C.g, align: "center" });
+}
+
+// ───────── 5 구조
 {
   const s = slide("구조는 한 줄입니다. 웹과 앱은 화면만 맡고, 데이터와 AI는 전부 서버(FastAPI)를 거칩니다. 서버가 Supabase 데이터베이스를 읽고, Gemini AI와 TourAPI, 날씨 API를 부릅니다. 비밀 키는 서버에만 있고, 화면은 구글 로그인에만 Supabase를 씁니다. 그래서 웹과 앱이 같은 규칙을 씁니다. (약 40초)");
-  head(s, "04", "구조", "웹 · 앱은 화면만 — 데이터와 AI 는 모두 서버를 거친다");
+  head(s, "05", "구조", "웹 · 앱은 화면만 — 데이터와 AI 는 모두 서버를 거친다");
   const box = (x, y, w, h, t, sub, col) => {
     s.addShape(pres.ShapeType.roundRect, { x, y, w, h, fill: { color: C.card }, line: { color: col, width: 2 }, rectRadius: 0.1 });
     T(s, t, x + 0.05, y + 0.12, w - 0.1, 0.5, { fontSize: 20, bold: true, align: "center", color: col });
@@ -135,7 +151,7 @@ const SH = "shots/", AP = "app/", PR = "pres/";
 // ───────── 5 내가 한 일
 {
   const s = slide("제가 한 일을 'AI가 만든 부분'과 '제가 정하고 확인한 부분'으로 나눠 말씀드립니다. 코드 작성은 AI 코딩 도구(Claude Code)가 많이 도왔습니다. 하지만 무엇을 만들지, 어떤 규칙을 지킬지(화면은 서버만 부른다, 일정엔 DB 장소만 넣는다), 그리고 실제로 돌려 보고 맞는지 확인하는 것은 제가 했습니다. 이번에 디즈니+ 줄과 재혼 황후 장소 8곳, 작품별 다른 예고편 썸네일을 직접 정해 넣었고, 테스트가 모두 통과하는지 확인했습니다. (약 50초)");
-  head(s, "05", "내가 한 일", "AI 가 만든 부분과, 내가 정하고 확인한 부분을 나눠서 말합니다");
+  head(s, "06", "내가 한 일", "AI 가 만든 부분과, 내가 정하고 확인한 부분을 나눠서 말합니다");
   const col = (x, title, color, items) => {
     s.addShape(pres.ShapeType.roundRect, { x, y: 2.2, w: 5.9, h: 4.4, fill: { color: C.card }, line: { color, width: 2 }, rectRadius: 0.1 });
     T(s, title, x + 0.25, 2.35, 5.4, 0.5, { fontSize: 20, bold: true, color });
@@ -148,7 +164,7 @@ const SH = "shots/", AP = "app/", PR = "pres/";
 // ───────── 6 막힌 것과 해결
 {
   const s = slide("막힌 것 네 가지와 해결입니다. 첫째, 배포할 때 파일이 100MB를 넘는다고 거절됐는데, 필요 없는 폴더를 제외하는 설정으로 해결했습니다. 둘째, 웹에서 줄을 넘기는 화살표가 눌리지 않았는데, 위 줄이 덮고 있어서였고 겹침 순서를 고쳤습니다. 셋째, 비짓제주 사진은 저작권 문제로 쓸 수 없어서 자유 이용 위키미디어 사진으로 바꾸고, 다른 장소 사진이면 캡션에 밝혔습니다. 넷째, AI가 없는 장소를 지어낼 수 있어서 일정에는 DB에 있는 장소만 넣도록 했습니다. (약 50초)");
-  head(s, "06", "막힌 것과 해결", "네 번 막혔고, 원인을 찾아 고쳤습니다");
+  head(s, "07", "막힌 것과 해결", "네 번 막혔고, 원인을 찾아 고쳤습니다");
   const row = (y, no, p, f) => {
     s.addShape(pres.ShapeType.roundRect, { x: 0.6, y, w: 12.1, h: 1.0, fill: { color: C.card }, line: { color: "333333", width: 1 }, rectRadius: 0.08 });
     T(s, no, 0.75, y + 0.15, 0.7, 0.7, { fontSize: 28, bold: true, color: C.red });
@@ -165,7 +181,7 @@ const SH = "shots/", AP = "app/", PR = "pres/";
 // ───────── 7 다음 계획 + 다음화
 {
   const s = slide("다음 계획입니다. 아직 확인하지 못한 것을 ⏳로 남겼습니다. 구글 로그인으로 찜·일정 저장하는 흐름을 실제 서버로 다시 점검하고, 앱에서 로그인 뒤 돌아오는 딥링크와 한글 입력을 확인하고, AI 일정이 배포 서버의 시간 제한 안에 드는지 보겠습니다. 그리고 사진이 없는 촬영지에 자유 이용 사진을 더 찾겠습니다. 들어주셔서 감사합니다. 질문 받겠습니다. (약 30초)");
-  head(s, "07", "다음 계획", "아직 확인하지 못한 것은 확인 못 함으로 남겼습니다");
+  head(s, "08", "다음 계획", "아직 확인하지 못한 것은 확인 못 함으로 남겼습니다");
   const item = (y, t, sub) => {
     s.addShape(pres.ShapeType.roundRect, { x: 0.6, y, w: 7.6, h: 0.9, fill: { color: C.card }, line: { color: "333333", width: 1 }, rectRadius: 0.08 });
     T(s, "⏳", 0.75, y + 0.1, 0.7, 0.7, { fontSize: 24, valign: "middle" });

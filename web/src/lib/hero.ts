@@ -2,6 +2,9 @@
 import { showOf, type ScenePlace, type ShowKind } from "./screen-places";
 
 export const HERO_LIMIT = 5;
+/** 배너에서 뺄 작품 id (대장금). 아래 줄에는 그대로 나옵니다. */
+// 서버에서 받은 작품은 id 가 한국어 이름이라 둘 다 적습니다.
+export const HERO_EXCLUDED_SHOWS = ["dae-jang-geum", "대장금"];
 const KIND_ORDER: ShowKind[] = ["netflix", "disney", "drama", "film"];
 
 /** 예고편이 있는 장소만, 작품마다 한 곳씩, 넷플릭스 → 드라마 → 영화 순으로 최대 limit 곳. */
@@ -11,7 +14,7 @@ export function heroPicks(places: ScenePlace[], limit = HERO_LIMIT): ScenePlace[
   for (const kind of KIND_ORDER) {
     for (const p of places) {
       const show = showOf(p);
-      if (show.kind !== kind || !show.video || seen.has(show.id)) continue;
+      if (show.kind !== kind || !show.video || seen.has(show.id) || HERO_EXCLUDED_SHOWS.includes(show.id)) continue;
       seen.add(show.id);
       out.push(p);
     }
@@ -41,7 +44,7 @@ export function randomHeroPicks(places: ScenePlace[], limit = HERO_LIMIT, rand: 
   const byShow = new Map<string, ScenePlace[]>();
   for (const p of places) {
     const show = showOf(p);
-    if (!show.video || show.kind === "film") continue; // 한국 영화는 배너에서 뺍니다
+    if (!show.video || show.kind === "film" || HERO_EXCLUDED_SHOWS.includes(show.id)) continue; // 한국 영화 · 대장금은 배너에서 뺍니다
     byShow.set(show.id, [...(byShow.get(show.id) ?? []), p]);
   }
   const picks = [...byShow.values()].map((list) => list[Math.floor(rand() * list.length)]);

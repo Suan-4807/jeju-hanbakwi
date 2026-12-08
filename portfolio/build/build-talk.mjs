@@ -1,6 +1,8 @@
 // 발표용 PPTX (7장, 넷플릭스 양식). 실행: node build-talk.mjs  → ../jeju_talk.pptx
 // 캡처는 shots/ · app/ · pres/(지구마불 나미비아 장면) 에 있는 것을 씁니다.
 import pptxgen from "pptxgenjs";
+import { readFileSync } from "node:fs";
+const NOTES = JSON.parse(readFileSync(new URL("./talk-notes.json", import.meta.url), "utf8")); // 3분 대본(쪽별)
 
 const FONT = "Malgun Gothic"; // 윈도우 기본 글꼴 — 설치 걱정 없음
 const C = { bg: "141414", card: "1F1F1F", red: "E50914", w: "FFFFFF", g: "B3B3B3", dg: "808080", gold: "E6B409", blue: "0972E6" };
@@ -36,7 +38,8 @@ function slide(notes) {
   const s = pres.addSlide();
   s.__n = ++sn;
   s.background = { color: C.bg };
-  if (notes) s.addNotes(notes);
+  const note = NOTES[sn - 1] ?? notes;
+  if (note) s.addNotes(note);
   // 넷플릭스식 윗줄: 왼쪽에 빨간 로고 글자, 오른쪽에 쪽 번호
   T(s, "JEJU", 0.5, 0.28, 1.6, 0.4, { fontSize: 18, bold: true, color: C.red, charSpacing: 6 });
   T(s, `${sn} / 9`, W - 1.8, 0.28, 1.3, 0.4, { fontSize: 12, color: C.dg, align: "right" });

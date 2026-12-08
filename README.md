@@ -23,7 +23,7 @@
 
 | 번호 | 무엇 | 어디 |
 |---|---|---|
-| 1 | 기능 구현 · 소개 영상 | ⏳ 준비 중 — 영상을 만들면 이 칸에 링크를 넣습니다 (예: `[portfolio/jeju_intro.mp4](portfolio/jeju_intro.mp4)`) |
+| 1 | 기능 구현 · 소개 영상 | [portfolio/jeju_intro.mp4](portfolio/jeju_intro.mp4) (1분 53초, 한국어 합성 음성 나레이션 · 웹/앱 실제 화면 캡처) |
 | 2 | 포트폴리오 (PDF 19쪽) | [portfolio/jeju_portfolio.pdf](portfolio/jeju_portfolio.pdf) |
 | 3 | Vercel 배포 주소와 QR 코드 | 웹 <https://jeju-hanbakwi-git-my-jeju-suan-han.vercel.app/visitors> · 서버 <https://jeju-hanbakwi-api-topaz.vercel.app/docs> · [QR 그림](portfolio/qr_web.png) |
 | 4 | 포트폴리오 pptx (16:9, 33장) | [portfolio/jeju_portfolio.pptx](portfolio/jeju_portfolio.pptx) |

@@ -203,10 +203,8 @@ const SH = "shots/", AP = "app/", PR = "pres/";
   item(5.35, "사진 없는 촬영지에 자유 이용 사진 더 찾기", "찾지 못한 곳은 캡션으로 안내");
   // 다음화 카드
   s.addShape(pres.ShapeType.roundRect, { x: 8.7, y: 2.2, w: 4.1, h: 4.05, fill: { color: C.card }, line: { color: C.red, width: 2 }, rectRadius: 0.1 });
-  T(s, "다음화", 8.9, 2.35, 3.7, 0.5, { fontSize: 14, color: C.red, bold: true });
-  T(s, "Thank you\nfor Listening", 8.9, 2.85, 3.7, 1.5, { fontSize: 32, bold: true });
-  T(s, "질문 받겠습니다", 8.9, 4.45, 3.7, 0.5, { fontSize: 18, color: C.gold, bold: true });
-  T(s, "github.com/Suan-4807/jeju-hanbakwi\n(브랜치 my-jeju)", 8.9, 5.1, 3.7, 0.9, { fontSize: 12, color: C.g });
+  T(s, "Thank you\nfor Listening", 8.9, 3.0, 3.7, 1.5, { fontSize: 32, bold: true });
+  T(s, "고맙수다", 8.9, 4.6, 3.7, 0.8, { fontSize: 28, color: C.gold, bold: true });
 }
 
 await pres.writeFile({ fileName: "../jeju_talk.pptx" });

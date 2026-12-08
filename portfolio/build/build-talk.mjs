@@ -123,11 +123,11 @@ const SH = "shots/", AP = "app/", PR = "pres/";
 // ───────── 5 별점 · 리뷰 + 챗봇 하루
 {
   const s = slide("제가 특별하다고 생각하는 포인트입니다. 장소를 누르면 외국인이 실제로 다녀와서 별점과 코멘트를 남길 수 있습니다. 성산일출봉 아래에 제가 예시로 남긴 별점 다섯 개 리뷰가 있습니다. 그리고 제가 만든 챗봇 '하루'에게 물어볼 수 있습니다. 예를 들어 '폭싹 속았수다 촬영지 추천해 줘'라고 물으면 답변과 함께 김녕해수욕장, 성산일출봉 같은 장소 카드가 나오고, 카드를 누르면 장소 상세로 이동하며 하트로 찜할 수 있습니다. 로그인하면 AI 답변을 하루 3번 무료로 받습니다. (약 50초)");
-  head(s, "05", "별점 · 리뷰와 챗봇 하루", "⑤ 외국인이 직접 남기는 별점과 코멘트 → ⑥ 질문하면 장소를 추천하는 하루");
+  head(s, "05", "시연 화면", "⑤ 외국인이 직접 남기는 별점과 코멘트 → ⑥ 질문하면 장소를 추천해주는 챗봇");
   img(s, SH + "review_d.png", 0.6, 2.2, 5.9, 3.45);
   T(s, "⑤ 성산일출봉 — 장소를 누르면 아래에서 별점과 리뷰를 남기고 볼 수 있음", 0.6, 5.85, 5.9, 0.8, { fontSize: 13, color: C.gold });
   img(s, SH + "chat_d.png", 6.83, 2.2, 2.35, 3.74);
-  T(s, "⑥ 챗봇 하루 — 질문하면 장소를 추천", 6.83, 6.1, 5.9, 0.5, { fontSize: 13, color: C.gold });
+  T(s, "⑥ 질문하면 장소를 추천해주는 챗봇", 6.83, 6.1, 5.9, 0.5, { fontSize: 13, color: C.gold });
   const pt = (y, n, t) => {
     s.addShape(pres.ShapeType.ellipse, { x: 9.5, y: y + 0.05, w: 0.4, h: 0.4, fill: { color: C.red }, line: { color: C.red } });
     s.addText(n, { x: 9.5, y: y + 0.05, w: 0.4, h: 0.4, fontFace: FONT, fontSize: 13, bold: true, color: C.w, align: "center", valign: "middle", isTextBox: true, margin: 0 });

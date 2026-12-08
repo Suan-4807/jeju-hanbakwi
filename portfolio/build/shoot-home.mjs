@@ -1,0 +1,26 @@
+// 홈 화면(작품 줄이 이어지는 곳)을 배포 주소에서 16:10 으로 캡처. 인트로는 본 것으로 표시하고 건너뜀.
+import { spawn } from "node:child_process";
+import { writeFileSync } from "node:fs";
+const EDGE = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const edge = spawn(EDGE, ["--headless=new", "--remote-debugging-port=9335", "--hide-scrollbars", "--user-data-dir=" + process.env.TEMP + "/edge-home", "about:blank"], { stdio: "ignore" });
+await sleep(3000);
+const targets = await (await fetch("http://localhost:9335/json")).json();
+const ws = new WebSocket(targets.find((t) => t.type === "page").webSocketDebuggerUrl);
+await new Promise((r) => (ws.onopen = r));
+let id = 0; const pending = new Map();
+ws.onmessage = (e) => { const m = JSON.parse(e.data); if (m.id && pending.has(m.id)) { pending.get(m.id)(m.result ?? m.error); pending.delete(m.id); } };
+const send = (method, params = {}) => new Promise((r) => { const i = ++id; pending.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
+const js = async (expression) => (await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true })).result?.value;
+await send("Page.enable");
+await send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 2, mobile: false });
+const B = "https://jeju-hanbakwi-mu.vercel.app";
+await send("Page.navigate", { url: B + "/privacy" }); await sleep(3000);
+await js(`sessionStorage.setItem("jeju-intro-seen","1")`);
+await send("Page.navigate", { url: B + "/visitors" }); await sleep(9000);
+const y = Number(process.argv[2] ?? 0);
+await js(`window.scrollTo(0, ${y})`); await sleep(1500);
+const r = await send("Page.captureScreenshot", { format: "png" });
+writeFileSync(process.argv[3] ?? "shots/home_top.png", Buffer.from(r.data, "base64"));
+console.log("saved", await js(`document.title`));
+edge.kill(); process.exit(0);

@@ -71,7 +71,7 @@
 | GET | `/me/trips` | 필요 | 저장한 일정 목록 |
 | POST | `/me/trips` | 필요 | 일정 저장 |
 | DELETE | `/me/trips/{id}` | 필요 | 일정 삭제 |
-| GET | `/visitor/places` | - | 드라마·영화 촬영지 목록 (`?kind=netflix|disney|drama|film`\|drama\|film`) |
+| GET | `/visitor/places` | - | 드라마·영화 촬영지 목록 (`?kind=netflix\|disney\|drama\|film`) |
 | GET | `/visitor/dishes` | - | 제주 음식 목록 |
 | GET | `/visitor/dishes/{dish_id}/eateries` | - | 그 음식을 먹을 수 있는 곳 (음식이 없으면 404) |
 | GET | `/visitor/eateries` | - | 식당 전체 (화면이 음식마다 겹치지 않게 나눌 때 씀) |

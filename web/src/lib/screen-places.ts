@@ -557,6 +557,13 @@ export const SCENE_PLACES: ScenePlace[] = [
     scene: "감옥에 갇혔던 하인리와 나비에가 서왕국으로 탈출하는 비밀통로 장면에 나와요.",
     sceneEn: "The secret passage where the imprisoned Heinrey and Navier escape toward the Western Kingdom.",
     source: visitjejuEmpress,
+    photo: {
+      src: thumb("d/d7/Hallim_Park_12.jpg"),
+      author: "Grapesurgeon",
+      license: "CC BY-SA 4.0",
+      page: commonsPage("Hallim_Park_12.jpg"),
+      caption: "한림공원 안 용암동굴 내부 (쌍용동굴 · 협재굴 중 어느 쪽인지 불분명) · Lava cave inside Hallim Park (Ssangyong or Hyeopjae; not confirmed)",
+    },
   },
   {
     id: "stone-park-seolmundae",
@@ -593,6 +600,13 @@ export const SCENE_PLACES: ScenePlace[] = [
     scene: "어린 시절 나비에와 소비에슈가 별궁에 가던 날을 떠올리는 회상 장면의 계곡이에요. 출입이 제한될 수 있어요.",
     sceneEn: "The valley in the flashback of young Navier and Sovieshu on the day they went to the detached palace. Access may be restricted.",
     source: visitjejuEmpress,
+    photo: {
+      src: thumb("2/25/%EC%A0%9C%EC%A3%BC_%ED%9A%A8%EB%8F%88%EC%B2%9C_%EC%9D%B4%EB%81%BC%EA%B3%84%EA%B3%A1.jpg"),
+      author: "SEUNGMIN WOO",
+      license: "CC BY-SA 3.0",
+      page: commonsPage("제주_효돈천_이끼계곡.jpg"),
+      caption: "같은 효돈천의 이끼계곡 (물고랑소 사진 아님) · Moss valley on the same Hyodoncheon stream (not Mulgorangso)",
+    },
   },
   {
     id: "cheonmicheon",

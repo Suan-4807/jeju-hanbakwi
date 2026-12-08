@@ -107,12 +107,12 @@ const SH = "shots/", AP = "app/", PR = "pres/";
 {
   const s = slide("시작 화면에서 들어가면 홈 화면 맨 위에 큰 배너가 대표 촬영지를 예고편 장면으로 보여 주고, 그 아래로 넷플릭스, 디즈니플러스, 드라마 줄이 이어집니다. 카드마다 서로 다른 예고편 장면을 썸네일로 씁니다. (약 15초)");
   head(s, "03", "시연 화면", "① 시작 화면 → ② 큰 배너 → ③ 작품 줄");
-  const W3 = 3.777, H3 = W3 / 1.6, G = 0.4;
+  const G = 0.3, X0 = 0.4, W3 = (W - 2 * X0 - 2 * G) / 3, H3 = W3 / 1.6;
   const shots = [["splash_ko.png", "① 시작 화면"], ["home_banner_ko.png", "② 홈 화면 — 큰 배너"], ["home_ko.png", "③ 홈 화면 — 작품 줄"]];
   shots.forEach(([f, cap], i) => {
-    const x = 0.6 + i * (W3 + G);
+    const x = X0 + i * (W3 + G);
     img(s, SH + f, x, 2.6, W3, H3);
-    T(s, cap, x, 2.6 + H3 + 0.2, W3, 0.5, { fontSize: 15, bold: true, color: C.gold, align: "center" });
+    T(s, cap, x, 2.6 + H3 + 0.2, W3, 0.5, { fontSize: 15, color: C.gold, align: "center" });
     if (i < 2) T(s, "→", x + W3 - 0.05, 2.6 + H3 / 2 - 0.25, G + 0.1, 0.5, { fontSize: 22, bold: true, color: C.red, align: "center", valign: "middle", margin: 0 });
   });
 }

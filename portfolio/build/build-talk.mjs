@@ -87,8 +87,8 @@ const SH = "shots/", AP = "app/", PR = "pres/";
   img(s, PR + "namibia1.jpg", 0.6, 4.65, 4.1, 2.27);
   T(s, "지구마불 세계여행 4\n나미비아 공항 장면", 4.85, 2.2, 3.7, 1.0, { fontSize: 17, bold: true, color: C.w });
   T(s, "“영화에 나오는 사람이죠?”", 4.85, 3.35, 3.7, 0.9, { fontSize: 20, bold: true, color: C.gold });
-  T(s, "박성웅을 알아본 이유: 넷플릭스", 4.85, 4.3, 3.7, 0.6, { fontSize: 15, color: C.g });
-  T(s, "한국 배우의 얼굴이 아프리카 공항에서도 통한다 = K-콘텐츠 소프트파워", 4.85, 5.0, 3.5, 1.6, { fontSize: 15, bold: true });
+  T(s, "박성웅을 알아본 이유: 넷플릭스", 4.85, 4.75, 3.7, 0.6, { fontSize: 16, bold: true, color: C.w });
+  T(s, "한국 배우의 얼굴이 아프리카 공항에서도 통한다 = K-콘텐츠 소프트파워", 4.85, 5.5, 3.6, 1.4, { fontSize: 15, bold: true });
   // 오른쪽: 근거 숫자 3개
   const stat = (y, big, small, color) => {
     s.addShape(pres.ShapeType.roundRect, { x: 8.7, y, w: 4.1, h: 1.45, fill: { color: C.card }, line: { color: "333333", width: 1 }, rectRadius: 0.08 });

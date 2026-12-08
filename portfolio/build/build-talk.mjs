@@ -109,8 +109,8 @@ const SH = "shots/", AP = "app/", PR = "pres/";
   head(s, "03", "시연 화면", "① 시작 화면 → ② 홈 화면: 작품별 줄");
   img(s, SH + "splash_ko.png", 0.6, 2.2, 5.9, 3.6875);
   T(s, "① 시작 화면", 0.6, 6.0, 5.9, 0.5, { fontSize: 13, color: C.gold });
-  img(s, SH + "home_ko.png", 6.83, 2.2, 5.9, 3.6875);
-  T(s, "② 홈 화면 — 넷플릭스 · 디즈니+ · 드라마 줄", 6.83, 6.0, 5.9, 0.5, { fontSize: 13, color: C.gold });
+  img(s, SH + "home_banner_ko.png", 6.83, 2.2, 5.9, 3.6875);
+  T(s, "② 홈 화면 — 큰 배너와 작품 줄", 6.83, 6.0, 5.9, 0.5, { fontSize: 13, color: C.gold });
 }
 
 // ───────── 4 시연 화면 (촬영지 지도 · AI 여행 플래너)

@@ -71,7 +71,7 @@
 | GET | `/me/trips` | 필요 | 저장한 일정 목록 |
 | POST | `/me/trips` | 필요 | 일정 저장 |
 | DELETE | `/me/trips/{id}` | 필요 | 일정 삭제 |
-| GET | `/visitor/places` | - | 드라마·영화 촬영지 목록 (`?kind=netflix\|drama\|film`) |
+| GET | `/visitor/places` | - | 드라마·영화 촬영지 목록 (`?kind=netflix|disney|drama|film`\|drama\|film`) |
 | GET | `/visitor/dishes` | - | 제주 음식 목록 |
 | GET | `/visitor/dishes/{dish_id}/eateries` | - | 그 음식을 먹을 수 있는 곳 (음식이 없으면 404) |
 | GET | `/visitor/eateries` | - | 식당 전체 (화면이 음식마다 겹치지 않게 나눌 때 씀) |
@@ -205,7 +205,7 @@
 - `POST /admin/{resource}` → `201` 만든 항목. id 는 영문 소문자 · 숫자 · `-` 2~60자. 이미 있으면 `409`, 입력이 틀리면 `422`
 - `PUT /admin/{resource}/{source_id}` → 고친 항목. id 는 바꿀 수 없음(주소의 id 를 씀)
 - `DELETE /admin/{resource}/{source_id}` → `204`. 식당이 쓰는 음식은 `409` 로 막음
-- 검사: 작품 종류 `netflix|drama|film`, 식당 종류 `restaurant|street|market|shop|stall`, 위도 ±90 · 경도 ±180, 식당의 음식 id 는 DB 에 있는 것만, 음식 맛 분류 `soup|noodle|meat|seafood|snack`
+- 검사: 작품 종류 `netflix|disney|drama|film`, 식당 종류 `restaurant|street|market|shop|stall`, 위도 ±90 · 경도 ±180, 식당의 음식 id 는 DB 에 있는 것만, 음식 맛 분류 `soup|noodle|meat|seafood|snack`
 - **AI 도우미** (말로 부탁하면 AI 가 할 일을 만들고, 사람이 확인한 것만 저장). 서버의 `GEMINI_API_KEY` 를 씁니다(머리글 `X-Gemini-Key` 로 내 키를 보내면 그 키로, 저장 안 함). 1분 10번 제한은 하루 챗봇과 같은 문지기를 씁니다.
   - `POST /admin/ai/plan` 요청 `{ "instruction": "고기국수 식당 추가해 줘"(1~1500자) }` → `{ "reply": "...", "proposals": [Proposal] }`. **DB 에는 아무것도 쓰지 않습니다.**
     - Proposal: `{ "op": "create"|"update"|"delete", "resource": "places"|"dishes"|"eateries", "id": "...", "data": {...}, "ok": true, "error": null, "label": "화면에 보일 이름", "changes": [{ "field", "before", "after" }] }` — `ok: false` 면 `error` 에 이유(이미 있는 id · 없는 음식 id · 바뀔 내용 없음 · 식당이 쓰는 음식 삭제 …). 사람이 직접 고칠 때와 같은 검사입니다. 수정의 `data` 는 바뀌는 칸만, `changes` 는 이전 → 이후.

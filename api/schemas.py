@@ -43,7 +43,7 @@ class ScenePlace(BaseModel):
     source_id: str
     show_ko: str
     show_en: str
-    show_kind: str                        # netflix · drama · film
+    show_kind: str                        # netflix · disney · drama · film
     title_ko: str
     title_en: str
     title_zh: str | None = None

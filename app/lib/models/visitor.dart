@@ -16,7 +16,7 @@ class ScenePlace {
   final String id;
   final String showKo;
   final String showEn;
-  final String showKind; // netflix · drama · film
+  final String showKind; // netflix · disney · drama · film
   final String ko; // 네이버 지도에서 찾을 한글 이름
   final String en;
   final String? zh;

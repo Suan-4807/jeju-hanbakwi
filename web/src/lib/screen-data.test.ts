@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { JEJU_DISHES } from "./jeju-menu";
 import { EATERIES, eateriesFor, needsMenuCheck } from "./jeju-restaurants";
-import { placesOfKind, SCENE_PLACES, SHOW_ROWS, SHOWS } from "./screen-places";
+import { placesOfKind, SCENE_PLACES, SHOW_ROWS, SHOWS, showOf } from "./screen-places";
 
 describe("촬영지 데이터", () => {
   it("모든 장소의 작품이 작품 목록에 있다", () => {
@@ -19,8 +19,17 @@ describe("촬영지 데이터", () => {
     expect(total).toBe(SCENE_PLACES.length);
   });
 
-  it("모든 촬영지에 사진이 있다", () => {
-    expect(SCENE_PLACES.filter((p) => !p.photo).map((p) => p.ko)).toEqual([]);
+  it("모든 촬영지에 사진이나 영상 썸네일이 있다(자유 이용 사진을 못 찾은 곳은 영상 장면으로 보여 줌)", () => {
+    expect(SCENE_PLACES.filter((p) => !p.photo && !showOf(p).video).map((p) => p.ko)).toEqual([]);
+  });
+
+  it("재혼 황후 장소는 장소마다 다른 공식 영상(썸네일)을 쓰고 디즈니+ 줄에 들어간다", () => {
+    const list = placesOfKind("disney");
+    expect(list.length).toBeGreaterThanOrEqual(5);
+    const ids = list.map((p) => showOf(p).video?.youtubeId);
+    expect(ids.every(Boolean)).toBe(true);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(list.every((p) => showOf(p).video?.channel.startsWith("Disney Plus Korea"))).toBe(true);
   });
 
   it("모든 촬영지에 영어 장면 설명과 출처가 있다", () => {

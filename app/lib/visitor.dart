@@ -9,9 +9,10 @@ typedef Bi = ({String ko, String en});
 
 // ---------- 고르는 값의 이름표 ----------
 
-/// 촬영지 가로 줄 세 개(넷플릭스 · K-드라마 · 영화).
+/// 촬영지 가로 줄 네 개(넷플릭스 · 디즈니+ · K-드라마 · 영화).
 const List<({String kind, String ko, String en})> showRows = [
   (kind: 'netflix', ko: '넷플릭스 시리즈 속 제주', en: 'Jeju in Netflix Series'),
+  (kind: 'disney', ko: '디즈니+ 속 제주', en: 'Jeju in Disney+'),
   (kind: 'drama', ko: 'K-드라마 속 제주', en: 'Jeju in K-Dramas'),
   (kind: 'film', ko: '한국 영화 속 제주', en: 'Jeju in Korean Films'),
 ];

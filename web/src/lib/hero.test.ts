@@ -59,5 +59,7 @@ describe("배너에 보여 줄 촬영지", () => {
     expect(results.every((r) => r.every((p) => showOf(p).kind !== "film"))).toBe(true);
     // 어떤 값이 나와도 첫 장면은 넷플릭스 작품
     expect(results.every((r) => showOf(r[0]).kind === "netflix")).toBe(true);
+    // 둘째 장면은 디즈니+ 작품(재혼 황후)이고, 그 작품의 촬영지가 나온다
+    expect(results.every((r) => showOf(r[1]).kind === "disney" && showOf(r[1]).id === "remarried-empress")).toBe(true);
   });
 });

@@ -9,6 +9,12 @@ import 'package:jeju_hanbakwi/visitor.dart';
 import 'visitor_support.dart';
 
 void main() {
+  test('촬영지 줄: 넷플릭스 바로 아래에 디즈니+ 줄이 있다', () {
+    expect(showRows.map((r) => r.kind).toList(), ['netflix', 'disney', 'drama', 'film']);
+    final empress = ScenePlace(id: 'x', showKo: '재혼 황후', showEn: 'The Remarried Empress', showKind: 'disney', ko: '쌍용동굴', en: 'Ssangyong Cave');
+    expect(placesOfKind('disney', [empress]), [empress]);
+  });
+
   test('예고편 장면 썸네일: 같은 예고편이면 대표 → hq1 → hq2 → hq3 → 다시 대표, 예고편 없으면 빠짐', () {
     ScenePlace p(String id, String? yt) =>
         ScenePlace(id: id, showKo: 's', showEn: 's', showKind: 'drama', ko: id, en: id, youtubeId: yt);

@@ -97,6 +97,7 @@ const Map<String, (String, String)> langDict = {
   'Tap a flag to see the place and its trailer.': ('点小旗即可查看地点和预告片。', '旗をタップすると場所と予告編が開きます。'),
   'Visit Filming Locations Seen on Netflix': ('去网飞剧里的拍摄地看看', 'Netflix に出たロケ地へ行ってみよう'),
   'Jeju in Netflix Series': ('网飞剧集里的济州', 'Netflix シリーズの中の済州'),
+  'Jeju in Disney+': ('Disney+ 剧集里的济州', 'Disney+ シリーズの中の済州'),
   'Jeju in K-Dramas': ('韩剧里的济州', '韓国ドラマの中の済州'),
   'Jeju in Korean Films': ('韩国电影里的济州', '韓国映画の中の済州'),
   'Netflix Original': ('网飞原创', 'Netflix オリジナル'),

@@ -36,7 +36,7 @@ Rules:
 FIELDS (name: type; required ones have no default)
 {fields}
 
-Allowed values: places.show_kind = netflix|drama|film; eateries.kind = restaurant|street|market|shop|stall; dishes.tastes items = soup|noodle|meat|seafood|snack; dishes.spicy = 0|1|2.
+Allowed values: places.show_kind = netflix|disney|drama|film; eateries.kind = restaurant|street|market|shop|stall; dishes.tastes items = soup|noodle|meat|seafood|snack; dishes.spicy = 0|1|2.
 
 CATALOG (existing rows)
 {catalog}

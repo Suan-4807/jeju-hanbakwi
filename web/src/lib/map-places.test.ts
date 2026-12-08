@@ -9,7 +9,8 @@ const JEJU = { south: 33.1, north: 33.6, west: 126.1, east: 127.0 };
 describe("지도 장소", () => {
   it("다섯 카테고리가 모두 있고 촬영지 데이터는 그대로 들어간다", () => {
     for (const c of MAP_CATEGORIES) expect(places.some((p) => p.category === c.id)).toBe(true);
-    expect(places.filter((p) => p.category === "film").length).toBe(SCENE_PLACES.length);
+    // 같은 곳(400m 안)은 핀 하나로 합쳐집니다: 돌문화공원 · 물영아리오름은 재혼 황후 장면과 같은 곳이라 2개가 줄어듭니다
+    expect(places.filter((p) => p.category === "film").length).toBe(SCENE_PLACES.length - 2);
   });
 
   it("모든 장소의 좌표가 제주도 안이고 id 가 겹치지 않는다", () => {

@@ -22,6 +22,7 @@ class AppColors {
   static const stone = Color(0xFFC9C9CD); // 얼굴
   static const stoneDark = Color(0xFF8F8F95); // 모자 · 코
   static const film = Color(0xFF8B5CF6); // 촬영지 지도: 영화 깃발 (넷플릭스=primary, 드라마=secondary 와 구분)
+  static const disney = Color(0xFF0EA5E9); // 촬영지 지도: 디즈니+ 깃발
 }
 
 class AppRadius {

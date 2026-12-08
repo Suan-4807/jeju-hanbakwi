@@ -10,7 +10,7 @@
 
 import type { Video } from "./youtube";
 
-export type ShowKind = "netflix" | "drama" | "film";
+export type ShowKind = "netflix" | "disney" | "drama" | "film";
 
 export type Show = {
   id: string;
@@ -51,6 +51,7 @@ export type ScenePlace = {
 
 export const SHOW_ROWS: { kind: ShowKind; title: string; titleEn: string }[] = [
   { kind: "netflix", title: "넷플릭스 시리즈 속 제주", titleEn: "Jeju in Netflix Series" },
+  { kind: "disney", title: "디즈니+ 속 제주", titleEn: "Jeju in Disney+" },
   { kind: "drama", title: "K-드라마 속 제주", titleEn: "Jeju in K-Dramas" },
   { kind: "film", title: "한국 영화 속 제주", titleEn: "Jeju in Korean Films" },
 ];
@@ -75,6 +76,18 @@ export const SHOWS: Show[] = [
     video: { youtubeId: "hYqE_mlPeHc", title: "폭싹 속았수다 | 공식 예고편", channel: "Netflix Korea 넷플릭스 코리아" },
     note: "제목은 제주어로 '정말 수고 많으셨어요'. 마을 세트는 다른 지역에 지었고, 제주에서는 일부 바깥 장면을 찍었어요.",
     noteEn: "The title means 'You've worked so hard' in Jeju dialect. The village set was built elsewhere; some outdoor scenes were shot in Jeju.",
+  },
+  {
+    id: "remarried-empress",
+    ko: "재혼 황후",
+    en: "The Remarried Empress",
+    year: 2026,
+    kind: "disney",
+    channel: "디즈니+ 오리지널",
+    channelEn: "Disney+ Original",
+    video: { youtubeId: "ePBZ8oF-0WI", title: "재혼 황후 | 메인 예고편 | 디즈니+", channel: "Disney Plus Korea 디즈니 플러스 코리아" },
+    note: "판타지 드라마라 대부분 해외 촬영지와 CG 장면이고, 제주에서는 계곡 · 동굴 · 숲 · 목장 장면을 찍었어요.",
+    noteEn: "A fantasy drama mostly shot abroad with CG, but its valley, cave, forest and pasture scenes were filmed in Jeju.",
   },
   {
     id: "our-blues",
@@ -151,6 +164,17 @@ export const SHOWS: Show[] = [
 ];
 
 const telltrip = { label: "Telltrip", url: "https://www.telltrip.com/domestic-travel/jeju-drama-filming-location/" };
+
+// 재혼 황후: 장면별 영상은 디즈니+ 코리아 공식 채널에 없어서, 같은 공식 채널의 서로 다른 영상(예고편 · 하이라이트)을 장소마다 하나씩 붙였습니다.
+// 장면 설명은 방문제주(제주관광공사) 안내 글에 나온 내용입니다. 좌표는 어림값입니다.
+const visitjejuEmpress = {
+  label: "Visit Jeju (제주관광공사)",
+  url: "https://www.visitjeju.net/kr/themtour/view?contentsid=CNTS_300000000015343&menuId=DOM_000002000000000221",
+};
+function empressShow(youtubeId: string, title: string): Show {
+  const base = SHOWS.find((s) => s.id === "remarried-empress")!;
+  return { ...base, video: { youtubeId, title, channel: "Disney Plus Korea 디즈니 플러스 코리아" } };
+}
 
 export const SCENE_PLACES: ScenePlace[] = [
   {
@@ -518,6 +542,134 @@ export const SCENE_PLACES: ScenePlace[] = [
       page: commonsPage("물영아리오름_습지.jpg"),
       caption: "물영아리오름 습지 · Wetland on Muryeongari Oreum",
     },
+  },
+  {
+    id: "ssangyong-cave",
+    showId: "remarried-empress",
+    show: empressShow("ePBZ8oF-0WI", "재혼 황후 | 메인 예고편 | 디즈니+"),
+    ko: "쌍용동굴",
+    en: "Ssangyong Cave",
+    zh: "雙龍洞窟",
+    area: "제주시 한림읍 (한림공원 안)",
+    areaEn: "Hallim-eup, Jeju City (inside Hallim Park)",
+    lat: 33.3921,
+    lng: 126.2391,
+    scene: "감옥에 갇혔던 하인리와 나비에가 서왕국으로 탈출하는 비밀통로 장면에 나와요.",
+    sceneEn: "The secret passage where the imprisoned Heinrey and Navier escape toward the Western Kingdom.",
+    source: visitjejuEmpress,
+  },
+  {
+    id: "stone-park-seolmundae",
+    showId: "remarried-empress",
+    show: empressShow("CDhtpYWNEuk", "재혼 황후 | 티저 예고편 | 디즈니+"),
+    ko: "제주돌문화공원 설문대할망전시관",
+    en: "Jeju Stone Park (Seolmundae Halmang Hall)",
+    zh: "濟州石文化公園",
+    area: "제주시 조천읍",
+    areaEn: "Jocheon-eup, Jeju City",
+    lat: 33.4466,
+    lng: 126.6605,
+    scene: "즉위식 전날 밤, 나비에가 하인리에게 속마음을 고백하는 장면의 물장오리 야외공연장이에요.",
+    sceneEn: "The Mul-jangori outdoor stage where Navier confesses her feelings to Heinrey the night before the coronation.",
+    source: visitjejuEmpress,
+    photo: {
+      src: thumb("c/c2/Jeju_Stone_Park_02.jpg"),
+      author: "Bernard Gagnon",
+      license: "CC0",
+      page: commonsPage("Jeju_Stone_Park_02.jpg"),
+      caption: "제주돌문화공원 · Jeju Stone Park",
+    },
+  },
+  {
+    id: "mulgorangso",
+    showId: "remarried-empress",
+    show: empressShow("cle5dSjQkkM", "재혼 황후 | 로맨스 케미 영상 | 디즈니+"),
+    ko: "물고랑소",
+    en: "Mulgorangso Pool",
+    area: "서귀포시 남원읍 하례리",
+    areaEn: "Hare-ri, Namwon-eup, Seogwipo",
+    lat: 33.3055,
+    lng: 126.6195,
+    scene: "어린 시절 나비에와 소비에슈가 별궁에 가던 날을 떠올리는 회상 장면의 계곡이에요. 출입이 제한될 수 있어요.",
+    sceneEn: "The valley in the flashback of young Navier and Sovieshu on the day they went to the detached palace. Access may be restricted.",
+    source: visitjejuEmpress,
+  },
+  {
+    id: "cheonmicheon",
+    showId: "remarried-empress",
+    show: empressShow("UCT-YDi2_24", "재혼 황후 | 웹툰 X 시리즈 스페셜 예고 | 디즈니+"),
+    ko: "송당리 천미천",
+    en: "Cheonmicheon Stream (Songdang-ri)",
+    area: "제주시 구좌읍 송당리",
+    areaEn: "Songdang-ri, Gujwa-eup, Jeju City",
+    lat: 33.44,
+    lng: 126.8,
+    scene: "하인리와 나비에가 함께 보물찾기를 하는 장면의 건천이에요. 출입이 제한될 수 있어요.",
+    sceneEn: "The dry stream where Heinrey and Navier hunt for treasure together. Access may be restricted.",
+    source: visitjejuEmpress,
+  },
+  {
+    id: "muryeongari-empress",
+    showId: "remarried-empress",
+    show: empressShow("EcDN7__lyTw", "황후 나비에의 새로운 시작 | [재혼 황후] 9-10회 예고편 | 디즈니+"),
+    ko: "물영아리오름",
+    en: "Muryeongari Oreum",
+    area: "서귀포시 남원읍 수망리",
+    areaEn: "Suman-ri, Namwon-eup, Seogwipo",
+    lat: 33.3712,
+    lng: 126.6935,
+    scene: "동대제국 황실 사냥터로 나오는 곳. 하늘로 뻗은 삼나무 숲이 사냥 장면의 배경이에요.",
+    sceneEn: "Shown as the imperial hunting ground; tall cedar trees form the backdrop of the hunt.",
+    source: visitjejuEmpress,
+    photo: {
+      src: thumb("6/67/%EB%AC%BC%EC%98%81%EC%95%84%EB%A6%AC%EC%98%A4%EB%A6%84_%EC%8A%B5%EC%A7%80.jpg"),
+      author: "GROOT in jeju",
+      license: "CC BY-SA 4.0",
+      page: commonsPage("물영아리오름_습지.jpg"),
+      caption: "물영아리오름 습지 · Wetland on Muryeongari Oreum",
+    },
+  },
+  {
+    id: "sanghyowon",
+    showId: "remarried-empress",
+    show: empressShow("gjAqnREd-6g", "영원한 건 절대 없어 | [재혼 황후] 7-8회 예고편 | 디즈니+"),
+    ko: "상효원",
+    en: "Sanghyowon Arboretum",
+    area: "서귀포시 산록남로",
+    areaEn: "Sanrok-namno, Seogwipo",
+    lat: 33.314,
+    lng: 126.5815,
+    scene: "주인공이 쫓기는 긴박한 장면의 울창한 숲으로 나와요. 실제로는 유럽풍 정원이 있는 수목원이에요.",
+    sceneEn: "Its dense woods appear in a tense chase scene. In real life it is an arboretum with European-style gardens.",
+    source: visitjejuEmpress,
+  },
+  {
+    id: "yusuam-ranch",
+    showId: "remarried-empress",
+    show: empressShow("rXQ6RCHbBfo", "참는 것도 세 번이면 끝이야 | [재혼 황후] 5-6회 예고편 | 디즈니+"),
+    ko: "유수암리공동목장",
+    en: "Yusuam-ri Community Pasture",
+    area: "제주시 애월읍 유수암리",
+    areaEn: "Yusuam-ri, Aewol-eup, Jeju City",
+    lat: 33.43,
+    lng: 126.355,
+    scene: "물영아리오름과 함께 황실 사냥터로 나오는 초원이에요. 사유지라 허가 없이 들어갈 수 없어요.",
+    sceneEn: "A grassland shown as the imperial hunting ground alongside Muryeongari Oreum. Private land — no entry without permission.",
+    source: visitjejuEmpress,
+  },
+  {
+    id: "krra-jeju-ranch",
+    showId: "remarried-empress",
+    show: empressShow("LBaBl0ZHKzk", "나 잠시 (황후 보러) 갔다 올게~ | [재혼 황후] 선공개 클립 | 디즈니+"),
+    ko: "한국마사회 제주목장",
+    en: "KRA Jeju Ranch",
+    area: "제주시 조천읍 교래리",
+    areaEn: "Gyorae-ri, Jocheon-eup, Jeju City",
+    lat: 33.435,
+    lng: 126.69,
+    scene: "초원 위에 우뚝 솟은 커다란 나무를 바라보며 주인공들이 이야기를 나누는 장면에 나와요.",
+    sceneEn: "The scene where the leads talk while looking at a huge tree standing alone on the grassland.",
+    source: visitjejuEmpress,
   },
 ];
 

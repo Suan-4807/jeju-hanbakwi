@@ -34,7 +34,7 @@ export const ADMIN_FIELDS: Record<AdminResource, Field[]> = {
     ID_FIELD("gimnyeong-beach"),
     text("show_ko", "작품 이름 Show (ko)", true),
     text("show_en", "작품 이름 Show (en)", true),
-    { key: "show_kind", label: "작품 종류 Kind", type: "select", required: true, options: ["netflix", "drama", "film"] },
+    { key: "show_kind", label: "작품 종류 Kind", type: "select", required: true, options: ["netflix", "disney", "drama", "film"] },
     text("title_ko", "장소 이름 Place (ko)", true),
     text("title_en", "장소 이름 Place (en)", true),
     text("title_zh", "장소 이름 중국어 Place (zh)"),

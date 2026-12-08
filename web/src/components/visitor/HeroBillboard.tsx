@@ -12,6 +12,7 @@ import { youtubeFrameUrl, youtubeHeroUrl } from "@/lib/youtube";
 
 const KIND_LABEL: Record<ShowKind, { ko: string; en: string }> = {
   netflix: { ko: "넷플릭스 시리즈", en: "Netflix Series" },
+  disney: { ko: "디즈니+ 시리즈", en: "Disney+ Series" },
   drama: { ko: "K-드라마", en: "K-Drama" },
   film: { ko: "한국 영화", en: "Korean Film" },
 };

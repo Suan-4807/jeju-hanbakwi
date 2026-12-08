@@ -24,7 +24,7 @@ router = APIRouter(prefix="/visitor", tags=["외국인 여행 준비"])
 
 
 @router.get("/places", response_model=ScenePlaceList)
-def list_places(kind: Literal["netflix", "drama", "film"] | None = Query(default=None), repo=Depends(get_repo)):
+def list_places(kind: Literal["netflix", "disney", "drama", "film"] | None = Query(default=None), repo=Depends(get_repo)):
     items = repo.list_scene_places(kind)
     return {"items": items, "total": len(items)}
 

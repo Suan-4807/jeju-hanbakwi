@@ -35,7 +35,7 @@ describe("toScenePlace", () => {
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const { show, showId, ...rest } = toScenePlace(placeAsApi(p));
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      const { showId: _id, ...orig } = p;
+      const { showId: _id, show: _s, ...orig } = p;
       expect(rest).toEqual(orig);
     }
   });

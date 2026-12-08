@@ -79,6 +79,7 @@ export const DICT: Record<string, Tr> = {
   "Zoom, drag and tilt freely. Tap a dot for details, or filter by category.": { zh: "可自由缩放、拖动和倾斜地图。点圆点查看详情，或按类别筛选。", ja: "自由にズーム・ドラッグ・傾けられます。点をタップすると詳細、カテゴリで絞り込みもできます。" },
   "Visit Filming Locations Seen on Netflix": { zh: "去网飞剧里的拍摄地看看", ja: "Netflix に出たロケ地へ行ってみよう" },
   "Jeju in Netflix Series": { zh: "网飞剧集里的济州", ja: "Netflix シリーズの中の済州" },
+  "Jeju in Disney+": { zh: "Disney+ 剧集里的济州", ja: "Disney+ シリーズの中の済州" },
   "Jeju in K-Dramas": { zh: "韩剧里的济州", ja: "韓国ドラマの中の済州" },
   "Jeju in Korean Films": { zh: "韩国电影里的济州", ja: "韓国映画の中の済州" },
   "Netflix Original": { zh: "网飞原创", ja: "Netflix オリジナル" },

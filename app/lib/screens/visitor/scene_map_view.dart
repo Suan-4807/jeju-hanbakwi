@@ -21,6 +21,7 @@ import 'visitor_widgets.dart';
 Color flagColorOf(String kind) => switch (kind) {
       'netflix' => AppColors.primary,
       'film' => AppColors.film,
+      'disney' => AppColors.disney,
       _ => AppColors.secondary,
     };
 

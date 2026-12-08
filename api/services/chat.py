@@ -386,6 +386,7 @@ def _rule_core(message: str, repo) -> dict:
     ]
     for kind, words in {
         "netflix": ["netflix", "넷플릭스", "网飞", "ネットフリックス"],
+        "disney": ["disney", "디즈니", "迪士尼", "ディズニー"],
         "drama": ["drama", "드라마", "电视剧", "ドラマ"],
         "film": ["film", "movie", "영화", "电影", "映画"],
     }.items():

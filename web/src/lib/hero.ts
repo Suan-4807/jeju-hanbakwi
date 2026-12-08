@@ -2,7 +2,7 @@
 import { showOf, type ScenePlace, type ShowKind } from "./screen-places";
 
 export const HERO_LIMIT = 5;
-const KIND_ORDER: ShowKind[] = ["netflix", "drama", "film"];
+const KIND_ORDER: ShowKind[] = ["netflix", "disney", "drama", "film"];
 
 /** 예고편이 있는 장소만, 작품마다 한 곳씩, 넷플릭스 → 드라마 → 영화 순으로 최대 limit 곳. */
 export function heroPicks(places: ScenePlace[], limit = HERO_LIMIT): ScenePlace[] {
@@ -45,8 +45,12 @@ export function randomHeroPicks(places: ScenePlace[], limit = HERO_LIMIT, rand: 
     byShow.set(show.id, [...(byShow.get(show.id) ?? []), p]);
   }
   const picks = [...byShow.values()].map((list) => list[Math.floor(rand() * list.length)]);
-  // 첫 장면은 항상 넷플릭스 작품(있으면), 나머지는 섞어서
+  // 첫 장면은 항상 넷플릭스 작품, 둘째는 디즈니+ 작품(각각 있으면), 나머지는 섞어서
   const netflix = shuffle(picks.filter((p) => showOf(p).kind === "netflix"), rand);
-  const rest = shuffle([...netflix.slice(1), ...picks.filter((p) => showOf(p).kind !== "netflix")], rand);
-  return [...netflix.slice(0, 1), ...rest].slice(0, limit);
+  const disney = shuffle(picks.filter((p) => showOf(p).kind === "disney"), rand);
+  const rest = shuffle(
+    [...netflix.slice(1), ...disney.slice(1), ...picks.filter((p) => !["netflix", "disney"].includes(showOf(p).kind))],
+    rand,
+  );
+  return [...netflix.slice(0, 1), ...disney.slice(0, 1), ...rest].slice(0, limit);
 }

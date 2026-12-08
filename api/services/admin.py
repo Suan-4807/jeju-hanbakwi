@@ -29,7 +29,7 @@ RESOURCES = {
     },
 }
 
-SHOW_KINDS = {"netflix", "drama", "film"}
+SHOW_KINDS = {"netflix", "disney", "drama", "film"}
 EATERY_KINDS = {"restaurant", "street", "market", "shop", "stall"}
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,59}$")
 MAX_PAGE_SIZE = 100
@@ -55,7 +55,7 @@ def _validate(name: str, row: dict, repo, extra_dishes: frozenset[str] = frozens
     """저장하기 전 검사. 문제가 있으면 422 와 한국어 · 영어 안내. extra_dishes: 같은 묶음에서 곧 만들 음식 id."""
     if name == "places":
         if row["show_kind"] not in SHOW_KINDS:
-            raise _bad("작품 종류는 netflix · drama · film 중 하나예요. show_kind must be netflix, drama or film.")
+            raise _bad("작품 종류는 netflix · disney · drama · film 중 하나예요. show_kind must be netflix, disney, drama or film.")
         for key in ("lat", "ferry_lat"):
             _check_range(row, key, -90, 90)
         for key in ("lng", "ferry_lng"):

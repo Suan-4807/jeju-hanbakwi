@@ -113,7 +113,7 @@ def loop_order(places: list[dict]) -> list[dict]:
 def _wanted(message: str, place: dict) -> bool:
     """글에 작품 이름 · 장소 이름 · 줄(넷플릭스 · 드라마 · 영화)이 나오면 먼저 넣습니다."""
     text = message.lower()
-    kind_words = {"netflix": ["netflix", "넷플릭스"], "drama": ["drama", "드라마"], "film": ["film", "movie", "영화"]}
+    kind_words = {"netflix": ["netflix", "넷플릭스"], "disney": ["disney", "디즈니"], "drama": ["drama", "드라마"], "film": ["film", "movie", "영화"]}
     return (
         place["title_ko"] in message or place["title_en"].lower() in text
         or place["show_ko"] in message or place["show_en"].lower() in text

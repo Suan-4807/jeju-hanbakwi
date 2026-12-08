@@ -145,3 +145,11 @@ def test_cursor_stays_valid_after_a_delete(client):
 
 def test_bad_cursor_rejected(client):
     assert client.get("/admin/places", headers=ADMIN, params={"cursor": -5}).status_code == 422
+
+
+def test_disney_kind_is_allowed_and_listed_by_kind(client):
+    """디즈니+ 줄(재혼 황후): 관리자가 disney 로 넣을 수 있고, /visitor/places?kind=disney 로 걸러진다."""
+    res = client.post("/admin/places", json={**NEW_PLACE, "source_id": "empress-cave", "show_kind": "disney"}, headers=ADMIN)
+    assert res.status_code == 201
+    items = client.get("/visitor/places", params={"kind": "disney"}).json()["items"]
+    assert [p["source_id"] for p in items] == ["empress-cave"]

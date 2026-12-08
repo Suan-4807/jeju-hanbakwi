@@ -81,7 +81,8 @@ export function PlaceRow({ title, titleEn, places, onOpen, onRoute }: Props) {
 
   return (
     <section aria-label={`${title} ${titleEn}`} className="space-y-2">
-      <div className="flex items-center justify-between gap-3">
+      {/* relative z-20: 위 줄의 사진 목록(아래 여백 -mb-52)이 이 제목 줄 위로 겹쳐 ◀ ▶ 를 가려서 눌리지 않던 문제를 막습니다 */}
+      <div className="relative z-20 flex items-center justify-between gap-3">
         <h2 className="text-lg font-bold md:text-xl">
           <Bi ko={title} en={titleEn} />
         </h2>

@@ -30,6 +30,7 @@ class ScenePlace {
   final String? imageUrl;
   final String? imageCredit;
   final String? imageSourceUrl;
+  final String? imageCaption; // 사진이 그 장소가 아니면 밝히는 설명(예: 같은 하천의 다른 곳)
   final String? ferryKo; // 섬이면 배 타는 곳
   final String? ferryEn;
   final double? ferryLat;
@@ -55,6 +56,7 @@ class ScenePlace {
     this.imageUrl,
     this.imageCredit,
     this.imageSourceUrl,
+    this.imageCaption,
     this.ferryKo,
     this.ferryEn,
     this.ferryLat,
@@ -84,6 +86,7 @@ class ScenePlace {
         imageUrl: j['image_url'] as String?,
         imageCredit: j['image_credit'] as String?,
         imageSourceUrl: j['image_source_url'] as String?,
+        imageCaption: j['image_caption'] as String?,
         ferryKo: j['ferry_ko'] as String?,
         ferryEn: j['ferry_en'] as String?,
         ferryLat: _num(j['ferry_lat']),

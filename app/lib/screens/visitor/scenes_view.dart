@@ -173,6 +173,8 @@ class PlaceDetail extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           PhotoCredit(place.imageCredit),
+          if (place.imageCaption?.trim().isNotEmpty ?? false)
+            Text(place.imageCaption!, style: const TextStyle(fontSize: 11, color: AppColors.nightMuted)),
           const SizedBox(height: 12),
           Text('${tr(context, place.showEn)} · ${place.showKo}', style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.w700)),
           const SizedBox(height: 4),

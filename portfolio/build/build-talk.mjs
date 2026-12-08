@@ -39,7 +39,7 @@ function slide(notes) {
   if (notes) s.addNotes(notes);
   // 넷플릭스식 윗줄: 왼쪽에 빨간 로고 글자, 오른쪽에 쪽 번호
   T(s, "JEJU", 0.5, 0.28, 1.6, 0.4, { fontSize: 18, bold: true, color: C.red, charSpacing: 6 });
-  T(s, `${sn} / 8`, W - 1.8, 0.28, 1.3, 0.4, { fontSize: 12, color: C.dg, align: "right" });
+  T(s, `${sn} / 9`, W - 1.8, 0.28, 1.3, 0.4, { fontSize: 12, color: C.dg, align: "right" });
   return s;
 }
 // 번호 · 제목 (예: "02 풀려는 문제")
@@ -120,10 +120,29 @@ const SH = "shots/", AP = "app/", PR = "pres/";
   T(s, "④ AI 여행 플래너", 6.83, 6.0, 5.9, 0.5, { fontSize: 13, color: C.gold });
 }
 
+// ───────── 5 별점 · 리뷰 + 챗봇 하루
+{
+  const s = slide("제가 특별하다고 생각하는 포인트입니다. 장소를 누르면 외국인이 실제로 다녀와서 별점과 코멘트를 남길 수 있습니다. 성산일출봉 아래에 제가 예시로 남긴 별점 다섯 개 리뷰가 있습니다. 그리고 제가 만든 챗봇 '하루'에게 물어볼 수 있습니다. 예를 들어 '폭싹 속았수다 촬영지 추천해 줘'라고 물으면 답변과 함께 김녕해수욕장, 성산일출봉 같은 장소 카드가 나오고, 카드를 누르면 장소 상세로 이동하며 하트로 찜할 수 있습니다. 로그인하면 AI 답변을 하루 3번 무료로 받습니다. (약 50초)");
+  head(s, "05", "별점 · 리뷰와 챗봇 하루", "⑤ 외국인이 직접 남기는 별점과 코멘트 → ⑥ 질문하면 장소를 추천하는 하루");
+  img(s, SH + "review_d.png", 0.6, 2.2, 5.9, 3.45);
+  T(s, "⑤ 성산일출봉 — 장소를 누르면 아래에서 별점과 리뷰를 남기고 볼 수 있음", 0.6, 5.85, 5.9, 0.8, { fontSize: 13, color: C.gold });
+  img(s, SH + "chat_d.png", 6.83, 2.2, 2.35, 3.74);
+  T(s, "⑥ 챗봇 하루 — 질문하면 장소를 추천", 6.83, 6.1, 5.9, 0.5, { fontSize: 13, color: C.gold });
+  const pt = (y, n, t) => {
+    s.addShape(pres.ShapeType.ellipse, { x: 9.5, y: y + 0.05, w: 0.4, h: 0.4, fill: { color: C.red }, line: { color: C.red } });
+    s.addText(n, { x: 9.5, y: y + 0.05, w: 0.4, h: 0.4, fontFace: FONT, fontSize: 13, bold: true, color: C.w, align: "center", valign: "middle", isTextBox: true, margin: 0 });
+    T(s, t, 10.0, y, 2.75, 0.9, { fontSize: 14 });
+  };
+  pt(2.3, "1", "돌하르방 ‘하루’에게 질문 (예: 폭싹 속았수다 촬영지 추천)");
+  pt(3.4, "2", "답변과 함께 장소 카드로 추천");
+  pt(4.5, "3", "카드를 누르면 장소 상세, ♡ 로 찜하기");
+  T(s, "로그인하면 AI 답변 하루 3번 무료", 9.5, 5.5, 3.25, 0.5, { fontSize: 12, color: C.g });
+}
+
 // ───────── 5 구조
 {
   const s = slide("구조는 한 줄입니다. 웹과 앱은 화면만 맡고, 데이터와 AI는 전부 서버(FastAPI)를 거칩니다. 서버가 Supabase 데이터베이스를 읽고, Gemini AI와 TourAPI, 날씨 API를 부릅니다. 비밀 키는 서버에만 있고, 화면은 구글 로그인에만 Supabase를 씁니다. 그래서 웹과 앱이 같은 규칙을 씁니다. (약 40초)");
-  head(s, "05", "구조", "웹 · 앱은 화면만 — 데이터와 AI 는 모두 서버를 거친다");
+  head(s, "06", "구조", "웹 · 앱은 화면만 — 데이터와 AI 는 모두 서버를 거친다");
   const box = (x, y, w, h, t, sub, col) => {
     s.addShape(pres.ShapeType.roundRect, { x, y, w, h, fill: { color: C.card }, line: { color: col, width: 2 }, rectRadius: 0.1 });
     T(s, t, x + 0.05, y + 0.12, w - 0.1, 0.5, { fontSize: 20, bold: true, align: "center", color: col });
@@ -142,7 +161,7 @@ const SH = "shots/", AP = "app/", PR = "pres/";
 // ───────── 5 내가 한 일
 {
   const s = slide("제가 한 일을 'AI가 만든 부분'과 '제가 정하고 확인한 부분'으로 나눠 말씀드립니다. 코드 작성은 AI 코딩 도구(Claude Code)가 많이 도왔습니다. 하지만 무엇을 만들지, 어떤 규칙을 지킬지(화면은 서버만 부른다, 일정엔 DB 장소만 넣는다), 그리고 실제로 돌려 보고 맞는지 확인하는 것은 제가 했습니다. 이번에 디즈니+ 줄과 재혼 황후 장소 8곳, 작품별 다른 예고편 썸네일을 직접 정해 넣었고, 테스트가 모두 통과하는지 확인했습니다. (약 50초)");
-  head(s, "06", "내가 한 일", "AI 가 만든 부분과, 내가 정하고 확인한 부분을 나눠서 말합니다");
+  head(s, "07", "내가 한 일", "AI 가 만든 부분과, 내가 정하고 확인한 부분을 나눠서 말합니다");
   const col = (x, title, color, items) => {
     s.addShape(pres.ShapeType.roundRect, { x, y: 2.2, w: 5.9, h: 4.4, fill: { color: C.card }, line: { color, width: 2 }, rectRadius: 0.1 });
     T(s, title, x + 0.25, 2.35, 5.4, 0.5, { fontSize: 20, bold: true, color });
@@ -155,7 +174,7 @@ const SH = "shots/", AP = "app/", PR = "pres/";
 // ───────── 6 막힌 것과 해결
 {
   const s = slide("만들면서 공들인 네 가지입니다. 첫째, 실제 넷플릭스처럼 보이도록 검은 바탕에 큰 배너, 가로로 넘기는 작품 줄, 카드 썸네일로 디자인했습니다. 둘째, 장소 카드에 커서를 올려 두면 예고편이 자동으로 재생됩니다. 셋째, 장소 아래에서 외국인이 직접 별점과 리뷰를 남기고 볼 수 있습니다. 넷째, AI 일정은 AI가 제안한 장소 중 DB에 등록된 관광지만 골라 담습니다. (약 50초)");
-  head(s, "07", "막힌 것과 해결", "공들여 만든 부분과, 막혀서 고친 부분");
+  head(s, "08", "막힌 것과 해결", "공들여 만든 부분과, 막혀서 고친 부분");
   const row = (y, no, p, f) => {
     s.addShape(pres.ShapeType.roundRect, { x: 0.6, y, w: 12.1, h: 1.0, fill: { color: C.card }, line: { color: "333333", width: 1 }, rectRadius: 0.08 });
     T(s, no, 0.75, y + 0.15, 0.7, 0.7, { fontSize: 28, bold: true, color: C.red });
@@ -172,7 +191,7 @@ const SH = "shots/", AP = "app/", PR = "pres/";
 // ───────── 7 다음 계획 + 다음화
 {
   const s = slide("다음 계획입니다. 아직 확인하지 못한 것을 ⏳로 남겼습니다. 구글 로그인으로 찜·일정 저장하는 흐름을 실제 서버로 다시 점검하고, 앱에서 로그인 뒤 돌아오는 딥링크와 한글 입력을 확인하고, AI 일정이 배포 서버의 시간 제한 안에 드는지 보겠습니다. 그리고 사진이 없는 촬영지에 자유 이용 사진을 더 찾겠습니다. 들어주셔서 감사합니다. 질문 받겠습니다. (약 30초)");
-  head(s, "08", "다음 계획", "아직 확인하지 못한 것은 확인 못 함으로 남겼습니다");
+  head(s, "09", "다음 계획", "아직 확인하지 못한 것은 확인 못 함으로 남겼습니다");
   const item = (y, t, sub) => {
     s.addShape(pres.ShapeType.roundRect, { x: 0.6, y, w: 7.6, h: 0.9, fill: { color: C.card }, line: { color: "333333", width: 1 }, rectRadius: 0.08 });
     T(s, "⏳", 0.75, y + 0.1, 0.7, 0.7, { fontSize: 24, valign: "middle" });

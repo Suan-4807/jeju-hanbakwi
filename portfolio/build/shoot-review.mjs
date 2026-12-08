@@ -1,0 +1,28 @@
+// 성산일출봉 상세의 '여행자 리뷰' 영역 캡처(배포 주소). 실행: node shoot-review.mjs
+import { spawn } from "node:child_process";
+import { writeFileSync } from "node:fs";
+const EDGE = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const edge = spawn(EDGE, ["--headless=new", "--remote-debugging-port=9336", "--hide-scrollbars", "--user-data-dir=" + process.env.TEMP + "/edge-review", "about:blank"], { stdio: "ignore" });
+await sleep(3000);
+const targets = await (await fetch("http://localhost:9336/json")).json();
+const ws = new WebSocket(targets.find((t) => t.type === "page").webSocketDebuggerUrl);
+await new Promise((r) => (ws.onopen = r));
+let id = 0; const pending = new Map();
+ws.onmessage = (e) => { const m = JSON.parse(e.data); if (m.id && pending.has(m.id)) { pending.get(m.id)(m.result ?? m.error); pending.delete(m.id); } };
+const send = (method, params = {}) => new Promise((r) => { const i = ++id; pending.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
+const js = async (expression) => (await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true })).result?.value;
+await send("Page.enable");
+await send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 1000, deviceScaleFactor: 2, mobile: false });
+const B = "https://jeju-hanbakwi-mu.vercel.app";
+await send("Page.navigate", { url: B + "/privacy" }); await sleep(3000);
+await js(`sessionStorage.setItem("jeju-intro-seen","1")`);
+await send("Page.navigate", { url: B + "/visitors" }); await sleep(9000);
+console.log("click", await js(`(()=>{const e=[...document.querySelectorAll("*")].find(x=>x.children.length===0&&x.textContent.trim()==="Seongsan Ilchulbong");if(!e)return false;e.click();return true})()`));
+await sleep(5000);
+const rect = await js(`(()=>{const h=[...document.querySelectorAll("*")].find(x=>x.children.length===0&&x.textContent.trim()==="Traveler reviews");if(!h)return null;h.scrollIntoView({block:"start"});window.scrollBy(0,-20);let c=h.parentElement;const r=c.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,tag:c.tagName,cls:c.className.slice(0,60)}})()`);
+console.log(JSON.stringify(rect));
+await sleep(800);
+const r = await send("Page.captureScreenshot", { format: "png" });
+writeFileSync("shots/review_full.png", Buffer.from(r.data, "base64"));
+edge.kill(); process.exit(0);
